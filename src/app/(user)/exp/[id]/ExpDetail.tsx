@@ -49,6 +49,8 @@ const ExpDetail = ({ expDetail }: { expDetail: any }) => {
           {expDetail.title}.
         </h2>
 
+
+        {/* Projects Involved */}
       </motion.div>
 
       
