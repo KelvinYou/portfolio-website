@@ -1,10 +1,13 @@
 import React from 'react'
 import ResumeHome from './ResumeHome'
+import ComingSoon from '@/components/ComingSoon'
 
 const ResumePage = () => {
   return (
     <>
-      <ResumeHome />
+      {/* <ResumeHome /> */}
+
+      <ComingSoon title='Resume'/>
     </>
   )
 }
