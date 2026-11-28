@@ -50,6 +50,8 @@ export interface SectionItem {
 }
 
 export interface Experience {
+  /** Stable slug. The chat's tool enums are built from it, so never rename one casually. */
+  id: string;
   title: string;
   company: string;
   companyUrl?: string;
@@ -111,6 +113,8 @@ export interface ProjectLinks {
 }
 
 export interface Project {
+  /** Stable slug. The chat's tool enums are built from it, so never rename one casually. */
+  id: string;
   title: string;
   kind: ProjectKind;
   /** Lifted to the homepage. Exactly three: one lead and two supporting. */

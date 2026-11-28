@@ -12,6 +12,7 @@ export const domainPath = "https://kelvinyou.vercel.app";
 
 export const experiences: Experience[] = [
   {
+    id: "dtcpay",
     title: "Frontend Engineer",
     company: "DTCPay (FinTech)",
     companyUrl: "https://www.dtcpay.com/",
@@ -65,6 +66,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "simpletruss",
     title: "Frontend Engineer",
     company: "Simpletruss",
     companyUrl: "https://www.simpletruss.com/",
@@ -118,6 +120,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "beyondsoft",
     title: "Frontend Developer",
     company: "Beyondsoft (Tencent)",
     companyUrl: "https://www.beyondsoft.com/",
@@ -191,6 +194,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "finexus",
     title: "Java Software Engineer Intern",
     company: "Finexus (Fintech)",
     companyUrl: "https://www.finexusgroup.com/",
@@ -220,6 +224,7 @@ export const experiences: Experience[] = [
     logo: "/images/companies/finexus.png",
   },
   {
+    id: "techtics",
     title: "Software Engineer Intern",
     company: "Techtics (Web3)",
     companyUrl: "https://www.techtics.io/",
@@ -412,6 +417,7 @@ export const educations: Education[] = [
  */
 export const projects: Project[] = [
   {
+    id: "multi-agent-stock-analysis",
     title: "Multi-Agent Stock Analysis",
     kind: "system",
     featured: true,
@@ -453,6 +459,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "personal-os",
     title: "Personal-OS",
     kind: "system",
     featured: true,
@@ -480,6 +487,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "personal-website",
     title: "Personal Website",
     kind: "product",
     featured: true,
@@ -498,6 +506,7 @@ export const projects: Project[] = [
     blogSlugs: ["why-i-wont-put-agentic-ai-on-my-resume"],
   },
   {
+    id: "travel-guide",
     title: "Travel Guide",
     kind: "coursework",
     claim:
@@ -512,6 +521,7 @@ export const projects: Project[] = [
     techStacks: ["Flutter", "Dart", "Firebase"],
   },
   {
+    id: "automated-market-maker",
     title: "Automated Market Maker",
     kind: "coursework",
     claim:
@@ -529,6 +539,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "edge-detection-system",
     title: "Edge Detection System",
     kind: "coursework",
     claim:
@@ -542,6 +553,7 @@ export const projects: Project[] = [
     techStacks: ["Python", "Dask", "Threading"],
   },
   {
+    id: "credit-card-fraud-detection",
     title: "Credit Card Fraud Detection",
     kind: "coursework",
     claim:
