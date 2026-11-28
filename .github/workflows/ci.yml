@@ -32,11 +32,10 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
-      # --max-warnings is deliberately not set to 0 yet: there is a backlog of
-      # prettier formatting warnings. Errors fail the build; warnings are
-      # visible but non-blocking. Tighten this once the backlog is cleared.
+      # Warnings fail the build: the prettier backlog is cleared, so any new
+      # warning is a regression. Run `npm run lint:fix` locally to resolve.
       - name: Lint
-        run: npx eslint .
+        run: npx eslint . --max-warnings 0
 
       - name: Build
         run: npm run build
