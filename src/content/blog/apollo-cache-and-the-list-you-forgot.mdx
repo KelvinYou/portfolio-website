@@ -10,7 +10,7 @@ author: "Kelvin You"
 
 - Apollo's normalized cache is genuinely automatic for updates to a single entity — every component reading that entity re-renders, everywhere, with zero code from you.
 - It is not automatic for membership: creating or deleting a row doesn't tell the cache which *lists* should now include or exclude it. That link only exists in a query response, and the mutation isn't one.
-- The fix is `cache.modify` on the parent field, not a `refetchQueries` — refetching a whole paginated list to add one row is the expensive way to solve a cheap problem, and it's the one juniors reach for first because it looks like it "just works."
+- The fix is a targeted cache write to the one list the row belongs to, not a `refetchQueries`. Refetching a whole paginated list to add one row is the expensive way to solve a cheap problem, and it's the first fix most people reach for because it needs no knowledge of cache internals.
 
 Apollo Client's pitch is that you stop thinking about caching. Mutate an entity, and every component anywhere in the tree that reads that entity re-renders with the new value — no manual invalidation, no Redux-style dispatch to a dozen reducers. For updates, that pitch is true, and it's the reason the data hooks behind a shared component library can stay thin: the cache does the propagation, the hook just shapes the query.
 
@@ -22,7 +22,7 @@ Apollo normalizes every object by `__typename:id` into a flat store. A ticket yo
 
 A list, though, isn't a record. It's a field on a parent query — `maintenanceTickets(propertyId: X)` — and that field's value is just an array of references to normalized records. Apollo has no way to know that a newly created ticket belongs in that array. Nothing in the mutation response says "and also, append me to every list matching this filter." That relationship only ever existed inside the *original query's response shape*, and the mutation isn't that query.
 
-Delete has the same gap in the other direction: evicting the entity from the cache doesn't remove its reference from the array that pointed at it — you get a `null` slot or a dangling ID until something rewrites the list.
+Delete has the same gap in the other direction: evicting the entity doesn't remove its reference from the array that pointed at it. Apollo Client 3 filters dangling references out of list fields when it reads them, so the row usually disappears from the screen. The stored array still holds the reference, though, and anything derived from it without a read — a cached `totalCount`, an offset for the next page, a custom `merge` — is now off by one.
 
 ## The trap: reaching for `refetchQueries`
 
@@ -30,35 +30,34 @@ The obvious fix — and the one that ships first, because it requires no thought
 
 ## The actual fix: tell the cache what changed
 
-`cache.modify` on the parent's field is the surgical version — write to the *list itself*, not the query around it:
+The surgical version writes to the *one list* the new row belongs to, identified by the same variables the screen queried with:
 
 ```ts
 const [createTicket] = useMutation(CREATE_TICKET, {
   update(cache, { data }) {
-    const newRef = cache.writeFragment({
-      data: data.createTicket,
-      fragment: TICKET_FRAGMENT,
-    });
-    cache.modify({
-      fields: {
-        maintenanceTickets(existingRefs = [], { readField }) {
-          if (existingRefs.some((ref) => readField("id", ref) === data.createTicket.id)) {
-            return existingRefs;
-          }
-          return [...existingRefs, newRef];
-        },
+    const ticket = data?.createTicket;
+    if (!ticket) return;
+
+    cache.updateQuery(
+      { query: GET_MAINTENANCE_TICKETS, variables: { propertyId: ticket.propertyId } },
+      (existing) => {
+        if (!existing) return existing; // list not loaded yet: nothing to patch
+        if (existing.maintenanceTickets.some((t) => t.id === ticket.id)) return existing;
+        return { ...existing, maintenanceTickets: [...existing.maintenanceTickets, ticket] };
       },
-    });
+    );
   },
 });
 ```
 
-Delete is the mirror: `cache.evict({ id: cache.identify(ticket) })` followed by `cache.gc()`, then a `modify` on the parent list to drop the now-dangling reference — evicting the entity alone leaves the list holding a reference to nothing.
+The tempting alternative is `cache.modify({ fields: { maintenanceTickets(existing) { … } } })`. Without a check on the field's arguments, that modifier runs on *every* cached variant of the field — every `propertyId`, every page — and appends the new ticket to lists it doesn't belong to. If you use `modify`, filter on `storeFieldName` or set `keyArgs` so each filter is its own field entry. If the list is paginated with a custom `merge`, decide explicitly whether a new row goes on the first loaded page or the last.
 
-This is also where **optimistic updates earn their keep**, and where they most often go wrong: the `optimisticResponse` has to match the *exact shape* the `update` function expects, `__typename` included. Get the shape wrong and the UI flickers — cache write succeeds, re-render happens, then the real response arrives with a slightly different shape and the row visibly jumps. That flicker is almost always a shape mismatch between the optimistic guess and the real mutation response, not a timing bug.
+Delete is the mirror: `cache.evict({ id: cache.identify(ticket) })` followed by `cache.gc()`, then remove the reference from the parent list the same targeted way, so the stored array and anything counted from it stay honest.
+
+This is also where **optimistic updates earn their keep**, and where they most often go wrong: the `optimisticResponse` has to match the *exact shape* the `update` function expects, `__typename` included. Get the shape wrong and the UI flickers — cache write succeeds, re-render happens, then the real response arrives with a slightly different shape and the row visibly jumps. When I've seen that flicker, the cause was a shape mismatch between the optimistic guess and the real mutation response, not a timing bug. Check the shape before you go hunting for a race.
 
 ## Where virtualization fits in
 
-None of this is free to skip if the list is also virtualized. A virtualized table with thousands of rows renders maybe 30 DOM rows at a time based on scroll position — but it still subscribes to the *entire* underlying array reference from the cache. If a create appends via `refetchQueries`, the virtualizer's row-height cache and scroll-anchor state get invalidated by a wholesale array replacement, and the scroll position visibly jumps even though the visible rows didn't change. A `cache.modify` append, by contrast, is a single reference added to the end of an existing array — same array identity for every row the virtualizer already measured, so scroll position holds.
+None of this is free to skip if the list is also virtualized. A virtualized table with thousands of rows renders maybe 30 DOM rows at a time based on scroll position — but it still subscribes to the *entire* underlying array reference from the cache. If a create goes through `refetchQueries`, the whole list comes back from the network, and with pagination it can come back as a different window of rows. A virtualizer that keys its row-height cache by index then re-measures, and the scroll position can visibly jump even though the visible rows didn't change. A local cache write also produces a new array, but every existing row keeps its object and its id. Key the virtualizer by id rather than index, and the rows it already measured keep their heights, so scroll position holds.
 
 The two problems compound in one direction: get list-membership updates wrong, and virtualization doesn't just re-render more than necessary, it also loses the exact position the user was looking at.
