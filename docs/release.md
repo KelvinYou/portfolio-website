@@ -21,7 +21,21 @@ Rollback uses Vercel's deployment history (`vercel rollback <deployment>`), not 
 
 ## Versions and tags
 
-The site is not a library, so it has no semantic version; `package.json` `version` is not maintained.
+The site is not a library, so it has no semantic version. `package.json` `version` is pinned at `0.0.0` so it never looks like one; production is whatever `main` holds, and Vercel's deployment history is the rollback record.
+
+### Launch tags
+
+Tag a merge to `main` that ships something a visitor would notice (a new feature, a redesign, a new section) with its UTC release date, and publish a GitHub Release from it. Routine content edits and fixes are not tagged.
+
+```bash
+git tag -a v2026.11.28 -m "Ask-about-Kelvin AI chat"
+git push origin v2026.11.28
+gh release create v2026.11.28 --generate-notes --title "2026-11-28 · Ask-about-Kelvin AI chat"
+```
+
+Use a suffix (`v2026.11.28.2`) for a second launch on the same day. `--generate-notes` lists the merged pull requests since the previous tag.
+
+### Resume tags
 
 Tag the commit whose resume is sent in each application round, so the exact wording an employer saw can be recovered later:
 
