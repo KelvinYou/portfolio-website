@@ -191,3 +191,17 @@ export const createSlug = (text: string): string => {
     `heading-${Math.random().toString(36).substr(2, 9)}`
   );
 };
+
+/**
+ * Focus treatment for a field wrapper (an input plus its buttons). The inner
+ * input opts out of the global focus outline, which otherwise draws a hard
+ * rectangle inside the rounded wrapper; the wrapper shows focus instead —
+ * a ring-coloured border and a soft halo. `--ring`, not `--primary`, so the
+ * border clears 3:1 on the light theme too.
+ */
+export const fieldFocusWithin =
+  "transition-[border-color,box-shadow,background-color] duration-200 focus-within:border-ring/70 focus-within:bg-card focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--ring)_14%,transparent),0_12px_32px_-16px_color-mix(in_oklab,var(--ring)_45%,transparent)]";
+
+/** Pair with `fieldFocusWithin` on the bare input inside the wrapper. */
+export const fieldInputReset =
+  "outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0";
