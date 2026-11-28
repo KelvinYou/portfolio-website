@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import { motion, useTransform, useMotionValue } from "framer-motion";
+import { motion } from "framer-motion";
+import { useState } from "react";
+import { HeroVisual } from "@/components/sections/hero-visual";
 import { ArrowRight, FileText } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
@@ -10,45 +11,18 @@ import { personalInfo, resumeRoute } from "@/constants";
 import { SocialLinks } from "@/components/base/social-links";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
-
-/**
- * Terminal output, not prose — deliberately untranslated. Three rows only:
- * this card is the spec sheet backing the lead sentence, and the sentence
- * stops being a claim the moment the card tries to list everything.
- */
-const terminalRows = [
-  { label: "agents", value: "4 analysts · debate stage · outcome memory" },
-  { label: "payments", value: "cross-currency bulk · FX rate lock · CAS duplicate guard" },
-  { label: "stack", value: "TypeScript · Kotlin · Python · MCP" },
-];
+import type { MascotPose } from "@/types";
 
 export function HeroSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
   const t = useTranslations("hero");
   const tCommon = useTranslations("common");
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (ref.current) {
-        const { left, top, width, height } = ref.current.getBoundingClientRect();
-        mouseX.set((e.clientX - left) / width - 0.5);
-        mouseY.set((e.clientY - top) / height - 0.5);
-      }
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
-
-  const cardRotateX = useTransform(mouseY, [-0.5, 0.5], ["6deg", "-6deg"]);
-  const cardRotateY = useTransform(mouseX, [-0.5, 0.5], ["-6deg", "6deg"]);
+  const [hoveredPose, setHoveredPose] = useState<MascotPose | null>(null);
+  const [focusedPose, setFocusedPose] = useState<MascotPose | null>(null);
 
   return (
     <section
       id="home"
-      ref={ref}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden py-32 md:py-40"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden pb-20 pt-32 md:py-32"
     >
       {/* Ambient background glow */}
       <div className="hero-ambient" />
@@ -58,7 +32,7 @@ export function HeroSection() {
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           {/* Left: Content */}
           <div className="max-w-3xl">
             {/* Availability pill. This used to hold a second identity
@@ -76,7 +50,9 @@ export function HeroSection() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
               </span>
-              <p className="text-xs font-medium text-primary-ink">{t("badge")}</p>
+              <p className="text-xs font-medium text-primary-ink">
+                {t("badge")}
+              </p>
             </motion.div>
 
             {/* Name — the only element at display scale. */}
@@ -84,13 +60,21 @@ export function HeroSection() {
               className="hero-heading"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              transition={{
+                duration: 0.7,
+                delay: 0.15,
+                ease: [0.16, 1, 0.3, 1],
+              }}
             >
               <div className="overflow-hidden">
                 <motion.div
                   initial={{ y: 60 }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{
+                    duration: 0.8,
+                    delay: 0.1,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                 >
                   {/* The name itself, not a greeting around it. A name
                       doesn't translate, so it lives in data.ts, not in the
@@ -120,7 +104,11 @@ export function HeroSection() {
               className="mt-7 max-w-xl text-lg leading-snug text-foreground/90 sm:text-xl md:text-2xl"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              transition={{
+                duration: 0.6,
+                delay: 0.5,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               style={{ letterSpacing: "-0.01em" }}
             >
               {t("lead")}
@@ -137,7 +125,19 @@ export function HeroSection() {
             >
               <MagneticButton>
                 <Link
-                  href="/#projects"
+                  href="#projects"
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") {
+                      setFocusedPose(null);
+                      setHoveredPose("point");
+                    }
+                  }}
+                  onPointerLeave={() => setHoveredPose(null)}
+                  onFocus={() => {
+                    setHoveredPose(null);
+                    setFocusedPose("point");
+                  }}
+                  onBlur={() => setFocusedPose(null)}
                   className={cn(
                     buttonVariants(),
                     "group rounded-xl px-6 py-3 font-semibold cursor-pointer btn-bold-hover",
@@ -155,6 +155,18 @@ export function HeroSection() {
                     new tab, no locale prefix. */}
                 <a
                   href={resumeRoute}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === "mouse") {
+                      setFocusedPose(null);
+                      setHoveredPose("think");
+                    }
+                  }}
+                  onPointerLeave={() => setHoveredPose(null)}
+                  onFocus={() => {
+                    setHoveredPose(null);
+                    setFocusedPose("think");
+                  }}
+                  onBlur={() => setFocusedPose(null)}
                   target="_blank"
                   rel="noopener"
                   className={cn(
@@ -180,54 +192,7 @@ export function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Right: Terminal card */}
-          <motion.div
-            className="relative hidden justify-center lg:flex lg:justify-end"
-            initial={{ opacity: 0, scale: 0.92, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            style={{ perspective: "1200px", transformStyle: "preserve-3d" }}
-          >
-            <motion.div
-              className="w-[420px] overflow-hidden rounded-2xl border border-border bg-card/80 backdrop-blur-xl neo-shadow-lg"
-              style={{ transformStyle: "preserve-3d", rotateX: cardRotateX, rotateY: cardRotateY }}
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-            >
-              {/* Terminal header */}
-              <div className="flex items-center gap-2 border-b border-border px-5 py-3.5" style={{ transform: "translateZ(20px)" }}>
-                <div className="h-3 w-3 rounded-full bg-red-400/80" />
-                <div className="h-3 w-3 rounded-full bg-yellow-400/80" />
-                <div className="h-3 w-3 rounded-full bg-green-400/80" />
-                <span className="ml-3 font-mono text-xs text-muted-foreground">
-                  kelvin@portfolio ~ %
-                </span>
-              </div>
-
-              {/* Terminal body */}
-              <div className="p-5 font-mono text-sm" style={{ transform: "translateZ(20px)" }}>
-                <div className="text-muted-foreground">
-                  <span className="text-foreground">$</span> kelvin --what-i-ship
-                </div>
-                <div className="mt-4 space-y-3">
-                  {terminalRows.map((row) => (
-                    <div key={row.label} className="flex gap-4">
-                      <span className="w-[4.5rem] shrink-0 text-right text-subtle">
-                        {row.label}
-                      </span>
-                      <span className="flex-1 text-primary-ink">{row.value}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 flex gap-4">
-                  <span className="w-[4.5rem] shrink-0 text-right text-subtle" aria-hidden="true">
-                    {" "}
-                  </span>
-                  <span className="inline-block h-4 w-1.5 animate-pulse rounded-sm bg-primary/70" />
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+          <HeroVisual pose={hoveredPose ?? focusedPose ?? "work"} />
         </div>
       </div>
     </section>

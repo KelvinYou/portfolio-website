@@ -1,6 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useState } from "react";
+import { InteractiveMascot } from "@/components/base/interactive-mascot";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { MailComposer } from "@/components/base/mail-composer";
@@ -16,6 +18,8 @@ import { fadeIn, staggerContainer, defaultViewport } from "@/lib/animations";
 export function ContactSection() {
   const t = useTranslations("sections");
   const tc = useTranslations("contact");
+  const [formHovered, setFormHovered] = useState(false);
+  const [formFocused, setFormFocused] = useState(false);
 
   const secondary = socialLinks.filter((link) => link.id !== "email");
 
@@ -50,13 +54,21 @@ export function ContactSection() {
             </span>
           </motion.div>
 
-          <motion.h2
-            variants={fadeIn}
-            className="mt-8 font-heading text-4xl font-extrabold md:text-5xl lg:text-6xl"
-            style={{ letterSpacing: "-0.03em", lineHeight: "1.05" }}
-          >
-            {t("contact_title")}
-          </motion.h2>
+          <div className="mt-8 flex items-center gap-4 sm:gap-6">
+            <motion.h2
+              variants={fadeIn}
+              className="min-w-0 flex-1 font-heading text-4xl font-extrabold md:text-5xl lg:text-6xl"
+              style={{ letterSpacing: "-0.03em", lineHeight: "1.05" }}
+            >
+              {t("contact_title")}
+            </motion.h2>
+            <InteractiveMascot
+              pose={formHovered || formFocused ? "celebrate" : "wave"}
+              poses={["wave", "celebrate"]}
+              sizes="(min-width: 640px) 144px, 96px"
+              className="w-24 shrink-0 sm:w-36"
+            />
+          </div>
 
           <motion.p
             variants={fadeIn}
@@ -65,7 +77,19 @@ export function ContactSection() {
             {t("contact_subtitle")}
           </motion.p>
 
-          <motion.div variants={fadeIn}>
+          <motion.div
+            variants={fadeIn}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setFormHovered(true);
+            }}
+            onPointerLeave={() => setFormHovered(false)}
+            onFocusCapture={() => setFormFocused(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setFormFocused(false);
+              }
+            }}
+          >
             <MailComposer />
           </motion.div>
 

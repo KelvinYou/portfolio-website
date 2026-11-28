@@ -1,4 +1,18 @@
 import { Icons } from "@/components/icons";
+
+export type MascotPose = "work" | "point" | "think" | "wave" | "celebrate";
+
+export interface InteractiveMascotProps {
+  pose: MascotPose;
+  poses: readonly MascotPose[];
+  sizes: string;
+  className?: string;
+  eager?: boolean;
+}
+
+export interface HeroVisualProps {
+  pose: MascotPose;
+}
 import type { GalleryItem } from "@/types/gallery";
 
 export type { WritingRowProps } from "@/components/blog/writing-row";
