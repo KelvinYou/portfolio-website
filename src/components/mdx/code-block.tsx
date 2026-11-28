@@ -7,6 +7,20 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { MermaidDiagram } from "./mermaid-diagram";
 
+/**
+ * oneDark with its comment grey lifted from #5c6370 (3.2:1 on the code plate,
+ * failing WCAG AA, flagged by the axe e2e) to #7f848e (5.2:1). Comments carry
+ * the explanation in most of the blog's snippets, so they have to be legible.
+ */
+const COMMENT = "#7f848e";
+const codeTheme = {
+  ...oneDark,
+  comment: { ...oneDark.comment, color: COMMENT },
+  prolog: { ...oneDark.prolog, color: COMMENT },
+  doctype: { ...oneDark.doctype, color: COMMENT },
+  cdata: { ...oneDark.cdata, color: COMMENT },
+};
+
 // Define proper types for the React element structure
 interface CodeProps {
   props?: {
@@ -91,7 +105,11 @@ export function CodeBlock({ children }: CodeBlockProps) {
 
       <SyntaxHighlighter
         language={language}
-        style={oneDark}
+        style={codeTheme}
+        // Long lines scroll sideways; a keyboard user can only scroll a region
+        // that can take focus (axe: scrollable-region-focusable).
+        tabIndex={0}
+        aria-label={language === "text" ? "Code" : `${language} code`}
         customStyle={{
           margin: 0,
           borderRadius: 0,
