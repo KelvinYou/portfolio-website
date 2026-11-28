@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { useChatControls } from "@/components/chat/chat-provider";
-import { cn } from "@/lib/utils";
+import { cn, fieldFocusWithin, fieldInputReset } from "@/lib/utils";
 
 const CHIPS = ["suggest_1", "suggest_2"] as const;
 
@@ -33,8 +33,8 @@ export function HeroAsk() {
           submit(value);
         }}
         className={cn(
-          "flex items-center gap-2 rounded-2xl border border-border bg-card/70 p-1.5 pl-4 backdrop-blur transition-[border-color,box-shadow]",
-          "focus-within:border-primary/60 focus-within:shadow-[0_0_0_3px_rgba(0,240,255,0.12)]",
+          "flex items-center gap-2 rounded-2xl border border-border bg-card/70 p-1.5 pl-4 backdrop-blur",
+          fieldFocusWithin,
         )}
       >
         <Sparkles className="size-4 shrink-0 text-primary-ink" aria-hidden />
@@ -44,7 +44,10 @@ export function HeroAsk() {
           maxLength={500}
           placeholder={t("hero_placeholder")}
           aria-label={t("hero_label")}
-          className="min-w-0 flex-1 border-0 bg-transparent py-2 text-sm outline-none placeholder:text-muted-foreground sm:text-base"
+          className={cn(
+            "min-w-0 flex-1 border-0 bg-transparent py-2 text-sm placeholder:text-muted-foreground sm:text-base",
+            fieldInputReset,
+          )}
         />
         <button
           type="submit"
