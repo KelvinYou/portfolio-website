@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { HeroVisual } from "@/components/sections/hero-visual";
-import { ArrowRight, FileText, Sparkles } from "lucide-react";
-import { OPEN_CHAT_EVENT } from "@/components/chat/ask-kelvin";
+import { ArrowRight, FileText } from "lucide-react";
+import { HeroAsk } from "@/components/sections/hero-ask";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { MagneticButton } from "@/components/ui/magnetic-button";
@@ -95,11 +95,21 @@ export function HeroSection() {
               {t("lead")}
             </motion.p>
 
+            {/* The assistant, inline. Asking opens the full-screen chat. */}
+            <motion.div
+              className="mt-8"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.58 }}
+            >
+              <HeroAsk />
+            </motion.div>
+
             {/* Actions — the hero had none. The counters that used to sit
                 here (years, project count) are the weakest numbers on the
                 page and are covered by the About proof row. */}
             <motion.div
-              className="mt-9 flex flex-wrap items-center gap-3"
+              className="mt-6 flex flex-wrap items-center gap-3"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.62 }}
@@ -160,21 +170,6 @@ export function HeroSection() {
                   {tCommon("view_resume")}
                 </a>
               </MagneticButton>
-              {/* Hands the reader to the site assistant, which answers from
-                  the same records as the page and links its sources. */}
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new Event(OPEN_CHAT_EVENT))}
-                className="group inline-flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <Sparkles
-                  className="h-4 w-4 transition-colors group-hover:text-primary"
-                  aria-hidden="true"
-                />
-                <span className="border-b border-border pb-0.5 group-hover:border-primary">
-                  {t("cta_ask")}
-                </span>
-              </button>
             </motion.div>
 
             {/* Social links */}

@@ -1,4 +1,5 @@
 import { AskKelvin } from "@/components/chat/ask-kelvin";
+import { ChatProvider } from "@/components/chat/chat-provider";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { PageTransition } from "@/components/layout/page-transition";
@@ -17,12 +18,14 @@ export default function MainLayout({
     posts: getAllPostsMeta().length,
   };
 
+  // One provider around the page so the hero input and the launcher share
+  // the same conversation.
   return (
-    <>
+    <ChatProvider corpus={corpus}>
       <Navbar />
       <PageTransition>{children}</PageTransition>
       <Footer />
-      <AskKelvin corpus={corpus} />
-    </>
+      <AskKelvin />
+    </ChatProvider>
   );
 }

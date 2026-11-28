@@ -24,8 +24,7 @@
   "hero": {
     "role": "AI-native Software Engineer · Agent Systems · Fintech Payments",
     "lead": "I build agents I don't trust — so they audit each other. Day job: payment software on a platform serving 20,000+ users.",
-    "cta_primary": "See the agent system",
-    "cta_ask": "Ask the AI about my work"
+    "cta_primary": "See the agent system"
   },
   "sections": {
     "about_heading": "How I Work",
@@ -151,10 +150,17 @@
     "empty_title": "Ask about Kelvin's work",
     "empty_caption": "I answer from his {roles} roles, {projects} projects and {posts} blog posts, and link where each answer comes from.",
     "reading": "Reading {roles} roles, {projects} projects and {posts} posts…",
-    "sources": "Sources",
     "copy": "Copy",
     "copied": "Copied",
     "new_chat": "New chat",
-    "whatsapp_cta": "Ask on WhatsApp"
+    "whatsapp_cta": "Ask on WhatsApp",
+    "hero_placeholder": "Ask anything about my work…",
+    "hero_label": "Ask the AI assistant about Kelvin's work",
+    "follow_ups": "Ask next",
+    "answer_failed": "That answer didn't come through. Try asking another way.",
+    "card_no_result": "no measured result",
+    "card_wrote_about": "Wrote about this",
+    "card_reading": "Reading list",
+    "card_contact": "Draft an email to Kelvin · {topic}"
   }
 }
