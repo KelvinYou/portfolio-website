@@ -4,6 +4,12 @@ date: "2026-08-17"
 description: "A double-submitted batch payment must not pay twice. There is no idempotency key anywhere in the flow — the guard is a compare-and-set on the status column, and the interesting part is what has to happen before it."
 tags: ["Kotlin", "Concurrency", "Fintech", "System Design", "Databases"]
 author: "Kelvin You"
+featured: true
+topic: "Payments correctness"
+tldr:
+  - "Every fallible check runs before the lock, so failure is side-effect-free."
+  - "Concurrent edits serialise on an explicit row lock, not on hope."
+  - "The uniqueness constraint that guards the row set actually constrains the values the client sends."
 ---
 
 **TL;DR**
