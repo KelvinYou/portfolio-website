@@ -11,6 +11,7 @@ This directory owns durable project knowledge. `AGENTS.md` stays a short instruc
 | Styling, fonts, colors or animations | [Design system](design-system.md) |
 | Experience, project or profile copy | [Portfolio content guide](content-guide.md) |
 | Blog publishing or MDX behavior | [Blog system](blog.md) |
+| Ask-about-Kelvin AI chat, its cost and limits | [AI chat](ai-chat.md) |
 | Branching, CI gate, rollback or resume tags | [Version control and release](release.md) |
 | Product scope and requirements | [Requirements](../REQUIREMENTS.md) |
 | Setup and running the project | [README](../README.md) |
