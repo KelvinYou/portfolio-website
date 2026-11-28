@@ -2,6 +2,37 @@
 
 Paths in this document are relative to the repository root.
 
+## Personal mascot
+
+The homepage uses the cartoon technology human as a decorative companion. Export
+only finished transparent WebP assets to `public/images/tech-human/`; preserve
+intrinsic proportions, responsive sizes and empty decorative alt text.
+
+- **Page pattern:** existing two-column introduction and single-column contact.
+- **Reused components/assets:** hero terminal, buttons, MailComposer, theme tokens,
+  Framer Motion and the owner's finished human mascot WebPs.
+- **New design decisions:** code-first interaction refinement within the existing
+  layout; short pose crossfades and a bounded spring response to fine-pointer
+  movement, without continuous ambient animation or extra controls.
+
+`InteractiveMascot` owns decorative pose rendering and fine-pointer movement.
+The parent section owns the interaction state: project-link hover/focus presents
+with `point`, resume-link hover/focus selects `think`, and the default is `work`.
+Contact uses `wave`, then `celebrate` while the mail composer is hovered or
+contains keyboard focus. Moving focus between its controls must retain that state.
+Mouse hover must not replace normal link, keyboard or touch behavior.
+
+Pose images share a fixed square frame to prevent layout shifts. Keep the default
+pose until a requested image has loaded. Only hero poses load eagerly; contact
+poses load lazily. Reduced-motion disables both the pointer response and pose
+transitions; state changes remain visible. Touch pointers do not trigger hover
+tracking. The terminal remains readable HTML and is stationary.
+
+The design references the repository's installed `frontend-design` skill and the
+[Vercel web-animation-design guide](https://github.com/vercel-labs/open-agents/blob/main/.agents/skills/web-animation-design/SKILL.md).
+The source photograph and generation records stay private. These are animated
+compositions of static images, not rigged or independently moving facial features.
+
 ## Blog reading treatment
 
 Blog routes use a restrained editorial treatment within the existing theme:
