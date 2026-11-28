@@ -133,5 +133,23 @@
     "en": "English",
     "zh": "中文",
     "ms": "Bahasa Melayu"
+  },
+  "chat": {
+    "launcher": "Tanya tentang Kelvin",
+    "open": "Buka pembantu",
+    "close": "Tutup pembantu",
+    "title": "Tanya tentang Kelvin",
+    "subtitle": "Pembantu AI · jawapan daripada laman ini sahaja",
+    "intro": "Tanya tentang pengalaman, projek atau tulisan Kelvin. Jawapan menyertakan sumber.",
+    "suggest_1": "Apa yang Kelvin telah hasilkan dalam pembayaran?",
+    "suggest_2": "Apa yang dia bina dengan ejen LLM?",
+    "suggest_3": "Catatan blog mana patut saya baca dahulu?",
+    "placeholder": "Tanya soalan…",
+    "send": "Hantar",
+    "stop": "Henti",
+    "thinking": "Sedang berfikir",
+    "unavailable": "Pembantu tidak tersedia sekarang. Anda boleh hubungi Kelvin terus melalui",
+    "disclaimer": "AI boleh tersilap — semak sumber yang dipautkan. Jangan kongsi data peribadi.",
+    "whatsapp_greeting": "Hi Kelvin, saya datang dari portfolio anda dan ingin bertanya:"
   }
 }
