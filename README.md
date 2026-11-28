@@ -59,6 +59,10 @@ NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=
 
 Firestore access rules for blog views and comments live in `firestore.rules`.
 
+The "Ask about Kelvin" chat needs `GOOGLE_GENERATIVE_AI_API_KEY` (Gemini API
+free tier, no card). Without it, the widget shows a WhatsApp fallback. See
+[docs/ai-chat.md](docs/ai-chat.md) for the setup.
+
 ## Scripts
 
 | Command | Purpose |

@@ -22,7 +22,7 @@ src/
 │   │   │   └── products-services/# /products-services page
 │   │   └── (admin)/mdx-editor/   # Admin route (MDX editor)
 │   ├── resume/route.tsx          # /resume — serves the PDF directly (unprefixed, English only)
-│   ├── api/                      # API routes (mdx-files, og)
+│   ├── api/                      # API routes (mdx-files, og, chat — see ai-chat.md)
 │   ├── globals.css               # Global styles + CSS variables + design tokens
 │   ├── layout.tsx                # Root layout (fonts, metadata, ThemeProvider)
 │   ├── robots.ts                 # SEO: robots.txt
