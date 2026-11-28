@@ -18,8 +18,8 @@
     "primary": "Primary"
   },
   "hero": {
-    "role": "AI-native Software Engineer · Agent Systems · Fintech Payments",
-    "lead": "I build agents I don't trust — so they audit each other. Day job: payment software on a platform serving 20,000+ users.",
+    "role": "{title}",
+    "lead": "{lead}",
     "cta_primary": "See the agent system"
   },
   "sections": {
@@ -44,7 +44,7 @@
     "skills_layer_ai_label": "AI systems",
     "skills_layer_ai_source": "Personal-OS · ai-stock-analysis — public repos, weekly cadence, no paying users",
     "skills_layer_interface_label": "Interface",
-    "skills_layer_interface_source": "dtcpay app · Simpletruss · Tencent / MiHoYo analytics dashboards",
+    "skills_layer_interface_source": "dtcpay app · Simpletruss · Tencent analytics dashboards",
     "skills_layer_server_label": "Server & data",
     "skills_layer_server_source": "dtcpay payments backend, Kotlin + Spring Boot",
     "skills_layer_ops_label": "Ship & ops",

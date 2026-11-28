@@ -75,7 +75,7 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
             >
-              {t("role")}
+              {t("role", { title: personalInfo.title })}
             </motion.p>
 
             {/* Lead. The hero used to render no prose at all — only labels,
@@ -92,7 +92,7 @@ export function HeroSection() {
               }}
               style={{ letterSpacing: "-0.01em" }}
             >
-              {t("lead")}
+              {t("lead", { lead: personalInfo.lead })}
             </motion.p>
 
             {/* The assistant, inline. Asking opens the full-screen chat. */}

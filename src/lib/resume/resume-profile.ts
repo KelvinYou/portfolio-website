@@ -85,9 +85,10 @@ interface VariantConfig {
 
 const variants: Record<ResumeVariant, VariantConfig> = {
   "ai-product": {
-    title: "Full-stack Engineer · LLM Agents & AI Products · Fintech Payments",
-    summary:
-      "Full-stack engineer on dtcpay's production payments platform (20,000+ users): React and React Native front ends, Kotlin + Spring Boot services. I build LLM agent systems on the Claude Agent SDK — MCP tool servers, hybrid RAG, multi-agent debate, and evaluations that score past outputs against real outcomes. 3+ years across fintech, enterprise SaaS and Tencent-scale analytics.",
+    // The default resume tells the same story as the site: it reads the
+    // canonical positioning from data.ts instead of keeping its own copy.
+    title: personalInfo.title,
+    summary: personalInfo.summary,
     projectTitles: ["Multi-Agent Stock Analysis", "Personal-OS"],
     dtcpayBullets: [
       "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",

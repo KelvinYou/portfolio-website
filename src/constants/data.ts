@@ -260,7 +260,12 @@ const profilePhotoPath = "/images/profile-portrait.png";
 
 export const personalInfo = {
   name: "Kelvin You",
-  title: "Full-stack Engineer · React / Kotlin · Fintech Payments & LLM Agents",
+  // Single source for the positioning line: the default /resume (ai-product
+  // variant), the hero role line (en), OG image, manifest, JSON-LD jobTitle
+  // and the chat's grounding all read these three fields.
+  title: "Full-stack Engineer · LLM Agents & AI Products · Fintech Payments",
+  /** The hero's one sentence. Every clause is a claim the resume makes. */
+  lead: "I ship React and Kotlin on a payments platform serving 20,000+ users — and build LLM agents that audit each other.",
   fullname: "Kelvin You Kok Eng",
   contact: {
     email: "ykekelvin0220@gmail.com",
@@ -273,7 +278,8 @@ export const personalInfo = {
   profilePicture: profilePhotoPath,
   profileAvatar: profilePhotoPath,
   memoji: "/images/memoji.png",
-  summary: `Software engineer on a production payment platform serving 20,000+ users at dtcpay — React and React Native at the front, Kotlin at the back: cross-currency batch payments, fail-closed PII masking, AML review workflows. Off the clock, multi-agent LLM systems on the Claude Agent SDK — MCP tool servers, agent debate, and walk-forward evals that grade past calls.`,
+  summary:
+    "Full-stack engineer on dtcpay's production payments platform (20,000+ users): React and React Native front ends, Kotlin + Spring Boot services. I build LLM agent systems on the Claude Agent SDK — MCP tool servers, hybrid RAG, multi-agent debate, and evaluations that score past outputs against real outcomes. 3+ years across fintech, enterprise SaaS and Tencent-scale analytics.",
 };
 
 // The About section's proof row. These are the same facts the resume summary
