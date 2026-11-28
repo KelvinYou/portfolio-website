@@ -1,78 +1,73 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { educations } from "@/constants";
-import {
-  CredentialEntry,
-  InstitutionMasthead,
-} from "@/components/education/credential-entry";
-import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
-import { staggerContainer, defaultViewport } from "@/lib/animations";
-import type { Education } from "@/types";
+import { fadeIn, defaultViewport } from "@/lib/animations";
+
+const year = (date: string) => date.slice(0, 4);
 
 /**
- * Grouped by institution, order preserved. Two credentials from one school
- * across four unbroken years is a fact about this record, and the previous
- * layout dealt them onto opposite sides of a centre timeline where nothing
- * said they were the same place.
- *
- * Computed at module scope: `educations` is a static import, so this runs once
- * at load rather than on every render.
+ * One line per credential. Three-plus years into work, the degree is a
+ * checkbox a reader confirms, not a section they read; the full masthead
+ * layout ran ~1,350px. Two decimals on CGPA: the diploma transcript carries
+ * four (3.7439), which read as false precision in a headline figure.
  */
-const byInstitution = educations.reduce<
-  { institution: string; entries: Education[] }[]
->((groups, edu) => {
-  const group = groups.find((g) => g.institution === edu.institution);
-  if (group) group.entries.push(edu);
-  else groups.push({ institution: edu.institution, entries: [edu] });
-  return groups;
-}, []);
-
 export function EducationsSection() {
   const t = useTranslations("sections");
 
   return (
-    <section id="education" className="py-32 md:py-40">
+    <section id="education">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <UnifiedSectionHeader
-          title={t("education_title")}
-          subtitle={t("education_subtitle")}
-        />
-
         <motion.div
           className="max-w-5xl"
-          variants={staggerContainer}
+          variants={fadeIn}
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
         >
-          {byInstitution.map((group, groupIndex) => (
-            // A `motion.div`, not a plain one: variants only propagate through
-            // motion components, so a bare wrapper here would cut the entries
-            // off from the stagger container and leave them un-animated.
-            // It stays a `div` rather than a `section` because globals.css
-            // carries a bare 6rem/8rem `section` padding rule outside any
-            // cascade layer, which no utility can undo.
-            <motion.div
-              key={group.institution}
-              className={groupIndex > 0 ? "mt-16 md:mt-20" : undefined}
-            >
-              {/* A single credential needs no masthead — its own entry already
-                  names the school. */}
-              {group.entries.length > 1 && (
-                <InstitutionMasthead educations={group.entries} />
-              )}
-
-              {group.entries.map((edu, index) => (
-                <CredentialEntry
-                  key={`${edu.institution}-${edu.degree}`}
-                  education={edu}
-                  isHighest={groupIndex === 0 && index === 0}
-                />
-              ))}
-            </motion.div>
-          ))}
+          <h2 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+            {t("education_title")}
+          </h2>
+          <ul className="mt-4 divide-y divide-border border-y border-border">
+            {educations.map((edu) => (
+              <li
+                key={`${edu.institution}-${edu.degree}`}
+                className="flex flex-col gap-x-6 gap-y-1 py-4 md:flex-row md:items-baseline"
+              >
+                <p className="min-w-0 flex-1">
+                  <span className="font-heading font-semibold text-foreground">
+                    {edu.level}, {edu.degree}
+                  </span>
+                  <span className="text-muted-foreground">
+                    {" "}
+                    · {edu.institution}
+                  </span>
+                </p>
+                <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-mono text-xs text-muted-foreground">
+                  <span>
+                    {year(edu.startDate)}–{year(edu.endDate)}
+                  </span>
+                  <span className="text-foreground">
+                    {Number(edu.cgpa).toFixed(2)} CGPA
+                  </span>
+                  {edu.honor && <span>{edu.honor.label}</span>}
+                  {edu.documents.transcript && (
+                    <a
+                      href={edu.documents.transcript}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
+                    >
+                      {t("education_transcript")}
+                      <ArrowUpRight className="size-3" aria-hidden />
+                    </a>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </div>
     </section>

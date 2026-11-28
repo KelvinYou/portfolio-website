@@ -1,10 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
 import Image from "next/image";
-import Link from "next/link";
 import { aboutProofPoints, personalInfo } from "@/constants";
 import { fadeIn, defaultViewport } from "@/lib/animations";
 import { useTranslations } from "next-intl";
@@ -18,7 +17,7 @@ import { useTranslations } from "next-intl";
  * scroll above SkillsSection, which is the component that owns that list.
  *
  * What is left is the text that only Kelvin could have written: three
- * figures, and the thing currently being built.
+ * figures and a portrait.
  */
 export function AboutSection() {
   const t = useTranslations("sections");
@@ -68,23 +67,23 @@ export function AboutSection() {
             ))}
           </motion.dl>
 
-          {/* Portrait and live project sit in one row as siblings of matched
-              height. The photo used to own a full column and dictate the
-              section's height, which is what produced the void beside it. */}
-          <div className="mt-8 grid gap-6 md:grid-cols-5 md:items-stretch">
+          {/* Portrait only. The "currently building" card that sat beside it
+              repeated the stock-analysis pipeline already in the hero
+              terminal and leading the Projects section right below. */}
+          <div className="mt-8">
             <motion.div
               variants={fadeIn}
               initial="hidden"
               whileInView="visible"
               viewport={defaultViewport}
-              className="group relative order-2 aspect-square overflow-hidden rounded-3xl ring-1 ring-border shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] md:order-1 md:col-span-2 md:aspect-auto"
+              className="group relative aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-border shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] md:aspect-[21/9]"
             >
               <Image
                 src={personalInfo.profilePicture}
                 alt={`Portrait of ${personalInfo.fullname}`}
                 fill
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="object-cover object-[66%_82%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                sizes="(min-width: 1024px) 1024px, 100vw"
+                className="object-cover object-[66%_82%] md:object-[60%_68%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                 priority={false}
               />
               {/* Top scrim keeps the location pill legible; the bottom fade
@@ -109,40 +108,6 @@ export function AboutSection() {
                 />
                 {personalInfo.contact.location}
               </p>
-            </motion.div>
-
-            {/* The section's one forward link. About is section 2 of 7, so a
-              Contact button here asked for the sale before any proof and
-              scrolled the reader past Skills, Projects and Experience to do
-              it. The live pipeline has a featured project two sections down;
-              that's the next click. */}
-            <motion.div
-              variants={fadeIn}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="order-1 md:order-2 md:col-span-3"
-            >
-              <Link
-                href="/#projects"
-                className="group flex h-full flex-col justify-between rounded-3xl border border-primary/20 bg-primary/[0.05] p-6 transition-colors duration-300 hover:border-primary/40 hover:bg-primary/[0.09] sm:p-8"
-              >
-                <div>
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-ink">
-                    {t("about_current_label")}
-                  </p>
-                  <p className="mt-5 text-lg leading-relaxed text-foreground/85 sm:text-xl">
-                    {t("about_current_detail")}
-                  </p>
-                </div>
-                <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary-ink">
-                  {t("about_current_cta")}
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
             </motion.div>
           </div>
         </div>

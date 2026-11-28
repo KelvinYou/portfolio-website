@@ -9,9 +9,9 @@ import { NavItem, SectionItem } from "@/types";
 export const sections: SectionItem[] = [
   { id: "home", labelKey: "home" },
   { id: "about", labelKey: "about" },
-  { id: "skills", labelKey: "skills" },
   { id: "projects", labelKey: "projects" },
   { id: "experience", labelKey: "experience" },
+  { id: "skills", labelKey: "skills" },
   { id: "education", labelKey: "education" },
   { id: "contact", labelKey: "contact" },
 ];
