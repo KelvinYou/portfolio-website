@@ -38,6 +38,24 @@ const Bullet = ({ children }: { children: string }) => (
   </View>
 );
 
+/**
+ * "Bachelor (Hons)" + "Software Engineering (Honours)" read as the honours
+ * twice. A resume line names the credential once: "Bachelor of Software
+ * Engineering (Honours)".
+ */
+const formatCredential = (level: string, degree: string) => {
+  const baseLevel = level.replace(/\s*\(Hons\)$/, "");
+  return /\(Honours\)$/.test(degree)
+    ? `${baseLevel} of ${degree}`
+    : `${level} — ${degree}`;
+};
+
+/** "+60183732752" → "+60 18-373 2752"; any other shape passes through. */
+const formatMalaysianMobile = (phone: string) => {
+  const match = /^\+60(1\d)(\d{3,4})(\d{4})$/.exec(phone);
+  return match ? `+60 ${match[1]}-${match[2]} ${match[3]}` : phone;
+};
+
 const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
   const resumeProfile = getResumeProfile(variant);
   const { personalInfo } = resumeProfile;
@@ -58,7 +76,7 @@ const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
       id: "phone",
       node: (
         <Link src={`tel:${contact.phone}`} style={styles.contactLink}>
-          {contact.phone}
+          {formatMalaysianMobile(contact.phone)}
         </Link>
       ),
     },
@@ -236,12 +254,16 @@ const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
                     the level as an eyebrow above the subject, but a resume line
                     has to read as the credential's full name. */}
                 <Text style={styles.role}>
-                  {`${education.level} — ${education.degree}`}
+                  {formatCredential(education.level, education.degree)}
                 </Text>
                 <Text style={styles.metaLine}>
                   <Text style={styles.company}>{education.institution}</Text>
                   <Text style={styles.companyMeta}>
-                    {` · ${education.location} · CGPA ${education.cgpa}`}
+                    {/* Location dropped: the header already says Kuala Lumpur,
+                        and it pushed Dean's List onto a wrapped second line. */}
+                    {` · CGPA ${education.cgpa}${
+                      education.honor ? ` · ${education.honor.label}` : ""
+                    }`}
                   </Text>
                 </Text>
               </View>

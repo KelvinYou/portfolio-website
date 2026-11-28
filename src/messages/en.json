@@ -23,14 +23,14 @@
   },
   "hero": {
     "badge": "Open to AI-native engineering roles",
-    "role": "AI-native Software Engineer",
-    "lead": "I build agents I don't trust — so they audit each other. Day job: payment software on a platform serving 9,000+ users.",
+    "role": "Full-stack Engineer · React / Kotlin · Fintech Payments",
+    "lead": "I build agents I don't trust — so they audit each other. Day job: payment software on a platform serving 20,000+ users.",
     "cta_primary": "See the agent system"
   },
   "sections": {
     "about_heading": "How I Work",
     "about_hook": "Payments taught me what it costs when a system is quietly wrong. I build agents like those stakes carried over.",
-    "about_proof_1": "Users in production",
+    "about_proof_1": "Users on the platform I ship to",
     "about_proof_2": "Debate pipeline, self-scored",
     "about_proof_3": "Front and back, shipped",
     "about_current_label": "Currently Building",
@@ -55,7 +55,7 @@
     "skills_layer_interface_label": "Interface",
     "skills_layer_interface_source": "dtcpay app · Simpletruss · Tencent / MiHoYo analytics dashboards",
     "skills_layer_server_label": "Server & data",
-    "skills_layer_server_source": "dtcpay payments backend, Kotlin · PTIB, paid for by 3 centres",
+    "skills_layer_server_source": "dtcpay payments backend, Kotlin + Spring Boot",
     "skills_layer_ops_label": "Ship & ops",
     "skills_gap_label": "Studied, never shipped",
     "skills_gap_note": "— current learning target, kept off the resume",

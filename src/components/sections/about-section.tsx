@@ -84,10 +84,7 @@ export function AboutSection() {
                 alt={`Portrait of ${personalInfo.fullname}`}
                 fill
                 sizes="(min-width: 768px) 40vw, 100vw"
-                /* Anchored on the face (~62% across, ~30% down in the source),
-                 not on the top edge, so the crop holds the face high in the
-                 frame instead of leading with the mountain behind it. */
-                className="object-cover object-[62%_30%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                className="object-cover object-[66%_82%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                 priority={false}
               />
               {/* Top scrim keeps the location pill legible; the bottom fade

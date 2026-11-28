@@ -24,13 +24,13 @@
   "hero": {
     "badge": "开放 AI 原生工程岗位机会",
     "role": "AI 原生软件工程师",
-    "lead": "我不信任自己写的 agent——所以让它们互相审查。白天，我在服务 9,000+ 用户的支付平台开发软件。",
+    "lead": "我不信任自己写的 agent——所以让它们互相审查。白天，我在服务 20,000+ 用户的支付平台开发软件。",
     "cta_primary": "看我的 Agent 系统"
   },
   "sections": {
     "about_heading": "我的工作方式",
     "about_hook": "支付让我知道一个系统悄悄出错的代价。我写 agent 的时候，当那份代价还在。",
-    "about_proof_1": "生产环境用户数",
+    "about_proof_1": "我参与交付的平台用户数",
     "about_proof_2": "辩论流水线，自我评分",
     "about_proof_3": "前后端都自己交付",
     "about_current_label": "当前在做",
@@ -55,7 +55,7 @@
     "skills_layer_interface_label": "前端界面",
     "skills_layer_interface_source": "dtcpay App · Simpletruss · 腾讯 / 米哈游 数据看板",
     "skills_layer_server_label": "服务端与数据",
-    "skills_layer_server_source": "dtcpay 支付后端，Kotlin · PTIB，3 家中心付费使用",
+    "skills_layer_server_source": "dtcpay 支付后端，Kotlin + Spring Boot",
     "skills_layer_ops_label": "部署与运维",
     "skills_gap_label": "学过，但没上过线",
     "skills_gap_note": "—— 当前学习目标，简历里不写",
