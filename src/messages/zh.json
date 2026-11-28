@@ -18,8 +18,8 @@
     "primary": "主导航"
   },
   "hero": {
-    "role": "AI 原生软件工程师 · Agent 系统 · 金融科技支付",
-    "lead": "我不信任自己写的 agent——所以让它们互相审查。白天，我在服务 20,000+ 用户的支付平台开发软件。",
+    "role": "全栈工程师 · LLM Agent 与 AI 产品 · 金融科技支付",
+    "lead": "我在服务 20,000+ 用户的支付平台上交付 React 和 Kotlin 功能——也打造会互相审查的 LLM agent。",
     "cta_primary": "看我的 Agent 系统"
   },
   "sections": {
@@ -44,7 +44,7 @@
     "skills_layer_ai_label": "AI 系统",
     "skills_layer_ai_source": "Personal-OS · ai-stock-analysis —— 公开仓库，每周迭代，无付费用户",
     "skills_layer_interface_label": "前端界面",
-    "skills_layer_interface_source": "dtcpay App · Simpletruss · 腾讯 / 米哈游 数据看板",
+    "skills_layer_interface_source": "dtcpay App · Simpletruss · 腾讯数据看板",
     "skills_layer_server_label": "服务端与数据",
     "skills_layer_server_source": "dtcpay 支付后端，Kotlin + Spring Boot",
     "skills_layer_ops_label": "部署与运维",

@@ -18,8 +18,8 @@
     "primary": "Utama"
   },
   "hero": {
-    "role": "Jurutera Perisian AI-native · Sistem Ejen · Pembayaran Fintech",
-    "lead": "Saya bina ejen yang saya tak percaya — jadi mereka saling mengaudit. Kerja harian: membina perisian pembayaran pada platform yang melayani 20,000+ pengguna.",
+    "role": "Jurutera Full-stack · Ejen LLM & Produk AI · Pembayaran Fintech",
+    "lead": "Saya menghantar React dan Kotlin di platform pembayaran yang melayani 20,000+ pengguna — dan membina ejen LLM yang saling mengaudit.",
     "cta_primary": "Lihat sistem ejen saya"
   },
   "sections": {
@@ -44,7 +44,7 @@
     "skills_layer_ai_label": "Sistem AI",
     "skills_layer_ai_source": "Personal-OS · ai-stock-analysis — repo awam, kadens mingguan, tiada pengguna berbayar",
     "skills_layer_interface_label": "Antara muka",
-    "skills_layer_interface_source": "Aplikasi dtcpay · Simpletruss · papan pemuka analitik Tencent / MiHoYo",
+    "skills_layer_interface_source": "Aplikasi dtcpay · Simpletruss · papan pemuka analitik Tencent",
     "skills_layer_server_label": "Pelayan & data",
     "skills_layer_server_source": "Backend pembayaran dtcpay, Kotlin + Spring Boot",
     "skills_layer_ops_label": "Hantar & ops",
