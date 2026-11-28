@@ -22,10 +22,10 @@
     "primary": "Utama"
   },
   "hero": {
-    "badge": "Terbuka untuk peranan kejuruteraan AI-native",
-    "role": "Jurutera Perisian AI-native",
+    "role": "Jurutera Perisian AI-native · Sistem Ejen · Pembayaran Fintech",
     "lead": "Saya bina ejen yang saya tak percaya — jadi mereka saling mengaudit. Kerja harian: membina perisian pembayaran pada platform yang melayani 20,000+ pengguna.",
-    "cta_primary": "Lihat sistem ejen saya"
+    "cta_primary": "Lihat sistem ejen saya",
+    "cta_ask": "Tanya AI tentang kerja saya"
   },
   "sections": {
     "about_heading": "Cara Saya Bekerja",
@@ -33,13 +33,9 @@
     "about_proof_1": "Pengguna platform tempat saya membina",
     "about_proof_2": "Saluran debat, dinilai sendiri",
     "about_proof_3": "Depan dan belakang, dihantar",
-    "about_current_label": "Sedang Membina",
-    "about_current_detail": "Saluran analisis saham multi-ejen atas Claude Agent SDK — empat ejen penganalisis, peringkat debat, dan gelung outcome memory yang menilai keputusan lampaunya sendiri.",
-    "about_current_cta": "Lihat saluran itu",
     "experience_title": "Pengalaman",
     "experience_subtitle": "Dari platform fintech produksi hingga sistem agentic yang saya bina sendiri.",
     "education_title": "Pendidikan",
-    "education_subtitle": "Dua kelayakan, satu institusi, empat tahun tanpa putus. Sijil dan transkrip tersedia untuk semakan.",
     "projects_title": "Projek",
     "projects_subtitle": "Setiap satu dengan hasil terukur yang dihasilkannya — dan ruang kosong yang jujur apabila tiada.",
     "projects_see_all": "Semua {count} projek",
@@ -67,7 +63,10 @@
     "projects_page_intro": "{count} projek, dikumpulkan mengikut jenisnya. Terbaharu dahulu dalam setiap kumpulan.",
     "projects_page_legend": "Lajur kanan: hasil terukur, dan sama ada anda boleh melihatnya sendiri.",
     "projects_kind_product": "Produk",
-    "projects_group_product_note": "Dibina untuk digunakan, lengkap dengan pengebilan. Yang sudah langsung membawa URL di lajur kanan."
+    "projects_group_product_note": "Dibina untuk digunakan, lengkap dengan pengebilan. Yang sudah langsung membawa URL di lajur kanan.",
+    "experience_earlier": "Peranan terdahulu ({count})",
+    "experience_earlier_hide": "Sembunyikan peranan terdahulu",
+    "education_transcript": "Transkrip"
   },
   "blog": {
     "title": "Penulisan",

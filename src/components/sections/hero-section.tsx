@@ -3,7 +3,8 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { HeroVisual } from "@/components/sections/hero-visual";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, FileText, Sparkles } from "lucide-react";
+import { OPEN_CHAT_EVENT } from "@/components/chat/ask-kelvin";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { MagneticButton } from "@/components/ui/magnetic-button";
@@ -35,26 +36,6 @@ export function HeroSection() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           {/* Left: Content */}
           <div className="max-w-3xl">
-            {/* Availability pill. This used to hold a second identity
-                tagline; two labels chained with a middot read as hedging,
-                so the identity claim now lives in exactly one place (the
-                role line) and the pill carries the thing a recruiter
-                actually scans for. */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/[0.06] px-4 py-1.5 backdrop-blur-sm"
-            >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-              </span>
-              <p className="text-xs font-medium text-primary-ink">
-                {t("badge")}
-              </p>
-            </motion.div>
-
             {/* Name — the only element at display scale. */}
             <motion.h1
               className="hero-heading"
@@ -179,6 +160,21 @@ export function HeroSection() {
                   {tCommon("view_resume")}
                 </a>
               </MagneticButton>
+              {/* Hands the reader to the site assistant, which answers from
+                  the same records as the page and links its sources. */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_CHAT_EVENT))}
+                className="group inline-flex items-center gap-2 rounded-xl px-3 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Sparkles
+                  className="h-4 w-4 transition-colors group-hover:text-primary"
+                  aria-hidden="true"
+                />
+                <span className="border-b border-border pb-0.5 group-hover:border-primary">
+                  {t("cta_ask")}
+                </span>
+              </button>
             </motion.div>
 
             {/* Social links */}
