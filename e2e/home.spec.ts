@@ -48,6 +48,21 @@ test.describe("homepage", () => {
     expect(errors).toEqual([]);
   });
 
+  test("hero positioning is the same text the resume reads", async ({
+    page,
+  }) => {
+    // data.ts personalInfo is the single source; /resume renders the same
+    // fields, so the site and the PDF cannot tell different stories.
+    await page.goto("/");
+    const hero = page.locator("#home");
+    await expect(
+      hero.getByText(personalInfo.title, { exact: true }),
+    ).toBeVisible();
+    await expect(
+      hero.getByText(personalInfo.lead, { exact: true }),
+    ).toBeVisible();
+  });
+
   test("sections render in reading order", async ({ page }) => {
     await page.goto("/");
     const ids = await page
