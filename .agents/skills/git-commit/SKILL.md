@@ -48,9 +48,9 @@ Follow conventional commits format matching this project's style:
 type(scope): concise description of WHY, not WHAT
 
 [optional body for non-obvious changes]
-
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 ```
+
+Do not add a `Co-Authored-By` trailer for Claude or any AI model.
 
 **Types** (from this project's history):
 - `feat` — new functionality
@@ -77,8 +77,6 @@ Use a heredoc to preserve formatting:
 ```bash
 git commit -m "$(cat <<'EOF'
 type(scope): message here
-
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
 EOF
 )"
 ```
