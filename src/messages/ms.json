@@ -139,17 +139,23 @@
     "open": "Buka pembantu",
     "close": "Tutup pembantu",
     "title": "Tanya tentang Kelvin",
-    "subtitle": "Pembantu AI · jawapan daripada laman ini sahaja",
-    "intro": "Tanya tentang pengalaman, projek atau tulisan Kelvin. Jawapan menyertakan sumber.",
+    "subtitle": "Jawapan daripada laman ini, dengan sumber",
     "suggest_1": "Apa yang Kelvin telah hasilkan dalam pembayaran?",
     "suggest_2": "Apa yang dia bina dengan ejen LLM?",
     "suggest_3": "Catatan blog mana patut saya baca dahulu?",
     "placeholder": "Tanya soalan…",
     "send": "Hantar",
     "stop": "Henti",
-    "thinking": "Sedang berfikir",
-    "unavailable": "Pembantu tidak tersedia sekarang. Anda boleh hubungi Kelvin terus melalui",
+    "unavailable": "Pembantu tidak dapat menjawab sekarang. Kelvin membalas di WhatsApp, dan soalan anda sudah diisi.",
     "disclaimer": "AI boleh tersilap — semak sumber yang dipautkan. Jangan kongsi data peribadi.",
-    "whatsapp_greeting": "Hi Kelvin, saya datang dari portfolio anda dan ingin bertanya:"
+    "whatsapp_greeting": "Hi Kelvin, saya datang dari portfolio anda dan ingin bertanya:",
+    "empty_title": "Tanya tentang kerja Kelvin",
+    "empty_caption": "Saya menjawab daripada {roles} peranan, {projects} projek dan {posts} catatan blognya, dan memautkan sumber setiap jawapan.",
+    "reading": "Membaca {roles} peranan, {projects} projek dan {posts} catatan…",
+    "sources": "Sumber",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "new_chat": "Sembang baharu",
+    "whatsapp_cta": "Tanya di WhatsApp"
   }
 }

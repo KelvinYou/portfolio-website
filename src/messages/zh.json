@@ -139,17 +139,23 @@
     "open": "打开助手",
     "close": "关闭助手",
     "title": "了解 Kelvin",
-    "subtitle": "AI 助手 · 只根据本站内容回答",
-    "intro": "可以问 Kelvin 的工作经历、项目或文章，回答会附上来源。",
+    "subtitle": "根据本站内容回答，附来源",
     "suggest_1": "Kelvin 在支付方面做过什么？",
     "suggest_2": "他用 LLM agent 做过什么？",
     "suggest_3": "我应该先读哪篇文章？",
     "placeholder": "输入你的问题…",
     "send": "发送",
     "stop": "停止",
-    "thinking": "思考中",
-    "unavailable": "助手暂时不可用，你可以直接通过以下方式联系 Kelvin：",
+    "unavailable": "助手暂时无法回答。Kelvin 会在 WhatsApp 回复，你的问题已经帮你填好。",
     "disclaimer": "AI 可能出错，请以链接来源为准。请勿输入个人隐私信息。",
-    "whatsapp_greeting": "Hi Kelvin，我从你的作品集网站过来，想问一下："
+    "whatsapp_greeting": "Hi Kelvin，我从你的作品集网站过来，想问一下：",
+    "empty_title": "问问 Kelvin 的工作",
+    "empty_caption": "我根据他的 {roles} 段经历、{projects} 个项目和 {posts} 篇文章回答，并附上每个回答的出处。",
+    "reading": "正在阅读 {roles} 段经历、{projects} 个项目和 {posts} 篇文章…",
+    "sources": "来源",
+    "copy": "复制",
+    "copied": "已复制",
+    "new_chat": "新对话",
+    "whatsapp_cta": "在 WhatsApp 提问"
   }
 }
