@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 import { useChatControls } from "@/components/chat/chat-provider";
+import { useHeroActionsInView } from "@/lib/use-hero-actions-in-view";
 import { cn } from "@/lib/utils";
 
 // The overlay (dialog, markdown, cards) loads on first open, so pages only
@@ -22,6 +23,9 @@ const ChatOverlay = dynamic(() => import("@/components/chat/chat-overlay"), {
 export function AskKelvin() {
   const t = useTranslations("chat");
   const { open, setOpen } = useChatControls();
+  // The hero has its own assistant input; the launcher waits until it has
+  // scrolled away. ⌘K works either way.
+  const heroActions = useHeroActionsInView();
   // Mount the overlay on first open and keep it mounted, so closing keeps
   // the conversation and its scroll position.
   const [mounted, setMounted] = useState(false);
@@ -50,10 +54,13 @@ export function AskKelvin() {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={t("open")}
+        inert={heroActions}
         className={cn(
           // Solid inverse pill: glass on a void-black page disappeared.
           "btn-bold-hover fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-foreground text-sm font-medium text-background shadow-lg ring-1 ring-foreground/10 sm:right-6 sm:bottom-6 sm:pr-2 sm:pl-4",
           "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+          "transition-[opacity,transform] duration-300 motion-reduce:transition-none",
+          heroActions && "pointer-events-none translate-y-3 opacity-0",
           open && "hidden",
         )}
       >

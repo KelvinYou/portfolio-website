@@ -5,6 +5,7 @@ import { useState } from "react";
 import { HeroVisual } from "@/components/sections/hero-visual";
 import { ArrowRight, FileText } from "lucide-react";
 import { HeroAsk } from "@/components/sections/hero-ask";
+import { HERO_ACTIONS_ATTR } from "@/lib/use-hero-actions-in-view";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { MagneticButton } from "@/components/ui/magnetic-button";
@@ -108,6 +109,7 @@ export function HeroSection() {
                 here (years, project count) are the weakest numbers on the
                 page and are covered by the About proof row. */}
             <motion.div
+              {...{ [HERO_ACTIONS_ATTR]: "" }}
               className="mt-6 flex flex-wrap items-center gap-3"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
