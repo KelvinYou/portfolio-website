@@ -3,6 +3,7 @@ import React from "react";
 import { CodeBlock, InlineCode } from "./code-block";
 import { Gallery } from "@/components/gallery";
 import { ArticleCarousel } from "./article-carousel";
+import { ArticleFigure, FIGURE_MEDIA_CLASS } from "./article-figure";
 
 /**
  * Long-form styling for post bodies.
@@ -24,6 +25,36 @@ import { ArticleCarousel } from "./article-carousel";
  * (#86869A on #07070C, about 4.6:1) — legible for a date, thin for the two
  * thousand words underneath it.
  */
+
+// `![alt](src "caption")`: alt stays the accessible description; the optional
+// markdown title becomes the visible caption.
+function MdxImg(props: React.ComponentPropsWithoutRef<"img">) {
+  return (
+    <ArticleFigure caption={props.title}>
+      <Image
+        src={(props.src as string) || ""}
+        alt={props.alt || ""}
+        width={0}
+        height={0}
+        sizes="(min-width: 1024px) 44rem, 100vw"
+        className={FIGURE_MEDIA_CLASS}
+        style={{ maxWidth: "100%" }}
+      />
+    </ArticleFigure>
+  );
+}
+
+// Markdown wraps a standalone image in a paragraph, and a <figure> inside a
+// <p> is invalid HTML. A paragraph holding only images renders them bare.
+function isImageOnly(children: React.ReactNode) {
+  const items = React.Children.toArray(children).filter(
+    (child) => !(typeof child === "string" && child.trim() === ""),
+  );
+  return (
+    items.length > 0 &&
+    items.every((child) => React.isValidElement(child) && child.type === MdxImg)
+  );
+}
 
 const HEADING_BASE =
   "font-sans font-semibold tracking-[-0.02em] text-foreground scroll-mt-28";
@@ -70,12 +101,15 @@ export const mdxComponents = {
     />
   ),
 
-  p: (props: React.ComponentPropsWithoutRef<"p">) => (
-    <p
-      {...props}
-      className="mb-6 text-[1.0625rem] leading-[1.85] sm:text-[1.125rem] text-foreground/90"
-    />
-  ),
+  p: (props: React.ComponentPropsWithoutRef<"p">) =>
+    isImageOnly(props.children) ? (
+      <>{props.children}</>
+    ) : (
+      <p
+        {...props}
+        className="mb-6 text-[1.0625rem] leading-[1.85] sm:text-[1.125rem] text-foreground/90"
+      />
+    ),
 
   ol: (props: React.ComponentPropsWithoutRef<"ol">) => (
     <ol
@@ -119,17 +153,7 @@ export const mdxComponents = {
     <em {...props} className="italic" />
   ),
 
-  img: (props: React.ComponentPropsWithoutRef<"img">) => (
-    <Image
-      src={(props.src as string) || ""}
-      alt={props.alt || ""}
-      width={0}
-      height={0}
-      sizes="(min-width: 1024px) 44rem, 100vw"
-      className="my-8 h-auto w-full rounded-sm"
-      style={{ maxWidth: "100%" }}
-    />
-  ),
+  img: MdxImg,
 
   // Tables are the one element allowed to exceed the reading measure — a
   // four-column comparison wrapped to 68ch is unreadable. It scrolls in its

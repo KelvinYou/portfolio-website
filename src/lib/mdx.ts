@@ -14,6 +14,15 @@ export type Post = {
     image?: string;
     author: string;
     draft?: boolean;
+    /** Listed in the index's "Start here" block. */
+    featured?: boolean;
+    /** Short topic label shown on featured entries, e.g. "Agent systems". */
+    topic?: string;
+    /**
+     * Up to three "Key points" shown under the description. Taken from the
+     * post's own closing takeaways — never a claim the body does not make.
+     */
+    tldr?: string[];
   };
   /**
    * Raw markdown. There is no `serializedContent` any more: compilation moved
@@ -32,6 +41,47 @@ export const isDraft = (data: { draft?: boolean }) => data.draft === true;
 
 // Dev renders drafts so they can be reviewed; anywhere else they 404.
 export const draftsVisible = process.env.NODE_ENV !== "production";
+
+/** Most key points a post may show; extras are dropped with a warning. */
+export const TLDR_MAX = 3;
+
+function readTldr(value: unknown, slug: string): string[] | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!Array.isArray(value)) {
+    console.warn(`[mdx] ${slug}: \`tldr\` must be a list of strings`);
+    return undefined;
+  }
+  const items = value
+    .filter((item): item is string => typeof item === "string")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (items.length > TLDR_MAX) {
+    console.warn(
+      `[mdx] ${slug}: \`tldr\` has ${items.length} items; showing ${TLDR_MAX}`,
+    );
+  }
+  return items.length ? items.slice(0, TLDR_MAX) : undefined;
+}
+
+/** One normaliser for every loader, so a new field can't reach one path only. */
+function toFrontmatter(
+  data: Record<string, unknown>,
+  slug: string,
+): Post["frontmatter"] {
+  const topic = typeof data.topic === "string" ? data.topic.trim() : "";
+  return {
+    title: (data.title as string) || "Untitled",
+    date: (data.date as string) || new Date().toISOString(),
+    description: (data.description as string) || "",
+    tags: (data.tags as string[]) || [],
+    image: data.image as string | undefined,
+    author: (data.author as string) || "Anonymous",
+    draft: data.draft === true,
+    featured: data.featured === true,
+    topic: topic || undefined,
+    tldr: readTldr(data.tldr, slug),
+  };
+}
 
 export function getPostSlugs() {
   try {
@@ -61,20 +111,9 @@ export async function getPostBySlug(slug: string): Promise<Post> {
     const fileContents = fs.readFileSync(fullPath, "utf8");
     const { data, content } = matter(fileContents);
 
-    // Ensure all required frontmatter fields exist
-    const frontmatter = {
-      title: data.title || "Untitled",
-      date: data.date || new Date().toISOString(),
-      description: data.description || "",
-      tags: data.tags || [],
-      image: data.image,
-      author: data.author || "Anonymous",
-      draft: data.draft === true,
-    };
-
     return {
       slug: realSlug,
-      frontmatter: frontmatter as Post["frontmatter"],
+      frontmatter: toFrontmatter(data, realSlug),
       content,
     };
   } catch (error) {
@@ -101,6 +140,8 @@ export type PostIndexEntry = {
   date: string;
   description: string;
   tags: string[];
+  featured: boolean;
+  topic?: string;
   readingMinutes: number;
   /** Length in Latin-word equivalents, for sizing one post against another. */
   readingUnits: number;
@@ -118,6 +159,8 @@ export function getPostIndex(): PostIndexEntry[] {
       date: frontmatter.date,
       description: frontmatter.description,
       tags: frontmatter.tags,
+      featured: frontmatter.featured === true,
+      ...(frontmatter.topic && { topic: frontmatter.topic }),
       readingMinutes: minutes,
       readingUnits: units,
     };
@@ -176,15 +219,7 @@ export function getAllPostsMeta(): PostMeta[] {
 
         return {
           slug: realSlug,
-          frontmatter: {
-            title: data.title || "Untitled",
-            date: data.date || new Date().toISOString(),
-            description: data.description || "",
-            tags: data.tags || [],
-            image: data.image,
-            author: data.author || "Anonymous",
-            draft: data.draft === true,
-          } as Post["frontmatter"],
+          frontmatter: toFrontmatter(data, realSlug),
         };
       })
       .filter(({ frontmatter }) => !frontmatter.draft)

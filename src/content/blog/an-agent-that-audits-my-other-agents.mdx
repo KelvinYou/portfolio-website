@@ -4,6 +4,12 @@ date: "2026-08-24"
 description: "Self-graded agents are unfalsifiable. The fix isn't a better rubric — it's a pre-registered prediction and an auditor that can't edit what it audits."
 tags: ["Multi-Agent", "System Design", "Claude Code", "Evaluation", "Personal-OS"]
 author: "Kelvin You"
+featured: true
+topic: "Agent evaluation"
+tldr:
+  - "A prediction written after the outcome is not a prediction."
+  - "Make the record immutable, not the reviewer virtuous."
+  - "Give the auditor no write access to what it audits."
 ---
 
 Personal-OS runs a dozen or so agent skills on a weekly cadence. `weekly-review` scores the week and emits P0/P1/P2 objectives. `coach-planner` turns those objectives into a schedule. `wealth-manager` looks at money. `learning-agent` looks at what to study next.

@@ -12,7 +12,8 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
-import { ArticleOutline } from "./toc";
+import { KeyPoints } from "./key-points";
+import { ArticleOutline, ArticleRail } from "./toc";
 
 const HEADING_OFFSET_PX = 96;
 
@@ -46,43 +47,53 @@ export function BlogPostClient({
         <ArrowLeft className="size-3.5" aria-hidden="true" />
         {t("back")}
       </Link>
-      <header className="mt-7 sm:mt-10">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
-          <time dateTime={frontmatter.date}>
-            {formatDate(frontmatter.date)}
-          </time>
-          <span aria-hidden="true">·</span>
-          <span>{t("minutes", { count: readingMinutes })}</span>
-          <ViewCounter slug={slug} />
-        </p>
-        <h1 className="mt-4 text-balance font-sans text-[2rem] font-semibold leading-[1.17] tracking-[-0.035em] sm:text-[2.75rem]">
-          {frontmatter.title}
-        </h1>
-        {frontmatter.description && (
-          <p className="mt-5 text-[17px] leading-[1.7] text-muted-foreground sm:text-lg">
-            {frontmatter.description}
-          </p>
-        )}
-        <ArticleOutline
+      {/* The rail is positioned against this wrapper, so it stays beside the
+          title and article and stops before sharing and comments. */}
+      <div className="relative">
+        <ArticleRail
           toc={toc}
           activeId={activeId}
           onItemClick={scrollToHeading}
         />
-      </header>
-      {frontmatter.image && (
-        <div className="mt-8 overflow-hidden rounded-sm sm:mt-10">
-          <Image
-            src={frontmatter.image}
-            alt={frontmatter.title}
-            width={1600}
-            height={900}
-            className="h-auto w-full"
-            sizes="(min-width: 768px) 42rem, 100vw"
-            priority
+        <header className="mt-7 sm:mt-10">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+            <time dateTime={frontmatter.date}>
+              {formatDate(frontmatter.date)}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span>{t("minutes", { count: readingMinutes })}</span>
+            <ViewCounter slug={slug} />
+          </p>
+          <h1 className="mt-4 text-balance font-sans text-[2rem] font-semibold leading-[1.17] tracking-[-0.035em] sm:text-[2.75rem]">
+            {frontmatter.title}
+          </h1>
+          {frontmatter.description && (
+            <p className="mt-5 text-[17px] leading-[1.7] text-muted-foreground sm:text-lg">
+              {frontmatter.description}
+            </p>
+          )}
+          <KeyPoints items={frontmatter.tldr} />
+          <ArticleOutline
+            toc={toc}
+            activeId={activeId}
+            onItemClick={scrollToHeading}
           />
-        </div>
-      )}
-      <article className="mdx-body mt-9 sm:mt-12">{children}</article>
+        </header>
+        {frontmatter.image && (
+          <div className="mt-8 overflow-hidden rounded-sm sm:mt-10">
+            <Image
+              src={frontmatter.image}
+              alt={frontmatter.title}
+              width={1600}
+              height={900}
+              className="h-auto w-full"
+              sizes="(min-width: 768px) 42rem, 100vw"
+              priority
+            />
+          </div>
+        )}
+        <article className="mdx-body mt-9 sm:mt-12">{children}</article>
+      </div>
       <ShareRow title={frontmatter.title} />
       <AdjacentPosts previous={previous} next={next} />
       <Comments slug={slug} />
