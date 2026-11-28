@@ -4,7 +4,7 @@ import { ArrowUp, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { forwardRef, useLayoutEffect, useRef } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn, fieldFocusWithin, fieldInputReset } from "@/lib/utils";
 
 export const CHAT_MAX_CHARS = 500;
 const COUNTER_FROM = 400;
@@ -40,8 +40,8 @@ export const ChatComposer = forwardRef<HTMLTextAreaElement, ChatComposerProps>(
       >
         <div
           className={cn(
-            "flex items-end gap-2 rounded-2xl border border-border bg-background/60 p-1.5 pl-3.5 transition-[border-color,box-shadow]",
-            "focus-within:border-primary/60 focus-within:shadow-[0_0_0_3px_rgba(0,240,255,0.12)]",
+            "flex items-end gap-2 rounded-2xl border border-border bg-background/60 p-1.5 pl-3.5",
+            fieldFocusWithin,
           )}
         >
           <textarea
@@ -66,7 +66,10 @@ export const ChatComposer = forwardRef<HTMLTextAreaElement, ChatComposerProps>(
             }}
             placeholder={t("placeholder")}
             aria-label={t("placeholder")}
-            className="max-h-32 min-h-8 flex-1 resize-none border-0 bg-transparent py-1.5 text-sm shadow-none outline-none placeholder:text-muted-foreground focus:outline-none focus-visible:ring-0 focus-visible:outline-none"
+            className={cn(
+              "max-h-32 min-h-8 flex-1 resize-none border-0 bg-transparent py-1.5 text-sm shadow-none placeholder:text-muted-foreground",
+              fieldInputReset,
+            )}
           />
           {busy ? (
             <button
