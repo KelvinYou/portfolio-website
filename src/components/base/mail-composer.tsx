@@ -18,10 +18,15 @@ type Topic = (typeof TOPICS)[number];
  * `mailto:` silently no-ops for anyone on webmail without a registered
  * handler, which is why the address is also copyable.
  */
-export function MailComposer() {
+export function MailComposer({
+  initialTopic = "role",
+}: {
+  /** Preset subject — the chat opens the draft on the visitor's intent. */
+  initialTopic?: Topic;
+} = {}) {
   const t = useTranslations("contact");
   const reduceMotion = useReducedMotion();
-  const [topic, setTopic] = useState<Topic>("role");
+  const [topic, setTopic] = useState<Topic>(initialTopic);
   const [copied, setCopied] = useState(false);
 
   const { email } = personalInfo.contact;
