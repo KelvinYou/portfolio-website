@@ -39,7 +39,7 @@ const BlogDataContext = createContext<BlogDataContextValue | null>(null);
 
 export function BlogDataProvider({ children }: { children: React.ReactNode }) {
   const [viewsBySlug, setViewsBySlug] = useState<Map<string, number>>(
-    () => new Map()
+    () => new Map(),
   );
   const [commentsBySlug, setCommentsBySlug] = useState<
     Map<string, CommentsState>
@@ -96,12 +96,12 @@ export function BlogDataProvider({ children }: { children: React.ReactNode }) {
 
   const getComments = useCallback(
     (slug: string): CommentsState => commentsBySlug.get(slug) ?? EMPTY_COMMENTS,
-    [commentsBySlug]
+    [commentsBySlug],
   );
 
   const value = useMemo<BlogDataContextValue>(
     () => ({ viewsBySlug, getComments, ensureCommentsSubscription }),
-    [viewsBySlug, getComments, ensureCommentsSubscription]
+    [viewsBySlug, getComments, ensureCommentsSubscription],
   );
 
   return (
@@ -133,7 +133,7 @@ export function usePostComments(slug: string): CommentsState {
 
 function viewMapsEqual(
   a: Map<string, number>,
-  b: Map<string, number>
+  b: Map<string, number>,
 ): boolean {
   if (a.size !== b.size) return false;
   for (const [k, v] of a) {

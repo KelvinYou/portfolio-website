@@ -36,7 +36,7 @@ export function incrementPostViews(slug: string): Promise<void> {
 }
 
 export function subscribeToAllPostViews(
-  onChange: (viewsBySlug: Map<string, number>) => void
+  onChange: (viewsBySlug: Map<string, number>) => void,
 ): () => void {
   if (!db) return () => {};
   const ref = collection(db, POSTS_COLLECTION);
@@ -52,7 +52,7 @@ export function subscribeToAllPostViews(
 
 export function subscribeToComments(
   slug: string,
-  onChange: (comments: BlogComment[]) => void
+  onChange: (comments: BlogComment[]) => void,
 ): () => void {
   if (!db) return () => {};
   const ref = collection(db, POSTS_COLLECTION, slug, COMMENTS_SUBCOLLECTION);
@@ -68,7 +68,7 @@ export function subscribeToComments(
 
 export async function addComment(
   slug: string,
-  input: { name: string; email?: string; message: string }
+  input: { name: string; email?: string; message: string },
 ): Promise<void> {
   if (!db) throw new Error("Firebase is not configured");
   const ref = collection(db, POSTS_COLLECTION, slug, COMMENTS_SUBCOLLECTION);

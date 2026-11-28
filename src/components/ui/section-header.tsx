@@ -29,11 +29,7 @@ export function SectionHeader({
       whileInView="visible"
       viewport={defaultViewport}
       variants={fadeIn}
-      className={cn(
-        "mb-16",
-        align === "center" && "text-center",
-        className
-      )}
+      className={cn("mb-16", align === "center" && "text-center", className)}
     >
       {badge && (
         <div className="mb-4 inline-block rounded-full border border-primary/20 bg-primary/10 p-1.5 px-3">
@@ -50,7 +46,7 @@ export function SectionHeader({
         <p
           className={cn(
             "max-w-2xl text-muted-foreground",
-            align === "center" && "mx-auto"
+            align === "center" && "mx-auto",
           )}
         >
           {subtitle}

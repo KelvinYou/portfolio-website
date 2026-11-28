@@ -1,6 +1,11 @@
 import { cn } from "@/lib/utils";
 
-type ProjectStatus = "Completed" | "In Progress" | "Maintaining" | "Focusing" | string;
+type ProjectStatus =
+  | "Completed"
+  | "In Progress"
+  | "Maintaining"
+  | "Focusing"
+  | string;
 
 interface StatusBadgeProps {
   status: ProjectStatus;
@@ -45,7 +50,7 @@ export function StatusBadge({
         "px-2 py-1 text-xs rounded-sm border border-foreground dark:border-white/25",
         style.base,
         withHoverEffect && style.hover,
-        className
+        className,
       )}
     >
       {status}
