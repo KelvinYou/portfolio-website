@@ -1,4 +1,3 @@
-import { getTotalWorkingExperiences } from "@/lib/utils";
 import {
   Education,
   Experience,
@@ -20,8 +19,7 @@ export const experiences: Experience[] = [
     type: "Full-time",
     startDate: "2025-7-7",
     endDate: undefined,
-    description:
-      "Production payments platform, 20,000+ users.",
+    description: "Production payments platform, 20,000+ users.",
     responsibilities: [
       "Bulk payments: most of the React maker/checker flow, plus Kotlin cent-exact cross-currency splits, FX quote snapshots and a duplicate-submit guard; no batch total mismatch since release.",
       "PII masking across 7 payment surfaces, fail-closed: individual names stay masked unless explicitly classified corporate.",

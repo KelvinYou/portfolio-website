@@ -10,7 +10,12 @@ interface SkillRingProps {
   index?: number;
 }
 
-export function SkillRing({ name, level, size = 110, index = 0 }: SkillRingProps) {
+export function SkillRing({
+  name,
+  level,
+  size = 110,
+  index = 0,
+}: SkillRingProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const strokeWidth = 8;
@@ -57,7 +62,7 @@ export function SkillRing({ name, level, size = 110, index = 0 }: SkillRingProps
             }
             transition={{ duration: 1.2, ease: "easeOut", delay: index * 0.1 }}
           />
-{/* gradient removed for neo-brutalism — solid cyan stroke */}
+          {/* gradient removed for neo-brutalism — solid cyan stroke */}
         </svg>
         {/* Center percentage */}
         <div className="absolute inset-0 flex items-center justify-center rotate-0">

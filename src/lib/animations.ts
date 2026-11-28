@@ -43,7 +43,7 @@ export const staggerContainer: Variants = {
 // Container with configurable stagger timing
 export const staggerContainerWithTiming = (
   staggerChildren: number = 0.1,
-  delayChildren: number = 0
+  delayChildren: number = 0,
 ): Variants => ({
   hidden: { opacity: 0 },
   visible: {
@@ -58,7 +58,7 @@ export const staggerContainerWithTiming = (
 // Slide in from direction with smooth spring
 export const slideIn = (
   direction: "left" | "right" | "up" | "down",
-  distance: number = 40
+  distance: number = 40,
 ): Variants => {
   const directions = {
     left: { x: -distance, y: 0 },

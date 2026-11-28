@@ -25,7 +25,7 @@ export const BaseCard = React.memo(function BaseCard({
         "transition-all duration-150",
         "hover:border-primary",
         variant === "interactive" && "cursor-pointer neo-card",
-        className
+        className,
       )}
       onClick={onClick}
     >

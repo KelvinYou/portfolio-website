@@ -2,10 +2,10 @@
 module.exports = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
   ],
   theme: {
     container: {
@@ -17,9 +17,9 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-space-grotesk)', 'monospace'],
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        heading: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        mono: ["var(--font-space-grotesk)", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -77,8 +77,5 @@ module.exports = {
       },
     },
   },
-  plugins: [
-    import('@tailwindcss/typography'),
-    import("tailwindcss-animate"),
-  ],
-} 
+  plugins: [import("@tailwindcss/typography"), import("tailwindcss-animate")],
+};
