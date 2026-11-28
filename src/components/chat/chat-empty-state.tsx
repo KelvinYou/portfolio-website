@@ -3,7 +3,7 @@
 import { ArrowUpRight, BookOpen, Bot, CreditCard } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import type { ChatCorpus } from "@/components/chat/ask-kelvin";
+import type { ChatCorpus } from "@/components/chat/chat-provider";
 
 const SUGGESTIONS = [
   { key: "suggest_1", Icon: CreditCard },
@@ -21,7 +21,7 @@ export function ChatEmptyState({ corpus, onAsk }: ChatEmptyStateProps) {
   const t = useTranslations("chat");
 
   return (
-    <div className="flex h-full flex-col justify-end gap-5 pb-1">
+    <div className="flex flex-col gap-5 pb-1">
       <div>
         <h2 className="font-heading text-xl leading-tight font-semibold tracking-tight">
           {t("empty_title")}

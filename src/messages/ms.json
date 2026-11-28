@@ -24,8 +24,7 @@
   "hero": {
     "role": "Jurutera Perisian AI-native · Sistem Ejen · Pembayaran Fintech",
     "lead": "Saya bina ejen yang saya tak percaya — jadi mereka saling mengaudit. Kerja harian: membina perisian pembayaran pada platform yang melayani 20,000+ pengguna.",
-    "cta_primary": "Lihat sistem ejen saya",
-    "cta_ask": "Tanya AI tentang kerja saya"
+    "cta_primary": "Lihat sistem ejen saya"
   },
   "sections": {
     "about_heading": "Cara Saya Bekerja",
@@ -151,10 +150,17 @@
     "empty_title": "Tanya tentang kerja Kelvin",
     "empty_caption": "Saya menjawab daripada {roles} peranan, {projects} projek dan {posts} catatan blognya, dan memautkan sumber setiap jawapan.",
     "reading": "Membaca {roles} peranan, {projects} projek dan {posts} catatan…",
-    "sources": "Sumber",
     "copy": "Salin",
     "copied": "Disalin",
     "new_chat": "Sembang baharu",
-    "whatsapp_cta": "Tanya di WhatsApp"
+    "whatsapp_cta": "Tanya di WhatsApp",
+    "hero_placeholder": "Tanya apa sahaja tentang kerja saya…",
+    "hero_label": "Tanya pembantu AI tentang kerja Kelvin",
+    "follow_ups": "Tanya seterusnya",
+    "answer_failed": "Jawapan itu tidak berjaya. Cuba tanya dengan cara lain.",
+    "card_no_result": "tiada hasil terukur",
+    "card_wrote_about": "Pernah ditulis",
+    "card_reading": "Senarai bacaan",
+    "card_contact": "Draf e-mel kepada Kelvin · {topic}"
   }
 }

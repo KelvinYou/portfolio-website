@@ -24,8 +24,7 @@
   "hero": {
     "role": "AI 原生软件工程师 · Agent 系统 · 金融科技支付",
     "lead": "我不信任自己写的 agent——所以让它们互相审查。白天，我在服务 20,000+ 用户的支付平台开发软件。",
-    "cta_primary": "看我的 Agent 系统",
-    "cta_ask": "让 AI 介绍我的工作"
+    "cta_primary": "看我的 Agent 系统"
   },
   "sections": {
     "about_heading": "我的工作方式",
@@ -151,10 +150,17 @@
     "empty_title": "问问 Kelvin 的工作",
     "empty_caption": "我根据他的 {roles} 段经历、{projects} 个项目和 {posts} 篇文章回答，并附上每个回答的出处。",
     "reading": "正在阅读 {roles} 段经历、{projects} 个项目和 {posts} 篇文章…",
-    "sources": "来源",
     "copy": "复制",
     "copied": "已复制",
     "new_chat": "新对话",
-    "whatsapp_cta": "在 WhatsApp 提问"
+    "whatsapp_cta": "在 WhatsApp 提问",
+    "hero_placeholder": "问问关于我工作的任何事…",
+    "hero_label": "向 AI 助手询问 Kelvin 的工作",
+    "follow_ups": "接着问",
+    "answer_failed": "这次回答没有成功，换个问法再试试。",
+    "card_no_result": "暂无量化结果",
+    "card_wrote_about": "相关文章",
+    "card_reading": "推荐阅读",
+    "card_contact": "给 Kelvin 写封邮件 · {topic}"
   }
 }
