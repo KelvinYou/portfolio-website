@@ -8,7 +8,8 @@ Gemini API free tier, which needs no card.
 
 | Part | Owner |
 |---|---|
-| Floating launcher + panel | `src/components/chat/ask-kelvin.tsx`, `chat-message.tsx` |
+| Floating launcher + panel (⌘K / Ctrl+K; `OPEN_CHAT_EVENT` opens it from elsewhere, e.g. the hero) | `src/components/chat/ask-kelvin.tsx` |
+| Opening screen, answers + source chips, composer | `chat-empty-state.tsx`, `chat-message.tsx`, `chat-sources.tsx`, `chat-composer.tsx` in `src/components/chat/` |
 | Endpoint (`POST /api/chat`, streams UI messages) | `src/app/api/chat/route.ts` |
 | Grounding prompt | `src/lib/chat/context.ts` |
 | Per-IP / per-instance throttle | `src/lib/chat/rate-limit.ts` |
