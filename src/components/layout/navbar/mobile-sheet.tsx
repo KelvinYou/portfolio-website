@@ -6,7 +6,6 @@ import { locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 import { MONO, SectionIndexList } from "./section-index";
 import type { SectionIndex } from "./use-section-index";
@@ -14,14 +13,14 @@ import type { SectionIndex } from "./use-section-index";
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-const THEMES = ["light", "dark", "system"] as const;
-
 function Choice({
   selected,
   onClick,
+  lang,
   children,
 }: {
   selected: boolean;
+  lang?: string;
   onClick: () => void;
   children: React.ReactNode;
 }) {
@@ -29,6 +28,7 @@ function Choice({
     <button
       type="button"
       onClick={onClick}
+      lang={lang}
       aria-pressed={selected}
       className={cn(
         MONO,
@@ -59,7 +59,6 @@ export function MobileSheet({
 }) {
   const t = useTranslations("nav");
   const tLang = useTranslations("language");
-  const { theme, setTheme } = useTheme();
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -200,27 +199,13 @@ export function MobileSheet({
             <hr className="my-2 border-border" />
 
             <p className={cn(MONO, "px-3 pb-1.5 text-muted-foreground")}>
-              {t("theme")}
-            </p>
-            <div className="flex gap-1.5 px-3">
-              {THEMES.map((option) => (
-                <Choice
-                  key={option}
-                  selected={theme === option}
-                  onClick={() => setTheme(option)}
-                >
-                  {t(`theme_${option}`)}
-                </Choice>
-              ))}
-            </div>
-
-            <p className={cn(MONO, "px-3 pb-1.5 pt-3 text-muted-foreground")}>
               {t("language")}
             </p>
             <div className="flex gap-1.5 px-3">
               {locales.map((loc) => (
                 <Choice
                   key={loc}
+                  lang={loc}
                   selected={locale === loc}
                   onClick={() => {
                     router.replace(pathname, { locale: loc });
