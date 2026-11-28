@@ -4,7 +4,16 @@ Paths in this document are relative to the repository root.
 
 ### Blog System
 - **Content:** MDX files in `src/content/blog/`.
-- **Frontmatter:** `title`, `date`, `description`, `tags[]`, `image?`, `author`.
+- **Frontmatter:** `title`, `date`, `description`, `tags[]`, `image?`, `author`,
+  plus optional `draft?`, `featured?`, `topic?` and `tldr?` (below). Every loader
+  normalises frontmatter through `toFrontmatter()` in `src/lib/mdx.ts`.
+  - `featured: true` lists the post in the index's "Start here" block.
+  - `topic: "Agent systems"` is the short label shown on a featured entry; it
+    falls back to the first tag.
+  - `tldr: [..]` is up to three "Key points" shown under the description. Take
+    them verbatim or trimmed from the post's own closing takeaway section; never
+    add a claim, number or opinion the body does not make. More than three are
+    dropped with a build warning; posts without `tldr` render nothing.
 - **Processing:** `gray-matter` for frontmatter, `next-mdx-remote` for rendering.
 - **Static generation:** `generateStaticParams()` pre-renders all slugs at build time.
 - **Static only:** `[slug]/page.tsx` is `force-static`. Posts live in the repo, so content changes only on rebuild; there is no ISR/revalidate.
@@ -20,10 +29,30 @@ unstyled native select. Its trigger and options have a minimum 44px target.
 Year headings group entries; reading-length bars, per-row tag lists and entrance
 animations are omitted.
 
+A compact "Start here" block between the filters and the archive lists the
+`featured` posts, each with its `topic` label. It is hidden while a search or
+topic filter is active. The archive below stays complete, so featured posts
+appear there too.
+
 Articles use the existing sans-serif body face for their headings, a bounded
-reading column, and an optional outline disclosure near the introduction. Text is
+reading column, and an outline. Below `xl` the outline is a collapsible
+"Contents" disclosure near the introduction; from `xl` it is a sticky rail in the
+left margin (absolutely positioned beside the column, so the column's width and
+position do not change) that highlights the current section and stops at the end
+of the article. Optional "Key points" (`tldr`) sit between the description and
+the outline. Text is
 visible in the initial server-rendered page without waiting for entrance motion.
-Unavailable comments do not add an empty section. Existing image, code, sharing
+Unavailable comments do not add an empty section.
+
+In-article images and mermaid diagrams share one figure frame,
+`ArticleFigure` in `src/components/mdx/article-figure.tsx`: bordered, rounded,
+padded, on a translucent muted surface, with an optional caption below. A
+markdown image's alt text stays the accessible description; its optional title
+(`![alt](src "caption")`) becomes the visible caption. A mermaid diagram's
+caption is its `%% label:` directive. Raster images are dimmed slightly in dark
+mode and return to full brightness on hover; light mode is unchanged. A
+paragraph holding only images renders without the `<p>`, so the figure is not
+nested inside it. Existing image, code, sharing
 and adjacent-post behavior stays available with restrained styling.
 
 `ArticleCarousel` is an optional MDX component registered in

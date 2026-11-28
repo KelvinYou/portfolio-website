@@ -39,7 +39,10 @@ Blog routes use a restrained editorial treatment within the existing theme:
 one centered reading column, the body sans-serif face for article headings,
 normal-case secondary labels, and borders only where they separate content.
 Keep navigation secondary to the article or archive. The outline is disclosed on
-request. Article galleries expose labeled thumbnails and a “View all” overview
+request (on wide screens, a sticky margin rail). In-article images and diagrams
+use the shared `ArticleFigure` frame rather than their own borders or
+backgrounds, so bright illustrations and dark diagrams read as one visual
+language. Article galleries expose labeled thumbnails and a “View all” overview
 so visual minimalism does not hide available content; image controls stay outside
 the artwork. Blog content does not use page-entry opacity animations. This
 treatment is scoped to the blog; homepage section layouts retain their existing

@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
 import { useEffect, useId, useRef, useState } from "react";
+import { ArticleFigure } from "./article-figure";
 
 // Mermaid's own palettes are light-grey/blue and read as a pasted-in foreign
 // image against this site. These map its theme variables onto the same tokens
@@ -188,13 +189,11 @@ export function MermaidDiagram({
     label ?? "Diagram. The surrounding text describes the same structure.";
 
   return (
-    <figure
-      className={cn(
-        "my-6 rounded-xl border border-border/30 bg-muted/20 p-4",
-        className,
-      )}
+    <ArticleFigure
+      className={className}
       role="group"
       aria-label={description}
+      caption={label}
     >
       <div
         className={cn(
@@ -207,11 +206,6 @@ export function MermaidDiagram({
         // and securityLevel "strict" strips script/HTML from labels.
         dangerouslySetInnerHTML={svg ? { __html: svg } : undefined}
       />
-      {label ? (
-        <figcaption className="mt-3 text-center text-sm text-muted-foreground">
-          {label}
-        </figcaption>
-      ) : null}
-    </figure>
+    </ArticleFigure>
   );
 }

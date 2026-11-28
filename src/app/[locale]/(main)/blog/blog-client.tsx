@@ -6,6 +6,7 @@ import { WritingRow } from "@/components/blog/writing-row";
 import type { PostIndexEntry } from "@/lib/mdx";
 import { BlogFilters, type Topic } from "./blog-filters";
 import { BlogPageHeader } from "./blog-page-header";
+import { StartHere } from "./start-here";
 import { useBlogFilters } from "./use-blog-filters";
 
 export interface BlogClientProps {
@@ -83,6 +84,13 @@ function BlogIndex({
             .includes(q)),
     );
   }, [posts, query, topic]);
+  const featured = useMemo(
+    () => posts.filter((post) => post.featured),
+    [posts],
+  );
+  // A search or topic is a request for specific results; the curated block
+  // would only push them down.
+  const browsing = !query.trim() && !topic;
   const years = useMemo(() => {
     const groups = new Map<number, PostIndexEntry[]>();
     for (const post of filtered) {
@@ -104,6 +112,7 @@ function BlogIndex({
         total={posts.length}
         matches={filtered.length}
       />
+      {browsing && <StartHere posts={featured} />}
       {filtered.length === 0 ? (
         <div className="py-12">
           <h2 className="font-sans text-xl font-semibold tracking-tight">
