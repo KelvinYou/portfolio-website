@@ -13,11 +13,7 @@
     "pages": "Pages",
     "menu": "Menu",
     "open_menu": "Open menu",
-    "settings": "Settings",
-    "theme": "Theme",
-    "theme_light": "Light",
-    "theme_dark": "Dark",
-    "theme_system": "System",
+    "theme_toggle": "Toggle light and dark theme",
     "language": "Language",
     "primary": "Primary"
   },

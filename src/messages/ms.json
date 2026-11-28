@@ -13,11 +13,7 @@
     "pages": "Halaman",
     "menu": "Menu",
     "open_menu": "Buka menu",
-    "settings": "Tetapan",
-    "theme": "Tema",
-    "theme_light": "Cerah",
-    "theme_dark": "Gelap",
-    "theme_system": "Sistem",
+    "theme_toggle": "Tukar tema cerah dan gelap",
     "language": "Bahasa",
     "primary": "Utama"
   },
