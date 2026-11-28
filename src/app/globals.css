@@ -221,15 +221,17 @@
 
 /* :not([aria-live]) keeps sonner's always-mounted toast <section> out of the
    layout — it would otherwise render as a 192px empty band above the footer. */
+/* Two adjacent sections stack both paddings; at 8rem a side that was a
+   ~256px blank band between every pair on the homepage. */
 section:not([aria-live]) {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 768px) {
   section:not([aria-live]) {
-    padding-top: 8rem;
-    padding-bottom: 8rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
   }
 }
 

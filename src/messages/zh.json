@@ -22,10 +22,10 @@
     "primary": "主导航"
   },
   "hero": {
-    "badge": "开放 AI 原生工程岗位机会",
-    "role": "AI 原生软件工程师",
+    "role": "AI 原生软件工程师 · Agent 系统 · 金融科技支付",
     "lead": "我不信任自己写的 agent——所以让它们互相审查。白天，我在服务 20,000+ 用户的支付平台开发软件。",
-    "cta_primary": "看我的 Agent 系统"
+    "cta_primary": "看我的 Agent 系统",
+    "cta_ask": "让 AI 介绍我的工作"
   },
   "sections": {
     "about_heading": "我的工作方式",
@@ -33,13 +33,9 @@
     "about_proof_1": "我参与交付的平台用户数",
     "about_proof_2": "辩论流水线，自我评分",
     "about_proof_3": "前后端都自己交付",
-    "about_current_label": "当前在做",
-    "about_current_detail": "基于 Claude Agent SDK 的多智能体股票分析流水线——四个分析师 agent、一个辩论环节，以及一套为自己过往判断打分的 outcome memory。",
-    "about_current_cta": "去看这条流水线",
     "experience_title": "工作经验",
     "experience_subtitle": "从生产级金融科技平台，到我业余时间自己搭的 agentic 系统。",
     "education_title": "教育背景",
-    "education_subtitle": "两份学历，同一所院校，四年未断。证书与成绩单均可查阅。",
     "projects_title": "项目",
     "projects_subtitle": "每个项目都附上它产出的可量化结果 —— 没有结果的地方，就如实留白。",
     "projects_see_all": "全部 {count} 个项目",
@@ -67,7 +63,10 @@
     "projects_page_intro": "{count} 个项目，按类型分组，每组内按时间倒序排列。",
     "projects_page_legend": "右栏：可量化的结果，以及你能否亲自查看。",
     "projects_kind_product": "产品",
-    "projects_group_product_note": "为真实使用而建，带付费流程。已上线的会在右栏给出链接。"
+    "projects_group_product_note": "为真实使用而建，带付费流程。已上线的会在右栏给出链接。",
+    "experience_earlier": "更早的经历（{count}）",
+    "experience_earlier_hide": "收起更早的经历",
+    "education_transcript": "成绩单"
   },
   "blog": {
     "title": "写作",

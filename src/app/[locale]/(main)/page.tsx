@@ -16,9 +16,11 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       <HeroSection />
       <AboutSection />
-      <SkillsSection />
+      {/* Agent projects lead: the site pitches an AI-native engineer, and
+          they are the proof. Paid work follows, then the skills index. */}
       <ProjectsSection />
       <ExperiencesSection postTitles={postTitles} />
+      <SkillsSection />
       <EducationsSection />
       <ContactSection />
     </div>

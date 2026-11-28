@@ -22,10 +22,10 @@
     "primary": "Primary"
   },
   "hero": {
-    "badge": "Open to AI-native engineering roles",
-    "role": "Full-stack Engineer · React / Kotlin · Fintech Payments",
+    "role": "AI-native Software Engineer · Agent Systems · Fintech Payments",
     "lead": "I build agents I don't trust — so they audit each other. Day job: payment software on a platform serving 20,000+ users.",
-    "cta_primary": "See the agent system"
+    "cta_primary": "See the agent system",
+    "cta_ask": "Ask the AI about my work"
   },
   "sections": {
     "about_heading": "How I Work",
@@ -33,13 +33,9 @@
     "about_proof_1": "Users on the platform I ship to",
     "about_proof_2": "Debate pipeline, self-scored",
     "about_proof_3": "Front and back, shipped",
-    "about_current_label": "Currently Building",
-    "about_current_detail": "A multi-agent stock-analysis pipeline on the Claude Agent SDK — four analyst agents, a debate stage, and an outcome-memory loop that scores its own past calls.",
-    "about_current_cta": "See the pipeline",
     "experience_title": "Experience",
     "experience_subtitle": "From production fintech platforms to agentic systems I build on my own time.",
     "education_title": "Education",
-    "education_subtitle": "Two credentials, one institution, four unbroken years. Certificates and transcripts are on file.",
     "projects_title": "Projects",
     "projects_subtitle": "Each one with the measured result it produced — and an honest blank where there isn't one.",
     "projects_see_all": "All {count} projects",
@@ -67,7 +63,10 @@
     "projects_page_intro": "{count} projects, grouped by what kind of thing they are. Newest first inside each group.",
     "projects_page_legend": "Right column: the measured result, and whether you can look at the thing yourself.",
     "projects_kind_product": "Products",
-    "projects_group_product_note": "Built to be used, with billing attached. The live ones carry a URL in the right column."
+    "projects_group_product_note": "Built to be used, with billing attached. The live ones carry a URL in the right column.",
+    "experience_earlier": "Earlier roles ({count})",
+    "experience_earlier_hide": "Hide earlier roles",
+    "education_transcript": "Transcript"
   },
   "blog": {
     "title": "Writing",
