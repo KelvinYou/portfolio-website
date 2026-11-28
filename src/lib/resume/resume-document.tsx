@@ -99,7 +99,9 @@ const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
       id: "linkedin",
       node: (
         <Link src={contact.linkedin} style={styles.contactLink}>
-          in/{getLinkedInName(contact.linkedin)}
+          {/* Full host, not "in/…": parsers and AI screeners match the
+              profile link by its domain. */}
+          linkedin.com/in/{getLinkedInName(contact.linkedin)}
         </Link>
       ),
     },
@@ -107,7 +109,7 @@ const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
       id: "github",
       node: (
         <Link src={contact.github} style={styles.contactLink}>
-          github/{getGitHubName(contact.github)}
+          github.com/{getGitHubName(contact.github)}
         </Link>
       ),
     },

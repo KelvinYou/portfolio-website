@@ -129,9 +129,11 @@ export const styles = StyleSheet.create({
   },
   sectionLabel: {
     marginBottom: UNIT * 1.6,
-    fontSize: 7.8,
+    // No letter-spacing: react-pdf places tracked capitals as separate runs,
+    // so text extraction read "S U M M A R Y" and parsers could not find the
+    // section headings. Weight and the rule above carry the break instead.
+    fontSize: 8.4,
     fontWeight: 600,
-    letterSpacing: 1.4,
     lineHeight: 1.3,
     textTransform: "uppercase",
     color: ink,
