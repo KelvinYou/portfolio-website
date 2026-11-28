@@ -78,8 +78,8 @@ export const experiences: Experience[] = [
     // mechanism the owner can walk through in an interview instead.
     responsibilities: [
       "Built and owned the shared React component library (TypeScript, Storybook) behind LessenPro's screens.",
-      "Apollo cache: cache.modify list writes instead of refetchQueries, so new tickets skip a full list refetch.",
-      "Mobile-first responsive rebuild of the vendor app, with design and backend teams.",
+      "Replaced refetchQueries with Apollo cache.modify writes, so new tickets skip a full list refetch.",
+      "Rebuilt the vendor app mobile-first with the design and backend teams.",
     ],
     skills: [
       "React",
@@ -131,7 +131,7 @@ export const experiences: Experience[] = [
     // earlier 500K-row / 60fps / Docker claims were template text, not facts.
     responsibilities: [
       "Shipped 15+ features in a qiankun micro-frontend (React, Umi, Ant Design) for user-configurable dashboards.",
-      "100K-row tables: Web Worker parsing, infinite scroll, memoized chart/table components to cut re-renders.",
+      "Cut re-renders on 100K-row tables with Web Worker parsing, infinite scroll and memoized charts.",
       "Delivered from Chinese-language specs with Tencent product and engineering teams across time zones.",
     ],
     skills: [
