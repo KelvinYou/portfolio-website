@@ -10,6 +10,21 @@ const withBundleAnalyzerConfig = withBundleAnalyzer({
 
 const nextConfig: NextConfig = {
   turbopack: {},
+  // Renamed blog slugs: keep old links working.
+  async redirects() {
+    return [
+      {
+        source: "/blog/beyondsoft",
+        destination: "/blog/micro-frontend-boundaries-that-leaked",
+        permanent: true,
+      },
+      {
+        source: "/:locale(en|zh|ms)/blog/beyondsoft",
+        destination: "/:locale/blog/micro-frontend-boundaries-that-leaked",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withBundleAnalyzerConfig(withNextIntl(nextConfig));

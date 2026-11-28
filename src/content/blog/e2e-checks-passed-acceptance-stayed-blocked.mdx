@@ -1,110 +1,142 @@
 ---
-title: "My E2E Checks Passed. Full Acceptance Stayed Blocked."
+title: "AI Wrote the Code. I Still Had to Verify the Requirement."
 date: "2026-11-08"
-description: "Building an E2E acceptance repository meant separating execution, requirements and evidence. A passing browser check could still leave full acceptance Blocked."
+description: "Complex AI changes can drift from the PRD, and a QA symptom can send debugging toward the wrong cause. E2E needs independent expectations and evidence of the actual behavior."
 tags: ["Testing", "Playwright", "System Design", "Developer Tools"]
 author: "Kelvin You"
 ---
 
-<ArticleCarousel
-  title="Article in 8 images"
-  items={[
-    {
-      "id": "e2e-page-1",
-      "type": "image",
-      "src": "/images/blog/e2e-acceptance/carousel/01.webp",
-      "title": "The run finished. Acceptance did not.",
-      "description": "A fee-dialog smoke check can pass for one account context while the full case remains Blocked because other roles, account relationships and languages are unverified.",
-      "alt": "A fee-dialog smoke check can pass for one account context while the full case remains Blocked because other roles, account relationships and languages are unverified.",
-      "width": 1122,
-      "height": 1402
-    },
-    {
-      "id": "e2e-page-2",
-      "type": "image",
-      "src": "/images/blog/e2e-acceptance/carousel/02.webp",
-      "title": "One run. Three separate answers.",
-      "description": "Execution, acceptance and evidence are independent observations. A completed run with complete evidence can still have Blocked acceptance. This is an illustrative verdict.",
-      "alt": "Execution, acceptance and evidence are independent observations. A completed run with complete evidence can still have Blocked acceptance. This is an illustrative verdict.",
-      "width": 1122,
-      "height": 1402
-    },
-    {
-      "id": "e2e-page-3",
-      "type": "image",
-      "src": "/images/blog/e2e-acceptance/carousel/03.webp",
-      "title": "The script cannot grade its own completeness.",
-      "description": "The full export case requires readiness, submission, generating flow, generated file content and email delivery. The illustrated missing checks keep acceptance Blocked; catalogue contents also need review.",
-      "alt": "The full export case requires readiness, submission, generating flow, generated file content and email delivery. The illustrated missing checks keep acceptance Blocked; catalogue contents also need review.",
-      "width": 1122,
-      "height": 1402
-    },
-    {
-      "id": "e2e-page-4",
-      "type": "image",
-      "src": "/images/blog/e2e-acceptance/carousel/04.webp",
-      "title": "32 cases. No full acceptance.",
-      "description": "The November 6 report recorded 23 Pass, 8 Blocked and 1 Failed. Search failed before export, API limits prevented queued actions, and generated file contents and mail receipt remained outside the agreed UI/API scope.",
-      "alt": "The November 6 report recorded 23 Pass, 8 Blocked and 1 Failed. Search failed before export, API limits prevented queued actions, and generated file contents and mail receipt remained outside the agreed UI/API scope.",
-      "width": 1122,
-      "height": 1402
-    },
-    {
-      "id": "e2e-page-5",
-      "type": "image",
-      "src": "/images/blog/e2e-acceptance/carousel/05.webp",
-      "title": "A timeout leaves the outcome unknown.",
-      "description": "Persist the original intent before sending. Unresolved outcomes block another deposit; reconcile the original request. Local coordination does not guarantee global exactly-once behavior.",
-      "alt": "Persist the original intent before sending. Unresolved outcomes block another deposit; reconcile the original request. Local coordination does not guarantee global exactly-once behavior.",
-      "width": 1122,
-      "height": 1402
-    },
-    {
-      "id": "e2e-page-6",
-      "type": "image",
-      "src": "/images/blog/e2e-acceptance/carousel/06.webp",
-      "title": "A past Pass needs current proof.",
-      "description": "Sixteen earlier passing cases predated the final test-source manifest binding and required fresh verification. Current evidence must match source, deployment and target; unknown backend versions remain explicit.",
-      "alt": "Sixteen earlier passing cases predated the final test-source manifest binding and required fresh verification. Current evidence must match source, deployment and target; unknown backend versions remain explicit.",
-      "width": 1122,
-      "height": 1402
-    },
-    {
-      "id": "e2e-page-7",
-      "type": "image",
-      "src": "/images/blog/e2e-acceptance/carousel/07.webp",
-      "title": "Make the gate combine the evidence.",
-      "description": "Gate Pass requires completed execution, passing acceptance and complete evidence. Versions must also be verified when required by policy. Gate enforcement is opt-in; command exit alone is insufficient.",
-      "alt": "Gate Pass requires completed execution, passing acceptance and complete evidence. Versions must also be verified when required by policy. Gate enforcement is opt-in; command exit alone is insufficient.",
-      "width": 1122,
-      "height": 1402
-    },
-    {
-      "id": "e2e-page-8",
-      "type": "image",
-      "src": "/images/blog/e2e-acceptance/carousel/08.webp",
-      "title": "Name the claim your evidence supports.",
-      "description": "Keep required checks independent, preserve unknown outcomes, bind evidence to current targets, and state the tested scope. Simple smoke checks can remain simple. No measured reduction in escaped defects is claimed.",
-      "alt": "Keep required checks independent, preserve unknown outcomes, bind evidence to current targets, and state the tested scope. Simple smoke checks can remain simple. No measured reduction in escaped defects is claimed.",
-      "width": 1122,
-      "height": 1402
-    }
-  ]}
-/>
-
 **TL;DR**
 
-- A fee-dialog smoke check passed while the full case remained Blocked: other required roles, account relationships and languages were still uncovered.
-- The E2E repository records execution, acceptance and evidence separately. A versioned catalogue declares required checks independently of whichever steps a script currently implements.
-- The useful result is a bounded claim: what passed, what remains unknown, which deployment was observed, and what evidence supports the conclusion.
+- Complex changes written with AI can run while drifting from the PRD's fields, business rules or UI. A test copied from the implementation can preserve the same misunderstanding.
+- “It flashes” describes a symptom. In the example here, the initial double-render hypothesis gave way to a third-party component issue addressed with CSS. Reproduction and process evidence come before the diagnosis.
+- E2E makes selected behavior observable against independently reviewed acceptance conditions. The repository example records execution, acceptance and evidence separately, so a passing check can still leave full acceptance Blocked.
 
-The fee dialog opened. Its response and table checks passed. The report still said **Blocked**.
+The AI says the feature is finished. You open the page and the flow works — until you compare the fields and UI states with the PRD.
 
-That was the intended result. The smoke check covered one account context. The full acceptance case also required other roles, account relationships and language coverage. Finishing the implemented steps could not establish those missing requirements.
+The difficult part of using AI on complex code is deciding whether the result implements the intended behavior. A plausible implementation, a successful build and a green test can all agree with one another while answering the wrong requirement.
 
-I built the live E2E tooling into a separate repository around that distinction. Playwright drives the deployed interfaces; the surrounding code controls identity, permitted operations, reconciliation and evidence. Product repositories keep their component tests and mocked UI regressions.
+That is the problem I want E2E to help with. The starting point is a specific user journey and an expectation that can be checked independently of the code that was just written.
 
-This article describes the implementation and recorded verification available on November 8, 2026. The illustrations are conceptual. I am not claiming that every registered scenario has passed live acceptance.
+## The expected behavior needs an independent source
+
+Suppose a PRD specifies a status field, its allowed values and the label shown to the user. The implementation reads another field or applies a different display rule. If the AI writes its test by reading that implementation, it can assert the wrong label perfectly.
+
+This is an illustrative example, not a defect report from the repository below. It shows why browser automation alone cannot resolve requirement drift.
+
+I would review the expectation against the PRD, the API contract and the approved UI design before interpreting a passing test. Semantic assertions can check labels, values and business states. Visual comparisons can check appearance against a reviewed baseline. Contract or component tests can cover obligations more directly than repeating every detail through a browser.
+
+The baseline also needs independent review. Automatically accepting the current screenshot would merely preserve the current appearance. Playwright's [visual comparison documentation](https://playwright.dev/docs/test-snapshots) also calls out rendering-environment differences; a screenshot comparison is meaningful within those constraints.
+
+## “It flashes” does not identify the cause
+
+A QA report described a brief flash. The initial interpretation was that the view rendered twice. In this example, the issue was in a third-party component and needed a CSS fix.
+
+The useful distinction is between the observed behavior and the explanation we attach to it. The same phrase could describe several mechanisms. This example does not establish a general cause of flicker or a CSS fix to apply elsewhere.
+
+The reproduction should identify the action, the environment and the point in the transition where the flash appears. Record the behavior before changing the code. Then use the relevant observations — DOM state, network activity, component instrumentation or computed styles — to test the suspected mechanism.
+
+Playwright's [Trace Viewer](https://playwright.dev/docs/trace-viewer) helps inspect actions, DOM snapshots and network or console evidence. Those observations support an investigation; they do not automatically choose the root cause.
+
+A final screenshot answers a different question. Playwright's [screenshot assertion](https://playwright.dev/docs/api/class-pageassertions#page-assertions-to-have-screenshot-1) waits for consecutive matching screenshots, and disables animations by default. A passing stable image therefore cannot, by itself, establish that nothing flashed during the transition.
+
+For a transient defect, retain process evidence and reproduce with the relevant behavior enabled. Video and targeted sampling also have limits: an extremely brief effect can fall between observations. Once the mechanism is understood, choose a regression check that observes the actual failure. Demonstrate that it detects the known bad behavior before relying on its passing result after the fix.
+
+## A recorded acceptance boundary
+
+These examples explain the motivation. The repository case study below addresses a narrower, implemented part of it: keeping the acceptance claim tied to the checks and evidence actually available. It does not establish that the tooling already detects arbitrary PRD drift or transient visual defects.
+
+A fee-dialog smoke check passed its response and table assertions. The full case still said **Blocked** because other required roles, account relationships and languages remained unverified.
+
+I built the live E2E tooling into a separate repository around that boundary. Playwright drives deployed interfaces; surrounding code controls identity, permitted operations, reconciliation and evidence. Product repositories keep their component tests and mocked UI regressions.
+
+The implementation details and recorded results below describe the evidence available on November 8, 2026; this introduction was revised on November 10. The illustrations are conceptual. No new live verification was performed for this revision.
+
+<ArticleCarousel
+  title="Motivation and the acceptance case study"
+  items={[
+    {
+        "id": "e2e-page-1",
+        "type": "image",
+        "src": "/images/blog/e2e-acceptance/carousel/intro-01.webp",
+        "title": "AI wrote the feature. Did it meet the requirement?",
+        "description": "PRD fields, business rules and UI behavior can drift during implementation. A test based only on that implementation can repeat its mistaken interpretation. Conceptual example.",
+        "alt": "PRD fields, business rules and UI behavior can drift during implementation. A test based only on that implementation can repeat its mistaken interpretation. Conceptual example.",
+        "width": 1122,
+        "height": 1402
+    },
+    {
+        "id": "e2e-page-2",
+        "type": "image",
+        "src": "/images/blog/e2e-acceptance/carousel/intro-02.webp",
+        "title": "QA said: “It flashes.” That was the symptom.",
+        "description": "Double rendering was an initial hypothesis. In the reported example the issue was in a third-party component and required CSS. Reproduce and observe before selecting a cause; this is not a universal explanation of flicker.",
+        "alt": "Double rendering was an initial hypothesis. In the reported example the issue was in a third-party component and required CSS. Reproduce and observe before selecting a cause; this is not a universal explanation of flicker.",
+        "width": 1122,
+        "height": 1402
+    },
+    {
+        "id": "e2e-page-3",
+        "type": "image",
+        "src": "/images/blog/e2e-acceptance/carousel/03.webp",
+        "title": "The script cannot grade its own completeness.",
+        "description": "The full export case requires readiness, submission, generating flow, generated file content and email delivery. The illustrated missing checks keep acceptance Blocked; catalogue contents also need review.",
+        "alt": "The full export case requires readiness, submission, generating flow, generated file content and email delivery. The illustrated missing checks keep acceptance Blocked; catalogue contents also need review.",
+        "width": 1122,
+        "height": 1402
+    },
+    {
+        "id": "e2e-page-4",
+        "type": "image",
+        "src": "/images/blog/e2e-acceptance/carousel/04.webp",
+        "title": "32 cases. No full acceptance.",
+        "description": "The November 6 report recorded 23 Pass, 8 Blocked and 1 Failed. Search failed before export, API limits prevented queued actions, and generated file contents and mail receipt remained outside the agreed UI/API scope.",
+        "alt": "The November 6 report recorded 23 Pass, 8 Blocked and 1 Failed. Search failed before export, API limits prevented queued actions, and generated file contents and mail receipt remained outside the agreed UI/API scope.",
+        "width": 1122,
+        "height": 1402
+    },
+    {
+        "id": "e2e-page-5",
+        "type": "image",
+        "src": "/images/blog/e2e-acceptance/carousel/05.webp",
+        "title": "A timeout leaves the outcome unknown.",
+        "description": "Persist the original intent before sending. Unresolved outcomes block another deposit; reconcile the original request. Local coordination does not guarantee global exactly-once behavior.",
+        "alt": "Persist the original intent before sending. Unresolved outcomes block another deposit; reconcile the original request. Local coordination does not guarantee global exactly-once behavior.",
+        "width": 1122,
+        "height": 1402
+    },
+    {
+        "id": "e2e-page-6",
+        "type": "image",
+        "src": "/images/blog/e2e-acceptance/carousel/06.webp",
+        "title": "A past Pass needs current proof.",
+        "description": "Sixteen earlier passing cases predated the final test-source manifest binding and required fresh verification. Current evidence must match source, deployment and target; unknown backend versions remain explicit.",
+        "alt": "Sixteen earlier passing cases predated the final test-source manifest binding and required fresh verification. Current evidence must match source, deployment and target; unknown backend versions remain explicit.",
+        "width": 1122,
+        "height": 1402
+    },
+    {
+        "id": "e2e-page-7",
+        "type": "image",
+        "src": "/images/blog/e2e-acceptance/carousel/07.webp",
+        "title": "Make the gate combine the evidence.",
+        "description": "Gate Pass requires completed execution, passing acceptance and complete evidence. Versions must also be verified when required by policy. Gate enforcement is opt-in; command exit alone is insufficient.",
+        "alt": "Gate Pass requires completed execution, passing acceptance and complete evidence. Versions must also be verified when required by policy. Gate enforcement is opt-in; command exit alone is insufficient.",
+        "width": 1122,
+        "height": 1402
+    },
+    {
+        "id": "e2e-page-8",
+        "type": "image",
+        "src": "/images/blog/e2e-acceptance/carousel/08.webp",
+        "title": "Name the claim your evidence supports.",
+        "description": "Keep required checks independent, preserve unknown outcomes, bind evidence to current targets, and state the tested scope. Simple smoke checks can remain simple. No measured reduction in escaped defects is claimed.",
+        "alt": "Keep required checks independent, preserve unknown outcomes, bind evidence to current targets, and state the tested scope. Simple smoke checks can remain simple. No measured reduction in escaped defects is claimed.",
+        "width": 1122,
+        "height": 1402
+    }
+]}
+/>
 
 ## Three questions behind one green test
 
@@ -223,7 +255,9 @@ I can point to the reporting rules, their framework tests and recorded live resu
 
 ## What I'd keep
 
-- **Declare the requirement before interpreting the run.** Keep required checks independently of the steps currently implemented. Review changes to that catalogue against the requirement source; deleting a missing check changes the claim.
+- **Declare the requirement before interpreting the run.** Review expected behavior against the requirement source, independently of the implementation. Keep required checks outside the current action sequence; deleting a missing check changes the claim.
+
+- **Make the observation match the defect.** A final image cannot establish the absence of a transient flash. Preserve a reproduction and choose an observation that detects the known bad behavior before treating a green regression as evidence of a fix.
 
 - **Preserve unknown outcomes across reruns.** Persist the original intent before dispatch. A new process must inherit unresolved work and reconcile it before creating another business action.
 
@@ -231,4 +265,6 @@ I can point to the reporting rules, their framework tests and recorded live resu
 
 - **Make the completion claim name its scope.** “Selected UI/API checks passed” is useful when that is what was observed. File correctness, delivery and other roles need their own observations before the claim expands.
 
-The question I would put beside the next green test is: which requirement would still be unverified if every assertion in this script passed?
+I started by wanting a stronger answer to “the AI says it is done.” The repository made one part concrete: a passing script must not erase an unobserved requirement. Requirement review and symptom diagnosis still need their own evidence.
+
+The question I would put beside the next green test is: does this observation establish the intended behavior, or only the interpretation already encoded in the test?

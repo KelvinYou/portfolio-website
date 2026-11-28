@@ -10,7 +10,7 @@ author: "Kelvin You"
 
 - Two long-running branches independently assigned different meanings to the same numeric enum keys. The merge conflict looked cosmetic — a couple of lines in one file — and got resolved by keeping "our" branch's values.
 - The discarded side's values weren't dead code. They matched a backend contract that had already shipped, and other, already-merged code referenced them by number.
-- The break didn't show up as a merge failure or a compile error. It showed up as a boolean check that quietly always evaluated false, because the value it was comparing against no longer existed.
+- The break didn't show up as a merge failure or a compile error. It showed up as a boolean check that quietly answered for the wrong status: archived records stopped counting as terminal, and suspended ones started.
 
 The conflict itself was small enough to resolve in under a minute. Git flagged a handful of overlapping lines in a shared enum, the fix looked obvious — pick a side, keep it consistent — and the merge went through clean.
 
@@ -48,21 +48,21 @@ The discarded keys had already been referenced by code merged earlier, in a diff
 const isTerminal = status === CaseStatus.ARCHIVED;
 ```
 
-`CaseStatus.ARCHIVED` still exists after the merge, so TypeScript is satisfied. It just points at `4` now instead of `5`. The comparison no longer matches the value the backend actually sends, so `isTerminal` is permanently false.
+`CaseStatus.ARCHIVED` still exists after the merge, so TypeScript is satisfied. But keeping our side made it `5`, while the backend sends `4` for archived and `5` for suspended. So `isTerminal` is now false for every archived record and true for every suspended one. That is worse than always-false: the check is wrong in both directions, and each wrong answer still looks plausible on its own.
 
 ```mermaid
-%% label: The conflict resolution changes a value in one file; a boolean in an untouched file silently inverts.
+%% label: The conflict resolution changes a value in one file; a boolean in an untouched file now answers for the wrong status.
 flowchart TD
     A["Merge conflict<br/>in shared enum"] --> B["Keep our side,<br/>discard theirs"]
     B --> C["Compiler: OK<br/>(the key still exists)"]
-    B --> D["Wire value now<br/>disagrees with backend"]
-    D --> E["isTerminal === false,<br/>always"]
+    B --> D["ARCHIVED = 5 locally,<br/>backend sends 4"]
+    D --> E["isTerminal: false for archived,<br/>true for suspended"]
     C --> F["Merged and deployed"]
-    E --> G["Feature silently<br/>stops firing"]
+    E --> G["Feature fires on<br/>the wrong records"]
     F --> G
 ```
 
-No exception, no log line, no test failure. The feature behind that boolean just stopped happening, and nothing about the deployment looked wrong.
+No exception, no log line, no test failure. The feature behind that boolean skipped the records it was meant for and ran on ones it wasn't, and nothing about the deployment looked wrong.
 
 ## The fix
 
@@ -72,7 +72,11 @@ Restoring the discarded keys wasn't enough on its own — the two branches also 
 2. **Reconcile the enum to it**, renaming where the two branches had picked different names for the same value.
 3. **Grep the whole codebase** for every reference to the enum — not just the conflicted file — to find the already-merged code that had been silently repointed.
 
-Step 3 is the one that would have caught it before the merge, and it costs about thirty seconds.
+Step 3 is the one that would have caught it before the merge, and it costs about thirty seconds. But grep only finds the references. It can't tell you a number is wrong. The durable fix removes the hand-typed numbers:
+
+4. **Generate the enum from the API schema** (OpenAPI, GraphQL or protobuf codegen), so neither branch can invent a value, and a conflict in generated code means "regenerate", not "pick a side".
+5. **Or use string values on the wire** (`"ARCHIVED"` instead of `4`), so a mismatch fails loudly instead of matching a different status.
+6. **Add a contract test** that decodes a recorded backend payload for each status and asserts the enum member it maps to.
 
 ## The transferable part
 
