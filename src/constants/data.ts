@@ -21,12 +21,15 @@ export const experiences: Experience[] = [
     startDate: "2025-7-7",
     endDate: undefined,
     description:
-      "Production payments platform, 9,000+ users. Led Flutter to React Native migration unifying mobile + web.",
+      "Production payments platform, 20,000+ users.",
     responsibilities: [
-      "Kotlin + Spring Boot cross-currency batch payments: locked FX quotes, cent-exact splits, duplicate guard.",
-      "PII masking across 5 payment surfaces, fail-closed: data stays masked unless explicitly classified corporate.",
+      "Bulk payments: most of the React maker/checker flow, plus Kotlin cent-exact cross-currency splits, FX quote snapshots and a duplicate-submit guard; no batch total mismatch since release.",
+      "PII masking across 7 payment surfaces, fail-closed: individual names stay masked unless explicitly classified corporate.",
+      "Bulk-payment front-end refactor (31 commits): merged duplicated phase 2/3 tables, timelines and drawer logic into shared components behind one flow-level coordinator; net 327 fewer lines, one place to change.",
       "AML review (KYT) UI: maker-checker approvals, request-for-info state machine, scoped decisions.",
-      "Cross-system live E2E (Playwright): Wallet → TOP → bank callback → ledger checks, agent-operable runbooks.",
+      "Cross-system E2E acceptance (Playwright, Maestro) against deployed apps: read-only by default, reconciles interrupted payment runs; caught duplicate-submit bugs.",
+      "Festival lucky draw, second phase (Kotlin + React): rotating booth credentials, row-locked prize-delivery queue; 3 days live, ~1,400 scans, 628 prize bundles.",
+      "Cut the frontend CI build from 6 to 2.5 minutes by dropping unneeded bundles and parallelising steps.",
     ],
     skills: [
       "Kotlin",
@@ -250,9 +253,11 @@ export const experiences: Experience[] = [
   },
 ];
 
+const profilePhotoPath = "/images/profile-portrait.png";
+
 export const personalInfo = {
   name: "Kelvin You",
-  title: "AI-native Software Engineer · Fintech Payments & Agent Systems",
+  title: "Full-stack Engineer · React / Kotlin · Fintech Payments & LLM Agents",
   fullname: "Kelvin You Kok Eng",
   contact: {
     email: "ykekelvin0220@gmail.com",
@@ -262,12 +267,10 @@ export const personalInfo = {
     personalWebsite: domainPath,
     location: "Kuala Lumpur, Malaysia",
   },
-  // Full-frame original; use for large-format placements.
-  profilePicture: "/images/profile.jpeg",
-  // Face-centred crop of the same photo, for the small circular avatars.
-  profileAvatar: "/images/profile-avatar.jpg",
+  profilePicture: profilePhotoPath,
+  profileAvatar: profilePhotoPath,
   memoji: "/images/memoji.png",
-  summary: `Software engineer on a production payment platform serving 9,000+ users at dtcpay — React and React Native at the front, Kotlin at the back: cross-currency batch payments, fail-closed PII masking, AML review workflows. Off the clock, multi-agent LLM systems on the Claude Agent SDK — MCP tool servers, agent debate, and walk-forward evals that grade past calls.`,
+  summary: `Software engineer on a production payment platform serving 20,000+ users at dtcpay — React and React Native at the front, Kotlin at the back: cross-currency batch payments, fail-closed PII masking, AML review workflows. Off the clock, multi-agent LLM systems on the Claude Agent SDK — MCP tool servers, agent debate, and walk-forward evals that grade past calls.`,
 };
 
 // The About section's proof row. These are the same facts the resume summary
@@ -279,7 +282,7 @@ export const aboutProofPoints: {
   value: string;
   labelKey: "about_proof_1" | "about_proof_2" | "about_proof_3";
 }[] = [
-  { value: "9,000+", labelKey: "about_proof_1" },
+  { value: "20,000+", labelKey: "about_proof_1" },
   // The positioning is agent-first, so one of the three proof slots has to
   // be an agent number. All three used to be payments figures.
   { value: "4 agents", labelKey: "about_proof_2" },
@@ -416,13 +419,15 @@ export const projects: Project[] = [
     featured: true,
     claim:
       "Four analyst desks — fundamentals, technical, sentiment, macro — each on its own MCP server, argued through a debate stage and merged by a synthesizer. Signals are validated walk-forward against a frozen holdout, with Wilson intervals and a deflated Sharpe on the strategy search — which is how I know the factor still lagged buy-and-hold.",
-    // Numbers from repos/ai-stock-analysis/docs/momentum-factor-sweep-aapl-2026-08-17.md
-    // — 20-bar lookback / 20-bar holding, parameters fixed on 2016-2022 and the
-    // 2023-2026 window kept frozen. Reported net of cost, never gross.
+    // Lead number from repos/ai-stock-analysis/reports/analysis/2026-11-08-filings-rag-eval
+    // (hybrid mode, n=30). The earlier "1.32 Sharpe" came from a single-ticker
+    // AAPL momentum rule, not this pipeline, and read as the pipeline's result.
+    // The 10/12 figure is from docs/momentum-factor-sweep-aapl-2026-08-17.md,
+    // net of cost, never gross.
     outcome: [
       {
-        value: "1.32",
-        label: "Sharpe on a frozen 2023-26 holdout, net of cost",
+        value: "93%",
+        label: "hit@5 for hybrid RAG on a 30-query SEC filing eval",
       },
       { value: "10/12", label: "tickers still net-positive at 30 bps/side" },
     ],
@@ -477,31 +482,9 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "PTIB",
-    kind: "product",
-    featured: true,
-    claim:
-      "Multi-tenant SaaS that digitised a 200-student tuition centre: role-based portals, Stripe billing, QR attendance, row-level security in Supabase.",
-    outcome: [
-      { value: "$500", label: "MRR from 3 pilot centres" },
-      { value: "5 hrs", label: "of admin saved per week" },
-    ],
-    links: { demo: "https://ptib.vercel.app/" },
-    access: "public",
-    year: 2025,
-    techStacks: [
-      "Next.js",
-      "TailwindCSS",
-      "Supabase",
-      "PostgreSQL",
-      "Stripe",
-      "Shadcn",
-      "React",
-    ],
-  },
-  {
     title: "Personal Website",
     kind: "product",
+    featured: true,
     claim:
       "Next.js App Router with an MDX blog, ISR and i18n — plus dynamic OG images, structured data and an RSS feed for search visibility.",
     outcome: [{ value: "95+", label: "Lighthouse across all four metrics" }],
@@ -606,7 +589,8 @@ export const certifications = [
  * same reason the soft-skills tab was deleted from the section).
  */
 export const skillList: Skill[] = [
-  // Production — dtcpay (9,000+ users), Simpletruss, PTIB (3 paying centres).
+  // Production — dtcpay (20,000+ users), Simpletruss, and PTIB (paid pilot in
+  // 2025; no longer listed on the site).
   { name: "TypeScript", domain: "core", layer: "interface", depth: "shipped" },
   { name: "React", domain: "core", layer: "interface", depth: "shipped" },
   {

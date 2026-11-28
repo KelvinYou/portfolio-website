@@ -28,7 +28,7 @@ const RAIL_REM_PER_MONTH = 0.34;
 const RAIL_MIN_REM = 1.5;
 
 /**
- * A measured token: `40%`, `9,000+`, `60KB`, `8s`, `500K`. Deliberately narrow
+ * A measured token: `40%`, `20,000+`, `60KB`, `8s`, `500K`. Deliberately narrow
  * — the unit list is closed so prose like "React 19" or "Web Workers" can't get
  * dragged into the mono face.
  */

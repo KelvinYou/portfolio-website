@@ -24,13 +24,13 @@
   "hero": {
     "badge": "Terbuka untuk peranan kejuruteraan AI-native",
     "role": "Jurutera Perisian AI-native",
-    "lead": "Saya bina ejen yang saya tak percaya — jadi mereka saling mengaudit. Kerja harian: membina perisian pembayaran pada platform yang melayani 9,000+ pengguna.",
+    "lead": "Saya bina ejen yang saya tak percaya — jadi mereka saling mengaudit. Kerja harian: membina perisian pembayaran pada platform yang melayani 20,000+ pengguna.",
     "cta_primary": "Lihat sistem ejen saya"
   },
   "sections": {
     "about_heading": "Cara Saya Bekerja",
     "about_hook": "Pembayaran mengajar saya kos sebuah sistem yang salah secara senyap. Saya bina ejen seolah-olah risiko itu masih ada.",
-    "about_proof_1": "Pengguna dalam produksi",
+    "about_proof_1": "Pengguna platform tempat saya membina",
     "about_proof_2": "Saluran debat, dinilai sendiri",
     "about_proof_3": "Depan dan belakang, dihantar",
     "about_current_label": "Sedang Membina",
@@ -55,7 +55,7 @@
     "skills_layer_interface_label": "Antara muka",
     "skills_layer_interface_source": "Aplikasi dtcpay · Simpletruss · papan pemuka analitik Tencent / MiHoYo",
     "skills_layer_server_label": "Pelayan & data",
-    "skills_layer_server_source": "Backend pembayaran dtcpay, Kotlin · PTIB, dibayar oleh 3 pusat",
+    "skills_layer_server_source": "Backend pembayaran dtcpay, Kotlin + Spring Boot",
     "skills_layer_ops_label": "Hantar & ops",
     "skills_gap_label": "Dipelajari, tidak pernah dihantar",
     "skills_gap_note": "— sasaran pembelajaran semasa, tidak dimasukkan dalam resume",

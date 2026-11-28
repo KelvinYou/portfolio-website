@@ -9,8 +9,11 @@ import {
 /**
  * One resume per target role. A single document aimed between "AI product"
  * and "frontend" read as a weak fit for both, so each variant owns its title,
- * summary, project picks and skill order. Experience bullets stay shared in
- * data.ts — the facts don't change per audience, only the framing does.
+ * summary, project picks, skill order and the dtcpay bullets it leads with.
+ * Every dtcpay bullet is a fact checked against the commit history or confirmed
+ * by the owner (the CI build time, no total mismatch, the cent-exact split and
+ * the lucky draw's live numbers); a variant only picks which facts lead, it
+ * never adds a claim of its own.
  *
  * `ai-product` is the default served at /resume; `frontend` at /resume/frontend.
  */
@@ -58,16 +61,24 @@ const orderSkillGroups = (labels: readonly string[]) =>
 // repos with no users behind them, so neither says "production".
 const projectDescriptions: Record<string, string> = {
   "Multi-Agent Stock Analysis":
-    "Four-desk multi-agent research pipeline on the Claude Agent SDK: per-desk MCP tool servers, hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff (93% hit@5 on a 30-query eval), an adversarial debate stage, and walk-forward evaluation on a frozen holdout (Sharpe 1.32 net of cost).",
+    "Hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff: 93% hit@5 on a 30-query eval. Feeds a four-desk multi-agent pipeline on the Claude Agent SDK with per-desk MCP tool servers, an adversarial debate stage, and walk-forward backtests against buy-and-hold.",
   "Personal-OS":
     "Personal agent system with 12 Claude Code skills on a weekly cadence: MCP integrations, guardrail rules the model cannot override, and an audit agent that reviews the other agents' advice.",
-  PTIB: "Multi-tenant SaaS for a 200-student tuition centre: role-based portals, Stripe billing, QR attendance, Supabase row-level security. $500 MRR from 3 pilot centres.",
 };
+
+// No migration claim: the Flutter → React Native one-codebase attempt was
+// replaced by a native app (owner, 2026-11-21), so "unified mobile and web" is
+// not true. The story lives in the interview story bank as a lesson instead.
+const dtcpayContext = "Payments platform: consumer wallet and business portal.";
 
 interface VariantConfig {
   title: string;
   summary: string;
   projectTitles: readonly string[];
+  dtcpayBullets: readonly string[];
+  // Appended to the real dtcpay title. Only the full-stack-leaning variant
+  // uses it; the frontend variant keeps the plain title it is aiming at.
+  dtcpayTitleSuffix: string;
   skillGroupOrder: readonly string[];
   fileName: string;
 }
@@ -76,8 +87,17 @@ const variants: Record<ResumeVariant, VariantConfig> = {
   "ai-product": {
     title: "Full-stack Engineer · LLM Agents & AI Products · Fintech Payments",
     summary:
-      "Full-stack engineer on dtcpay's production payments platform (9,000+ users): React and React Native front ends, Kotlin + Spring Boot services. I build LLM agent systems on the Claude Agent SDK — MCP tool servers, hybrid RAG, multi-agent debate, and evaluations that score past outputs against real outcomes. 3+ years across fintech, enterprise SaaS and Tencent-scale analytics.",
+      "Full-stack engineer on dtcpay's production payments platform (20,000+ users): React and React Native front ends, Kotlin + Spring Boot services. I build LLM agent systems on the Claude Agent SDK — MCP tool servers, hybrid RAG, multi-agent debate, and evaluations that score past outputs against real outcomes. 3+ years across fintech, enterprise SaaS and Tencent-scale analytics.",
     projectTitles: ["Multi-Agent Stock Analysis", "Personal-OS"],
+    dtcpayBullets: [
+      "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",
+      "Built booth credentials and a row-locked, retrying prize-delivery queue (Kotlin + Spring Boot) for a festival lucky draw: 3 days live, ~1,400 scans, 628 prize bundles.",
+      "Built most of the bulk-payment flow in React, plus Kotlin cent-exact cross-currency splits and a duplicate-submit guard; no batch total mismatch since release.",
+      "Cut the frontend CI build from 6 to 2.5 minutes by dropping unneeded bundles and parallelising steps.",
+      "Fail-closed PII masking across 7 payment surfaces: names stay masked unless the backend marks them corporate.",
+      "Set up in-repo ADRs, memory and rules that Claude Code reads every session, so agent-written changes follow the same contracts.",
+    ],
+    dtcpayTitleSuffix: " (Full-stack scope)",
     skillGroupOrder: [
       "AI / Agents",
       "Tech Stack",
@@ -90,8 +110,17 @@ const variants: Record<ResumeVariant, VariantConfig> = {
   frontend: {
     title: "Frontend Engineer · React / React Native · Fintech Payments",
     summary:
-      "Frontend engineer on dtcpay's production payments platform (9,000+ users). I led the Flutter → React Native migration that unified mobile and web, and I also ship the Kotlin + Spring Boot services behind it. Before that: a shared TypeScript component library and Apollo GraphQL layer at Simpletruss, and 100K-row analytics dashboards for Tencent's Level Infinite.",
-    projectTitles: ["PTIB", "Multi-Agent Stock Analysis"],
+      "Frontend engineer on dtcpay's production payments platform (20,000+ users). I built most of the bulk-payment front end, fail-closed PII masking across 7 payment surfaces, and the team's E2E acceptance suite. Before that: a shared TypeScript component library and Apollo GraphQL layer at Simpletruss, and 100K-row analytics dashboards for Tencent's Level Infinite.",
+    projectTitles: ["Personal Website", "Multi-Agent Stock Analysis"],
+    dtcpayBullets: [
+      "Owned the bulk-payment front end: maker/checker approvals, and a refactor that merged duplicated phase components (net 327 fewer lines); no batch total mismatch since release.",
+      "Cut the frontend CI build from 6 to 2.5 minutes by dropping unneeded bundles and parallelising steps.",
+      "Hardened a festival lucky-draw booth screen (React 19) for weak venue Wi-Fi: scan deadline, timed-out result recovery, cached media; ~1,400 live scans.",
+      "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",
+      "Fail-closed PII masking across 7 payment surfaces: names stay masked unless the backend marks them corporate.",
+      "Built the AML (KYT) review UI; shipped Binance Pay, eKYC, eSIM and P2P flows; migrated to Chakra UI v3 and React 19.",
+    ],
+    dtcpayTitleSuffix: "",
     skillGroupOrder: [
       "Tech Stack",
       "Data",
@@ -109,7 +138,17 @@ export const getResumeProfile = (variant: ResumeVariant) => {
     personalInfo: { ...personalInfo, summary: config.summary },
     title: config.title,
     fileName: config.fileName,
-    experiences: selectByName(experiences, featuredExperienceCompanies),
+    experiences: selectByName(experiences, featuredExperienceCompanies).map(
+      (experience) =>
+        experience.company === "DTCPay (FinTech)"
+          ? {
+              ...experience,
+              title: `${experience.title}${config.dtcpayTitleSuffix}`,
+              description: dtcpayContext,
+              responsibilities: [...config.dtcpayBullets],
+            }
+          : experience,
+    ),
     projects: selectProjects(config.projectTitles).map((project) => ({
       ...project,
       description: projectDescriptions[project.title] ?? project.claim,
