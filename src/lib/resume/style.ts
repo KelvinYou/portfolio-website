@@ -7,6 +7,13 @@ const fontDirectory = join(process.cwd(), "public", "assets", "fonts");
 // 9pt on paper, and Plex Sans was drawn for small sizes with an open aperture
 // and unambiguous 1/l/I. Plex Serif appears exactly once (the name) so the
 // masthead reads as a designed object, not a bigger line of body copy.
+//
+// The four Plex files have their f-ligature rules (fi, fl) removed from the
+// GSUB `liga` table. react-pdf always shapes with fontkit's default features,
+// and the ligature glyph has no Unicode mapping, so ATS text extraction read
+// "fintech" as "ntech". Invisible separators (ZWNJ, U+200B, U+2060, U+00AD)
+// do not work: they extract as a space or a fallback glyph. Re-apply this to
+// any replacement font file.
 Font.register({
   family: "Plex Sans",
   fonts: [
