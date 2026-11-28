@@ -9,7 +9,6 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { personalInfo, resumeRoute } from "@/constants";
-import { SocialLinks } from "@/components/base/social-links";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import type { MascotPose } from "@/types";
@@ -170,16 +169,6 @@ export function HeroSection() {
                   {tCommon("view_resume")}
                 </a>
               </MagneticButton>
-            </motion.div>
-
-            {/* Social links */}
-            <motion.div
-              className="mt-8"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.72 }}
-            >
-              <SocialLinks />
             </motion.div>
           </div>
 
