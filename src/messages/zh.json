@@ -133,5 +133,23 @@
     "en": "English",
     "zh": "中文",
     "ms": "Bahasa Melayu"
+  },
+  "chat": {
+    "launcher": "问问 Kelvin 的经历",
+    "open": "打开助手",
+    "close": "关闭助手",
+    "title": "了解 Kelvin",
+    "subtitle": "AI 助手 · 只根据本站内容回答",
+    "intro": "可以问 Kelvin 的工作经历、项目或文章，回答会附上来源。",
+    "suggest_1": "Kelvin 在支付方面做过什么？",
+    "suggest_2": "他用 LLM agent 做过什么？",
+    "suggest_3": "我应该先读哪篇文章？",
+    "placeholder": "输入你的问题…",
+    "send": "发送",
+    "stop": "停止",
+    "thinking": "思考中",
+    "unavailable": "助手暂时不可用，你可以直接通过以下方式联系 Kelvin：",
+    "disclaimer": "AI 可能出错，请以链接来源为准。请勿输入个人隐私信息。",
+    "whatsapp_greeting": "Hi Kelvin，我从你的作品集网站过来，想问一下："
   }
 }

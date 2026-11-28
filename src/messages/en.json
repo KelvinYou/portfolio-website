@@ -133,5 +133,23 @@
     "en": "English",
     "zh": "中文",
     "ms": "Bahasa Melayu"
+  },
+  "chat": {
+    "launcher": "Ask about Kelvin",
+    "open": "Open the assistant",
+    "close": "Close the assistant",
+    "title": "Ask about Kelvin",
+    "subtitle": "AI assistant · answers from this site only",
+    "intro": "Ask about Kelvin's experience, projects or writing. Answers cite the source.",
+    "suggest_1": "What has Kelvin shipped in payments?",
+    "suggest_2": "What has he built with LLM agents?",
+    "suggest_3": "Which blog post should I read first?",
+    "placeholder": "Ask a question…",
+    "send": "Send",
+    "stop": "Stop",
+    "thinking": "Thinking",
+    "unavailable": "The assistant is unavailable right now. You can message Kelvin directly on",
+    "disclaimer": "AI can be wrong — check the linked source. Don't share personal data.",
+    "whatsapp_greeting": "Hi Kelvin, I came from your portfolio and wanted to ask:"
   }
 }
