@@ -139,17 +139,23 @@
     "open": "Open the assistant",
     "close": "Close the assistant",
     "title": "Ask about Kelvin",
-    "subtitle": "AI assistant · answers from this site only",
-    "intro": "Ask about Kelvin's experience, projects or writing. Answers cite the source.",
+    "subtitle": "Answers from this site, with sources",
     "suggest_1": "What has Kelvin shipped in payments?",
     "suggest_2": "What has he built with LLM agents?",
     "suggest_3": "Which blog post should I read first?",
     "placeholder": "Ask a question…",
     "send": "Send",
     "stop": "Stop",
-    "thinking": "Thinking",
-    "unavailable": "The assistant is unavailable right now. You can message Kelvin directly on",
+    "unavailable": "The assistant can't answer right now. Kelvin replies on WhatsApp, and your question is already filled in.",
     "disclaimer": "AI can be wrong — check the linked source. Don't share personal data.",
-    "whatsapp_greeting": "Hi Kelvin, I came from your portfolio and wanted to ask:"
+    "whatsapp_greeting": "Hi Kelvin, I came from your portfolio and wanted to ask:",
+    "empty_title": "Ask about Kelvin's work",
+    "empty_caption": "I answer from his {roles} roles, {projects} projects and {posts} blog posts, and link where each answer comes from.",
+    "reading": "Reading {roles} roles, {projects} projects and {posts} posts…",
+    "sources": "Sources",
+    "copy": "Copy",
+    "copied": "Copied",
+    "new_chat": "New chat",
+    "whatsapp_cta": "Ask on WhatsApp"
   }
 }
