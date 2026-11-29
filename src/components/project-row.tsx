@@ -152,12 +152,16 @@ function TechList({ techStacks }: { techStacks: string[] }) {
 export const ProjectRow = React.memo(function ProjectRow({
   project,
   postTitles,
+  showStack = true,
 }: {
   project: Project;
   postTitles?: Record<string, string>;
+  /** The homepage teaser drops the stack line: Skills owns that list, and
+   *  each row reads as one sentence beside its numbers. /projects keeps it. */
+  showStack?: boolean;
 }) {
   return (
-    <article className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-border py-8 md:grid-cols-[3.5rem_minmax(0,1fr)_14rem] md:py-9">
+    <article className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-border py-9 md:grid-cols-[3.5rem_minmax(0,1fr)_14rem] md:py-11">
       <p className="font-mono text-sm tabular-nums text-subtle">
         {project.year}
       </p>
@@ -166,12 +170,16 @@ export const ProjectRow = React.memo(function ProjectRow({
         <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground md:text-2xl">
           {project.title}
         </h3>
-        <p className="mt-2.5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
+        {/* The claim is the row's sentence — the hard part, at reading size —
+            so it is set in the foreground, not as a grey caption. */}
+        <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-foreground/85 md:text-base">
           {project.claim}
         </p>
-        <div className="mt-4">
-          <TechList techStacks={project.techStacks} />
-        </div>
+        {showStack && (
+          <div className="mt-4">
+            <TechList techStacks={project.techStacks} />
+          </div>
+        )}
 
         {/* Only the /projects ledger passes `postTitles`, and passing it is what
             turns the write-up links on. The homepage carries three projects as a
@@ -197,9 +205,11 @@ export const ProjectRow = React.memo(function ProjectRow({
 export const ProjectLead = React.memo(function ProjectLead({
   project,
   eyebrow,
+  showStack = true,
 }: {
   project: Project;
   eyebrow: string;
+  showStack?: boolean;
 }) {
   return (
     <article className="grid grid-cols-1 gap-x-12 gap-y-8 border-t-2 border-foreground pt-8 md:grid-cols-[minmax(0,1fr)_18rem] md:pt-10">
@@ -212,12 +222,14 @@ export const ProjectLead = React.memo(function ProjectLead({
         <h3 className="mt-4 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-4xl">
           {project.title}
         </h3>
-        <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-foreground/85 md:text-lg">
           {project.claim}
         </p>
-        <div className="mt-6">
-          <TechList techStacks={project.techStacks} />
-        </div>
+        {showStack && (
+          <div className="mt-6">
+            <TechList techStacks={project.techStacks} />
+          </div>
+        )}
       </div>
 
       <div className="space-y-8">
