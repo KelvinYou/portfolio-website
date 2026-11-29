@@ -42,7 +42,8 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: "npm run dev",
+        // CI runs against the production build it just made.
+        command: process.env.CI ? "npm run start" : "npm run dev",
         url: baseURL,
         reuseExistingServer: true,
         timeout: 120_000,
