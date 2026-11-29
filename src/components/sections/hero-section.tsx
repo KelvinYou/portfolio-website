@@ -8,7 +8,6 @@ import { HeroAsk } from "@/components/sections/hero-ask";
 import { HERO_ACTIONS_ATTR } from "@/lib/use-hero-actions-in-view";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { MagneticButton } from "@/components/ui/magnetic-button";
 import { personalInfo, resumeRoute } from "@/constants";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
@@ -37,16 +36,9 @@ export function HeroSection() {
           {/* Left: Content */}
           <div className="max-w-3xl">
             {/* Name — the only element at display scale. */}
-            <motion.h1
-              className="hero-heading"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: 0.15,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
+            {/* The page's one orchestrated moment: the name rises out of its own
+                line box. Everything else on the page renders in place. */}
+            <h1 className="hero-heading">
               <div className="overflow-hidden">
                 <motion.div
                   initial={{ y: 60 }}
@@ -65,7 +57,7 @@ export function HeroSection() {
                   </span>
                 </motion.div>
               </div>
-            </motion.h1>
+            </h1>
 
             {/* Role — demoted to a label. It was competing with the name at
                 near-display size, which left nothing for the sentence. */}
@@ -115,62 +107,58 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.62 }}
             >
-              <MagneticButton>
-                <Link
-                  href="#projects"
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === "mouse") {
-                      setFocusedPose(null);
-                      setHoveredPose("point");
-                    }
-                  }}
-                  onPointerLeave={() => setHoveredPose(null)}
-                  onFocus={() => {
-                    setHoveredPose(null);
-                    setFocusedPose("point");
-                  }}
-                  onBlur={() => setFocusedPose(null)}
-                  className={cn(
-                    buttonVariants(),
-                    "group rounded-xl px-6 py-3 font-semibold cursor-pointer btn-bold-hover",
-                  )}
-                >
-                  {t("cta_primary")}
-                  <ArrowRight
-                    className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </MagneticButton>
-              <MagneticButton>
-                {/* /resume is the PDF, so this leaves the app: plain anchor,
+              <Link
+                href="#projects"
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") {
+                    setFocusedPose(null);
+                    setHoveredPose("point");
+                  }
+                }}
+                onPointerLeave={() => setHoveredPose(null)}
+                onFocus={() => {
+                  setHoveredPose(null);
+                  setFocusedPose("point");
+                }}
+                onBlur={() => setFocusedPose(null)}
+                className={cn(
+                  buttonVariants(),
+                  "group rounded-xl px-6 py-3 font-semibold cursor-pointer btn-bold-hover",
+                )}
+              >
+                {t("cta_primary")}
+                <ArrowRight
+                  className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+              {/* /resume is the PDF, so this leaves the app: plain anchor,
                     new tab, no locale prefix. */}
-                <a
-                  href={resumeRoute}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === "mouse") {
-                      setFocusedPose(null);
-                      setHoveredPose("think");
-                    }
-                  }}
-                  onPointerLeave={() => setHoveredPose(null)}
-                  onFocus={() => {
-                    setHoveredPose(null);
-                    setFocusedPose("think");
-                  }}
-                  onBlur={() => setFocusedPose(null)}
-                  target="_blank"
-                  rel="noopener"
-                  className={cn(
-                    buttonVariants({ variant: "outline" }),
-                    "rounded-xl px-6 py-3 cursor-pointer border-border transition-all duration-300 hover:border-primary/40 hover:bg-card hover:text-foreground",
-                  )}
-                  aria-label="Open my resume PDF in a new tab"
-                >
-                  <FileText className="mr-2 h-4 w-4" aria-hidden="true" />{" "}
-                  {tCommon("view_resume")}
-                </a>
-              </MagneticButton>
+              <a
+                href={resumeRoute}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") {
+                    setFocusedPose(null);
+                    setHoveredPose("think");
+                  }
+                }}
+                onPointerLeave={() => setHoveredPose(null)}
+                onFocus={() => {
+                  setHoveredPose(null);
+                  setFocusedPose("think");
+                }}
+                onBlur={() => setFocusedPose(null)}
+                target="_blank"
+                rel="noopener"
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "rounded-xl px-6 py-3 cursor-pointer border-border transition-all duration-300 hover:border-primary/40 hover:bg-card hover:text-foreground",
+                )}
+                aria-label="Open my resume PDF in a new tab"
+              >
+                <FileText className="mr-2 h-4 w-4" aria-hidden="true" />{" "}
+                {tCommon("view_resume")}
+              </a>
             </motion.div>
           </div>
 

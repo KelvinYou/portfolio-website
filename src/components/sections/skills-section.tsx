@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { fadeIn, staggerContainer, defaultViewport } from "@/lib/animations";
 import { useTranslations } from "next-intl";
 import { skillGaps, skillStack } from "@/constants/data";
 import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
@@ -42,19 +40,10 @@ export function SkillsSection() {
           subtitle={t("skills_subtitle")}
         />
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          className="max-w-5xl"
-        >
+        <div className="max-w-5xl">
           {/* The legend carries the whole depth axis in one line, which is what
               lets the columns below stay a single glyph wide on the point. */}
-          <motion.p
-            variants={fadeIn}
-            className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase"
-          >
+          <p className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
             <span>
               <span className="pr-2 text-primary">●</span>
               {t("skills_legend_shipped")}
@@ -63,13 +52,12 @@ export function SkillsSection() {
               <span className="pr-2">○</span>
               {t("skills_legend_built")}
             </span>
-          </motion.p>
+          </p>
 
           <div className="mt-6 grid border-t border-border md:grid-cols-3">
             {columns.map(({ layer, proven, coursework }, index) => (
-              <motion.div
+              <div
                 key={layer}
-                variants={fadeIn}
                 className={cn(
                   "border-b border-border py-8 md:border-b-0 md:py-9",
                   // Vertical rules only between columns, and only once the grid
@@ -121,16 +109,13 @@ export function SkillsSection() {
                     <span className="pl-2">{coursework.join(" · ")}</span>
                   </p>
                 )}
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Ship & ops runs full width rather than taking a fourth column: it's
               the layer a reader checks for presence, not for depth. */}
-          <motion.div
-            variants={fadeIn}
-            className="flex flex-col gap-x-8 gap-y-2 border-t border-border py-6 md:flex-row"
-          >
+          <div className="flex flex-col gap-x-8 gap-y-2 border-t border-border py-6 md:flex-row">
             <h3 className="font-mono text-xs tracking-[0.16em] text-foreground uppercase md:w-44 md:shrink-0">
               {t("skills_layer_ops_label")}
             </h3>
@@ -171,14 +156,11 @@ export function SkillsSection() {
                 <span className="pl-2">{ops.coursework.join(" · ")}</span>
               </p>
             )}
-          </motion.div>
+          </div>
 
           {/* The gap row is the one line here that isn't a claim, and it's set
               like it: no marker, no accent, muted throughout. */}
-          <motion.div
-            variants={fadeIn}
-            className="flex flex-col gap-x-8 gap-y-2 border-t border-border py-6 md:flex-row"
-          >
+          <div className="flex flex-col gap-x-8 gap-y-2 border-t border-border py-6 md:flex-row">
             <h3 className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase md:w-44 md:shrink-0">
               {t("skills_gap_label")}
             </h3>
@@ -188,8 +170,8 @@ export function SkillsSection() {
                 {t("skills_gap_note")}
               </span>
             </p>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

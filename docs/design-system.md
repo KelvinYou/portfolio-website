@@ -54,17 +54,18 @@ visual direction. [Blog system](blog.md) owns the interaction details.
 - **Design tokens:** Defined as CSS custom properties in `globals.css` `:root` and `.dark`.
 - **Shadcn/ui:** Style `new-york`. Add new primitives via `npx shadcn@latest add <component>`.
 - **Custom classes in globals.css:**
-  - `.section-heading` / `.section-subheading` — Section typography
-  - `.hero-heading` — Hero-specific large type
-  - `.card-hover-lift` — Card interaction with lift + cyan border glow
-  - `.glass-card` — Glassmorphism card (backdrop-blur + border)
-  - `.smooth-interaction` — Micro-interaction (scale on hover/active)
-  - `.btn-bold-hover` — Button with bold hover states and cyan glow
+  - `.hero-heading` — Hero name, display scale
+  - `.neo-card` — Bordered card surface (`BaseCard`)
+  - `.glass-card` / `.smooth-interaction` — 404 view only
+  - `.btn-bold-hover` — Primary-button hover state
 
 ### Fonts
-- **Body:** Archivo (`--font-archivo`) — Clean, modern sans-serif
-- **Headings:** Space Grotesk (`--font-space-grotesk`) — Bold, distinctive
-- Both loaded via `next/font/google` in `layout.tsx`.
+- **Body:** Open Sans (`--font-body`), weights 400 / 600 / 700.
+- **Display (h1–h6, `font-heading`):** Quicksand (`--font-display`), weights 300 / 400 / 600.
+- **Chrome / data:** system monospace (`--font-mono`), for numbers, dates and code only.
+- Both faces are self-hosted from `public/assets/fonts/` via `next/font/local` in `src/app/fonts.ts`.
+- Display type tops out at `font-semibold`. Quicksand ships no heavier file here, so
+  `font-bold` and above are synthesised by the browser and render smeared.
 
 ### Colors (CSS Variables)
 - **Light mode:** `--background: #FAFAFA`, `--foreground: #09090B`, `--primary: #00F0FF`
@@ -77,17 +78,17 @@ visual direction. [Blog system](blog.md) owns the interaction details.
   - Mouse spotlight: `radial-gradient(600px circle, rgba(0,240,255,0.06), transparent 40%)`
 
 ### Animations
-- **Library:** Framer Motion v12.
-- **Shared variants:** Import from `@/lib/animations` — `fadeIn`, `staggerContainer`, `slideIn`, `scaleIn`.
-- **Scroll-triggered:** Use `whileInView="visible"` with `viewport={defaultViewport}`.
-- **Pattern:**
-  ```tsx
-  <motion.div initial="hidden" whileInView="visible" viewport={defaultViewport} variants={fadeIn}>
-    {/* content */}
-  </motion.div>
-  ```
-- **Timing:** 0.4–0.6s duration, "easeOut" easing, 0.2s stagger between children.
-- **Rule:** Animations trigger once (`once: true`) with `-100px` margin.
+- **Library:** Framer Motion v12. `MotionPreferences` (`src/components/layout/motion-preferences.tsx`)
+  wraps the whole (main) layout with `MotionConfig reducedMotion="user"`; do not branch
+  rendered output on `useReducedMotion()` (it mismatches on hydration).
+- **One orchestrated moment.** The hero entrance on first load is the page's only
+  unprompted motion. Sections do not fade in on scroll: content renders visible, so
+  print, full-page capture, link previews and section-index jumps never meet a blank band.
+- **Allowed:** motion that answers the reader — disclosure (earlier roles, menus,
+  sheets), the mascot's pose change on hover/focus, and the section index filling as
+  the page scrolls.
+- **Not allowed:** `whileInView` entrances, magnetic/cursor-following buttons, infinite
+  ambient loops (pulses, floats, glows).
 
 ### Icons
 - **Library:** lucide-react (500+ icons).
@@ -95,23 +96,15 @@ visual direction. [Blog system](blog.md) owns the interaction details.
 - **Usage:** Import directly from `lucide-react` in components.
 
 ### Section Components Pattern
-Every homepage section follows this pattern:
+Every homepage section is a `section[id]` (the id feeds the header's section index)
+with a `UnifiedSectionHeader` and plain, non-animated content:
 ```tsx
-"use client";
-import { motion } from "framer-motion";
-import { fadeIn, staggerContainer, defaultViewport } from "@/lib/animations";
-
 export function XxxSection() {
   return (
-    <section id="xxx" className="...">
+    <section id="xxx">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div initial="hidden" whileInView="visible" viewport={defaultViewport} variants={fadeIn}>
-          <h2 className="section-heading">Title</h2>
-          <p className="section-subheading">Subtitle</p>
-        </motion.div>
-        <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={defaultViewport}>
-          {/* Grid content */}
-        </motion.div>
+        <UnifiedSectionHeader title={t("xxx_title")} subtitle={t("xxx_subtitle")} />
+        <div className="max-w-5xl">{/* content */}</div>
       </div>
     </section>
   );

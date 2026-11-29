@@ -1,13 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
 import { InteractiveMascot } from "@/components/base/interactive-mascot";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { MailComposer } from "@/components/base/mail-composer";
 import { socialLinks } from "@/constants";
-import { fadeIn, staggerContainer, defaultViewport } from "@/lib/animations";
 
 // The page's terminus, so it deliberately breaks the shared section header
 // (centred title + tapering accent dashes) that About/Skills/Projects share:
@@ -34,34 +32,24 @@ export function ContactSection() {
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-          variants={staggerContainer}
-          className="mx-auto max-w-2xl"
-        >
+        <div className="mx-auto max-w-2xl">
           {/* Status strip — verifiable facts, not an icon restating the heading */}
-          <motion.div
-            variants={fadeIn}
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-5 font-mono text-xs text-muted-foreground"
-          >
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-5 font-mono text-xs text-muted-foreground">
             <span>{tc("status_location")}</span>
             <span>{tc("status_reply")}</span>
             <span className="flex items-center gap-2 text-foreground">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
               {tc("status_open")}
             </span>
-          </motion.div>
+          </div>
 
           <div className="mt-8 flex items-center gap-4 sm:gap-6">
-            <motion.h2
-              variants={fadeIn}
-              className="min-w-0 flex-1 font-heading text-4xl font-extrabold md:text-5xl lg:text-6xl"
+            <h2
+              className="min-w-0 flex-1 font-heading text-4xl font-semibold md:text-5xl lg:text-6xl"
               style={{ letterSpacing: "-0.03em", lineHeight: "1.05" }}
             >
               {t("contact_title")}
-            </motion.h2>
+            </h2>
             <InteractiveMascot
               pose={formHovered || formFocused ? "celebrate" : "wave"}
               poses={["wave", "celebrate"]}
@@ -70,15 +58,11 @@ export function ContactSection() {
             />
           </div>
 
-          <motion.p
-            variants={fadeIn}
-            className="mt-5 mb-10 text-lg leading-relaxed text-muted-foreground"
-          >
+          <p className="mt-5 mb-10 text-lg leading-relaxed text-muted-foreground">
             {t("contact_subtitle")}
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={fadeIn}
+          <div
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") setFormHovered(true);
             }}
@@ -91,12 +75,9 @@ export function ContactSection() {
             }}
           >
             <MailComposer />
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={fadeIn}
-            className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground"
-          >
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground">
             <span className="text-subtle">{tc("also_here")}</span>
             {secondary.map((link) => (
               <a
@@ -110,8 +91,8 @@ export function ContactSection() {
                 <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );
