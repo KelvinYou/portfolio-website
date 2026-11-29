@@ -22,13 +22,13 @@ export const experiences: Experience[] = [
     endDate: undefined,
     description: "Production payments platform, 20,000+ users.",
     responsibilities: [
-      "Bulk payments: most of the React maker/checker flow, plus Kotlin cent-exact cross-currency splits, FX quote snapshots and a duplicate-submit guard; no batch total mismatch since release.",
-      "PII masking across 7 payment surfaces, fail-closed: individual names stay masked unless explicitly classified corporate.",
-      "Bulk-payment front-end refactor (31 commits): merged duplicated phase 2/3 tables, timelines and drawer logic into shared components behind one flow-level coordinator; net 327 fewer lines, one place to change.",
-      "AML review (KYT) UI: maker-checker approvals, request-for-info state machine, scoped decisions.",
-      "Cross-system E2E acceptance (Playwright, Maestro) against deployed apps: read-only by default, reconciles interrupted payment runs; caught duplicate-submit bugs.",
-      "Festival lucky draw, second phase (Kotlin + React): rotating booth credentials, row-locked prize-delivery queue; 3 days live, ~1,400 scans, 628 prize bundles.",
-      "Cut the frontend CI build from 6 to 2.5 minutes by dropping unneeded bundles and parallelising steps.",
+      // Four, value first: the core system, the compliance control, the
+      // safety net, the measured speed-up. The refactor, the AML review UI and
+      // the lucky draw stay in the resume variants' bullet pools.
+      "Built most of the bulk-payment flow — React maker/checker UI and Kotlin cent-exact cross-currency splits; no batch total mismatch since release.",
+      "Fail-closed PII masking across 7 payment surfaces.",
+      "Cross-system E2E acceptance suite (Playwright, Maestro) that caught duplicate-submit bugs.",
+      "Cut the frontend CI build from 6 to 2.5 minutes.",
     ],
     skills: [
       "Kotlin",
@@ -130,8 +130,8 @@ export const experiences: Experience[] = [
     endDate: "2024-6-7",
     description:
       "Game analytics platform (DataBrain) for Tencent's Level Infinite.",
-    // Sourced from the owner's own 2025 write-up plus confirmed details; the
-    // earlier 500K-row / 60fps / Docker claims were template text, not facts.
+    // Provenance: the owner's own 2025 write-up plus details the owner
+    // confirmed. Every bullet must trace to one of those (docs/content-guide.md).
     responsibilities: [
       "Shipped 15+ features in a qiankun micro-frontend (React, Umi, Ant Design) for user-configurable dashboards.",
       "Cut re-renders on 100K-row tables with Web Worker parsing, infinite scroll and memoized charts.",
@@ -204,10 +204,9 @@ export const experiences: Experience[] = [
     endDate: "2023-7-31",
     description:
       "Legacy fintech Java applications: new payment features, test coverage, deployment scripts.",
-    // 2026-11-08: restored from the owner-confirmed 2023 entry. The later
-    // HikariCP pool bug, Jasper report tuning and every metric (99.9% uptime,
-    // 4h→2h, 8s→1.2s) were template text and never happened. The HikariCP blog
-    // post is now a general technique note and is no longer linked from here.
+    // Provenance: the owner-confirmed 2023 entry. No metric is listed because
+    // none was measured; the HikariCP post is a general technique note and is
+    // not linked from this role.
     responsibilities: [
       "Extended legacy Java applications with payment processing features, with unit and integration tests.",
       "Shell scripts to automate Tomcat deployments and streamline release configuration.",
@@ -234,10 +233,8 @@ export const experiences: Experience[] = [
     endDate: "2021-1-31",
     description:
       "Ethereum dApp with MetaMask signing, plus a jQuery → React rebuild of the legacy frontend.",
-    // 2026-11-08: restored from the owner-confirmed 2023 entry. Reentrancy
-    // guards, IPFS gas optimization, "deployed to mainnet" and 65K→38K gas were
-    // template text. The reentrancy blog post is now a general technique note
-    // and is no longer linked from here.
+    // Provenance: the owner-confirmed 2023 entry. The reentrancy post is a
+    // general technique note and is not linked from this role.
     responsibilities: [
       "Migrated the legacy jQuery frontend to React.",
       "Built a dApp connecting Solidity smart contracts to MetaMask for transaction signing.",
@@ -494,19 +491,35 @@ export const projects: Project[] = [
   },
   {
     id: "personal-website",
+    // The title stays "Personal Website": the frontend resume selects it by
+    // title (resume-profile.ts throws on an unknown one).
     title: "Personal Website",
     kind: "product",
     featured: true,
     claim:
-      "Next.js App Router with an MDX blog, ISR and i18n — plus dynamic OG images, structured data and an RSS feed for search visibility.",
-    outcome: [{ value: "95+", label: "Lighthouse across all four metrics" }],
+      "This site, with a grounded assistant: every answer is one forced tool call that may only pick record ids, and the server fills each card from the site's data — so the model never writes a number or a link a visitor sees. Next.js App Router, MDX blog, three languages.",
+    // Source: scripts/chat-eval.ts, 2026-11-29, gemini-3.5-flash-lite
+    // (docs/ai-chat.md#eval). The set is self-written, and the label says so.
+    outcome: [
+      {
+        value: "94/96",
+        label:
+          "eval checks passed: 32 self-written questions × 3 runs, incl. prompt injection, zh/ms and multi-turn",
+      },
+    ],
     links: {
       repo: "https://github.com/KelvinYou/portfolio-website",
       demo: "https://kelvinyou.vercel.app/",
     },
     access: "public",
-    year: 2025,
-    techStacks: ["Next.js", "TailwindCSS", "Shadcn", "React"],
+    year: 2026,
+    techStacks: [
+      "Next.js",
+      "AI SDK",
+      "Tool Calling",
+      "Playwright",
+      "TypeScript",
+    ],
     // `why-i-wont-put-agentic-ai-on-my-resume` belongs here rather than under
     // Personal-OS: the subject is this file's own skill tiers, not the agents.
     blogSlugs: ["why-i-wont-put-agentic-ai-on-my-resume"],
