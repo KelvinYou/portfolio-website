@@ -35,7 +35,7 @@ test.describe("mobile", () => {
     await page.goto("/");
     await expect(
       page
-        .getByRole("button", { name: "Toggle light and dark theme" })
+        .getByRole("button", { name: "Dark theme" })
         .filter({ visible: true }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Open menu" }).click();
