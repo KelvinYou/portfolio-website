@@ -115,12 +115,13 @@ export function HeroSection() {
                   setFocusedPose("point");
                 }}
                 onBlur={() => setFocusedPose(null)}
-                // Ink, not accent: the cyan is kept for the section index and
-                // live data, so the one filled button reads as the action.
+                // The accent fills the one primary action and echoes the
+                // mascot's cyan; the name stays ink. `primary-ink` is the
+                // raw cyan in dark and a deep teal (6:1) in light.
                 className={cn(
                   buttonVariants(),
                   "cursor-pointer rounded-xl px-6 py-3 font-semibold",
-                  "bg-foreground text-background hover:bg-foreground/85",
+                  "bg-primary-ink text-background hover:bg-primary-ink/90",
                 )}
               >
                 {t("cta_primary")}

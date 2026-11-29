@@ -73,13 +73,16 @@ visual direction. [Blog system](blog.md) owns the interaction details.
 - **Light:** background `#F8F8FC`. **Dark:** background `#07070C`. Body text steps
   `foreground` → `muted-foreground` → `subtle` → `faint`; text on the page uses
   `subtle` or stronger (AA), `faint` is for separators only.
-- **Accent `--primary` (#00F0FF) is spent in one place: live state and data** — the
-  section index fill, the current-role and availability dots, the "shipped to paying
-  users" marker, selected chips — plus hover/focus rules. Text in the accent uses
-  `--primary-ink` (the raw cyan is 1.33:1 on the light background).
-- **Not accent:** the name, headings, filled buttons and decoration. Filled buttons are
-  ink (`bg-foreground text-background`); the chat launcher is a `popover` surface. No
-  ambient glows, gradient washes or accent rules under headings.
+- **The accent is the mascot's cyan**, so it stays: it ties the site to the character.
+  It is spent on two things only:
+  - **The primary action** — the filled button in the hero and the mail composer
+    (`bg-primary-ink text-background`): raw cyan in dark, deep teal `#056775` (6:1)
+    in light, where neon cyan would read cheap and measures 1.33:1.
+  - **Live state and data** — the section index fill, the current-role and
+    availability dots, the "shipped to paying users" marker, selected chips — plus
+    hover/focus rules. Text in the accent uses `--primary-ink`.
+- **Not accent:** the name, headings and decoration. The chat launcher is a `popover`
+  surface. No ambient glows, gradient washes or accent rules under headings.
 
 ### Animations
 - **Library:** Framer Motion v12. `MotionPreferences` (`src/components/layout/motion-preferences.tsx`)
