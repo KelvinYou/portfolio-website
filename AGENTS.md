@@ -21,6 +21,18 @@ Personal portfolio for Kelvin You. Next.js App Router, React, TypeScript and Tai
 - Before starting a dev server, stop existing project dev servers.
 - After application changes, start the dev server for user testing. Documentation-only changes need no server.
 
+## Enhancement requests
+
+Before building a feature or UX change:
+
+1. **Outcome.** Restate in one line who it is for and what they can do afterwards. For a taste judgement ("ugly", "feels off", "more modern"), ask for a reference — a screenshot, link or existing screen to match — unless one was given.
+2. **Constraints.** Confirm the ones this request depends on; do not carry values over from earlier requests or assume them from this file. Typical dimensions: cost (free tier, paid, card required), visibility (public or private repo and data), target environment (local, preview, production), devices and network, third-party providers. Ask only about unknowns that would change the implementation.
+3. **Done check.** Name the observable behaviour and the check that proves it before starting. Verify multi-user or realtime behaviour with at least two independent clients. Verify production-only paths (build, serverless limits, caching) in a production build or preview, or report them as unverified.
+4. **Focus.** If the change does not serve the product's stated goal ([REQUIREMENTS.md](REQUIREMENTS.md)), say so and ask before spending effort on it.
+5. **Batches.** When several items are approved together ("do all"), implement, verify and commit each as its own slice.
+
+A completion claim cites the checks run and their results.
+
 ## Commands
 
 Run from the repository root; [package.json](package.json) owns the command definitions.
