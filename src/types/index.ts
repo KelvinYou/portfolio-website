@@ -122,6 +122,12 @@ export interface Project {
   /** One line on the hard part — not a summary of what the thing is. */
   claim: string;
   /**
+   * The homepage teaser's sentence: the claim cut to one line (15 words or
+   * fewer) so a featured row reads at a glance beside its numbers. /projects
+   * keeps the full claim. Falls back to `claim` when absent.
+   */
+  pitch?: string;
+  /**
    * Measured results, at most two. Leaving this off is a real choice: the row
    * renders an explicit "no measured result" mark rather than hiding the gap.
    */

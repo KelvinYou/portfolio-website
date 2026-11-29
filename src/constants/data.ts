@@ -425,6 +425,8 @@ export const projects: Project[] = [
     title: "Multi-Agent Stock Analysis",
     kind: "system",
     featured: true,
+    pitch:
+      "Four analyst agents argue before answering. The backtest says the factor still lags buy-and-hold.",
     claim:
       "Four analyst desks — fundamentals, technical, sentiment, macro — each on its own MCP server, argued through a debate stage and merged by a synthesizer. Signals are validated walk-forward against a frozen holdout, with Wilson intervals and a deflated Sharpe on the strategy search — which is how I know the factor still lagged buy-and-hold.",
     // Lead number from repos/ai-stock-analysis/reports/analysis/2026-11-08-filings-rag-eval
@@ -470,6 +472,7 @@ export const projects: Project[] = [
     title: "Personal-OS",
     kind: "system",
     featured: true,
+    pitch: "Twelve health agents, and one rule none of them may override.",
     claim:
       "Guardrail design over raw model output. Only an acute bad-sleep night is non-overridable; on the noisier 7-day trend, live HRV overrides the automated deload — so it catches real risk without crying wolf every week on a lagging metric.",
     outcome: [
@@ -500,6 +503,7 @@ export const projects: Project[] = [
     title: "Personal Website",
     kind: "product",
     featured: true,
+    pitch: "The model never writes a number or a link a visitor sees.",
     claim:
       "This site, with a grounded assistant: every answer is one forced tool call that may only pick record ids, and the server fills each card from the site's data — so the model never writes a number or a link a visitor sees. Next.js App Router, MDX blog, three languages.",
     // Source: scripts/chat-eval.ts, 2026-11-29, gemini-3.5-flash-lite
