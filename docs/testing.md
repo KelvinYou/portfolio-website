@@ -1,4 +1,19 @@
-# End-to-end tests
+# Tests
+
+| Layer | Command | Where | In CI |
+|---|---|---|---|
+| Unit (Vitest) | `npm test` | `src/**/*.test.ts` | yes |
+| End-to-end (Playwright) | `npm run test:e2e` | `e2e/` | yes, against the production build, without the gallery spec |
+| Model eval | `node scripts/chat-eval.ts` | `scripts/` | no: it spends free-tier quota ([AI chat](ai-chat.md#eval)) |
+
+The unit tests pin the chat's trust boundary:
+- `resolveAnswer` copies every card value from `data.ts`.
+- `safeAnswerInput` rejects unknown ids and over-long fields.
+- History markers are built only from validated ids.
+- The limiter's windows and daily reset behave as specified.
+- Every blog slug that a project or role links to exists.
+
+## End-to-end tests
 
 `npm run test:e2e` runs the Playwright suite in `e2e/` against a dev server on
 `:3000`. It reuses a running server, or starts `npm run dev` if none is up.
@@ -8,7 +23,7 @@ It uses the system Chrome channel, so no browser download is needed. The HTML
 report lands in `playwright-report/`, and traces and screenshots in
 `test-results/`. Both folders are git-ignored.
 
-## What it covers
+### What it covers
 
 | Spec | Covers |
 |---|---|
@@ -19,7 +34,7 @@ report lands in `playwright-report/`, and traces and screenshots in
 | `a11y.spec.ts` | axe (WCAG 2.1 AA) on every page type in both themes, plus the open chat. Fails on serious or critical violations |
 | `gallery.spec.ts` | Not assertions: screenshots of every page, both themes and both viewports, in `test-results/gallery/`, for design review |
 
-## The chat is mocked, not faked
+### The chat is mocked, not faked
 
 `e2e/support/chat.ts` answers `/api/chat` with a UI message stream. Each
 `answer` output in that stream comes from the server's real `resolveAnswer()`,

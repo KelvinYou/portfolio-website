@@ -16,7 +16,7 @@ jobs:
   verify:
     name: Typecheck, lint, build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +37,26 @@ jobs:
       - name: Lint
         run: npx eslint . --max-warnings 0
 
+      - name: Unit tests
+        run: npm test
+
       - name: Build
         run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+
+      # Against the production build just made. The chat is mocked
+      # (e2e/support/chat.ts), so no API key or quota is involved; the runner's
+      # preinstalled Chrome is used, so there is no browser download.
+      - name: End-to-end tests
+        run: npx playwright test --grep-invert gallery
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
