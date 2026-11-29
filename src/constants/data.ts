@@ -279,20 +279,21 @@ export const personalInfo = {
     "Full-stack engineer on dtcpay's production payments platform (20,000+ users): React and React Native front ends, Kotlin + Spring Boot services. I build LLM agent systems on the Claude Agent SDK — MCP tool servers, hybrid RAG, multi-agent debate, and evaluations that score past outputs against real outcomes. 3+ years across fintech, enterprise SaaS and Tencent-scale analytics.",
 };
 
-// The About section's proof row. These are the same facts the resume summary
-// carries, reduced to three scannable figures — About stays voice-first while
-// still standing on evidence, and neither text has to be kept in sync with the
-// other by hand. Values are deliberately locale-neutral so only the short
-// labels go through i18n (`sections.about_proof_*`).
-export const aboutProofPoints: {
-  value: string;
-  labelKey: "about_proof_1" | "about_proof_2" | "about_proof_3";
+// The "How I Work" ledger: systems that were quietly wrong — no error, a
+// wrong result — each backed by a published write-up a reader can open and
+// argue with. The three proof figures that used to sit here all repeated the
+// hero, Projects or Experience. Symptom and cause lines are short summaries
+// of each post and go through i18n (`sections.about_cases.<id>`); a slug with
+// no post is dropped by the section rather than rendered as a dead link.
+export const quietlyWrongCases: {
+  id: "disabled" | "reverted" | "idempotency" | "flag" | "rounding";
+  slug: string;
 }[] = [
-  { value: "20,000+", labelKey: "about_proof_1" },
-  // The positioning is agent-first, so one of the three proof slots has to
-  // be an agent number. All three used to be payments figures.
-  { value: "4 agents", labelKey: "about_proof_2" },
-  { value: "RN + Kotlin", labelKey: "about_proof_3" },
+  { id: "disabled", slug: "never-configured-vs-disabled-same-fallback" },
+  { id: "reverted", slug: "read-mutate-write-back-reverted-update" },
+  { id: "idempotency", slug: "idempotency-check-against-the-wrong-clock" },
+  { id: "flag", slug: "flag-written-before-the-effect" },
+  { id: "rounding", slug: "conserving-money-across-rows" },
 ];
 
 export type SocialId = "github" | "linkedin" | "email";

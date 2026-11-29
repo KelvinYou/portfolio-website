@@ -25,9 +25,34 @@
   "sections": {
     "about_heading": "How I Work",
     "about_hook": "Payments taught me what it costs when a system is quietly wrong. I build agents like those stakes carried over.",
-    "about_proof_1": "Users on the platform I ship to",
-    "about_proof_2": "Debate pipeline, self-scored",
-    "about_proof_3": "Front and back, shipped",
+    "about_all_posts": "All {count} write-ups",
+    "about_cases": {
+      "disabled": {
+        "claim": "Feature disabled",
+        "reality": "It kept running. The switch changed nothing.",
+        "cause": "“Off” and “never set” fell through to the same default."
+      },
+      "reverted": {
+        "claim": "Status updated",
+        "reality": "A concurrent update to the same account was silently undone.",
+        "cause": "A handler read the whole row and wrote all of it back."
+      },
+      "idempotency": {
+        "claim": "Duplicate rejected",
+        "reality": "The transfer had already succeeded. The retry should have said so.",
+        "cause": "The duplicate check read the current balance, not the request’s own inputs."
+      },
+      "flag": {
+        "claim": "Marked as rewarded",
+        "reality": "Nothing was paid, and the flag blocked every later attempt.",
+        "cause": "The flag was written before the reward was attempted."
+      },
+      "rounding": {
+        "claim": "Batch executed at the locked quote",
+        "reality": "Rounded row by row, the batch no longer added up to that quote.",
+        "cause": "Each row was rounded on its own instead of allocating the remainder."
+      }
+    },
     "experience_title": "Experience",
     "experience_subtitle": "From production fintech platforms to agentic systems I build on my own time.",
     "education_title": "Education",
