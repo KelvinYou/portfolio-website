@@ -25,9 +25,34 @@
   "sections": {
     "about_heading": "我的工作方式",
     "about_hook": "支付让我知道一个系统悄悄出错的代价。我写 agent 的时候，当那份代价还在。",
-    "about_proof_1": "我参与交付的平台用户数",
-    "about_proof_2": "辩论流水线，自我评分",
-    "about_proof_3": "前后端都自己交付",
+    "about_all_posts": "全部 {count} 篇复盘",
+    "about_cases": {
+      "disabled": {
+        "claim": "功能已关闭",
+        "reality": "它照常运行，开关没有任何作用。",
+        "cause": "「关闭」和「从未设置」落到了同一个默认值。"
+      },
+      "reverted": {
+        "claim": "状态已更新",
+        "reality": "同一个账户上一次并发的更新被悄悄撤销了。",
+        "cause": "某个处理器读出整行，再把整行写回。"
+      },
+      "idempotency": {
+        "claim": "重复请求，已拒绝",
+        "reality": "这笔转账其实已经成功，重试本该返回成功。",
+        "cause": "防重检查看的是当前余额，而不是请求本身的输入。"
+      },
+      "flag": {
+        "claim": "已标记为已发放",
+        "reality": "实际上什么都没发，而且这个标记挡住了之后每一次发放。",
+        "cause": "标记在尝试发放之前就写下了。"
+      },
+      "rounding": {
+        "claim": "批量已按锁定报价执行",
+        "reality": "逐行舍入之后，整批金额和那个报价对不上了。",
+        "cause": "每一行各自舍入，没有分配余数。"
+      }
+    },
     "experience_title": "工作经验",
     "experience_subtitle": "从生产级金融科技平台，到我业余时间自己搭的 agentic 系统。",
     "education_title": "教育背景",

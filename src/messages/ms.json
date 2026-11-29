@@ -25,9 +25,34 @@
   "sections": {
     "about_heading": "Cara Saya Bekerja",
     "about_hook": "Pembayaran mengajar saya kos sebuah sistem yang salah secara senyap. Saya bina ejen seolah-olah risiko itu masih ada.",
-    "about_proof_1": "Pengguna platform tempat saya membina",
-    "about_proof_2": "Saluran debat, dinilai sendiri",
-    "about_proof_3": "Depan dan belakang, dihantar",
+    "about_all_posts": "Kesemua {count} tulisan",
+    "about_cases": {
+      "disabled": {
+        "claim": "Ciri dimatikan",
+        "reality": "Ia terus berjalan. Suis itu tidak mengubah apa-apa.",
+        "cause": "“Dimatikan” dan “tidak pernah ditetapkan” jatuh ke nilai lalai yang sama."
+      },
+      "reverted": {
+        "claim": "Status dikemas kini",
+        "reality": "Kemas kini serentak pada akaun yang sama dibatalkan secara senyap.",
+        "cause": "Satu pengendali membaca seluruh baris dan menulis semuanya semula."
+      },
+      "idempotency": {
+        "claim": "Pendua ditolak",
+        "reality": "Pemindahan itu sudah berjaya. Cubaan semula sepatutnya berkata begitu.",
+        "cause": "Semakan pendua membaca baki semasa, bukan input permintaan itu sendiri."
+      },
+      "flag": {
+        "claim": "Ditanda sebagai sudah diberi",
+        "reality": "Tiada apa yang dibayar, dan bendera itu menyekat setiap cubaan seterusnya.",
+        "cause": "Bendera ditulis sebelum ganjaran dicuba."
+      },
+      "rounding": {
+        "claim": "Pukal dilaksanakan pada sebut harga yang dikunci",
+        "reality": "Dibundarkan baris demi baris, jumlah pukal tidak lagi sama dengan sebut harga itu.",
+        "cause": "Setiap baris dibundarkan sendiri, tanpa mengagihkan baki."
+      }
+    },
     "experience_title": "Pengalaman",
     "experience_subtitle": "Dari platform fintech produksi hingga sistem agentic yang saya bina sendiri.",
     "education_title": "Pendidikan",

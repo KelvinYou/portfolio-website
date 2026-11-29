@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { personalInfo } from "../src/constants/data";
+import { personalInfo, quietlyWrongCases } from "../src/constants/data";
 import { collectErrors } from "./support/chat";
 
 test.describe("homepage", () => {
@@ -77,6 +77,21 @@ test.describe("homepage", () => {
       "education",
       "contact",
     ]);
+  });
+
+  test("How I Work lists each case and links to a live post", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/");
+    const about = page.locator("section#about");
+    for (const c of quietlyWrongCases) {
+      const link = about.locator(`a[href="/blog/${c.slug}"]`);
+      await expect(link).toBeVisible();
+      const res = await request.get(`/blog/${c.slug}`);
+      expect(res.status(), c.slug).toBe(200);
+    }
+    await expect(about.locator('a[href="/blog"]')).toBeVisible();
   });
 
   test("resume route serves the PDF", async ({ request }) => {
