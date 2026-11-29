@@ -7,8 +7,15 @@ import type { IndexSegment, SectionIndex } from "./use-section-index";
 
 const ordinal = (i: number) => String(i + 1).padStart(2, "0");
 
-/** Shared chrome type treatment: the site's only monospace. */
-export const MONO = "font-mono text-[10px] uppercase tracking-[0.14em]";
+/**
+ * Monospace is kept for figures only — section ordinals, the locale code —
+ * where tabular digits carry meaning. Words in the chrome use the body face
+ * in sentence case.
+ */
+export const NUM = "font-mono text-[11px] tabular-nums";
+
+/** Group label inside the header's menus and sheet. */
+export const LABEL = "text-xs text-muted-foreground";
 
 /**
  * The rows behind the desktop panel and the mobile sheet. Each row carries the
@@ -49,11 +56,7 @@ export function SectionIndexList({
               )}
             >
               <span
-                className={cn(
-                  MONO,
-                  "tabular-nums",
-                  active ? "text-primary-ink" : "text-subtle",
-                )}
+                className={cn(NUM, active ? "text-primary-ink" : "text-subtle")}
               >
                 {ordinal(i)}
               </span>
@@ -231,16 +234,14 @@ export function SectionIndexTrack({ index }: { index: SectionIndex }) {
           aria-expanded={open}
           aria-haspopup="true"
           className={cn(
-            MONO,
-            "flex shrink-0 items-center gap-1.5 rounded-sm py-1 text-muted-foreground",
+            "flex shrink-0 items-baseline gap-2 rounded-sm py-1 text-xs text-muted-foreground",
             "transition-colors duration-150 hover:text-foreground",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           )}
         >
-          <span className="tabular-nums text-primary-ink">
+          <span className={cn(NUM, "text-primary-ink")}>
             {ordinal(activeIndex < 0 ? 0 : activeIndex)}
           </span>
-          <span className="text-faint">·</span>
           <span className="whitespace-nowrap">{activeLabel}</span>
         </button>
       </div>

@@ -23,7 +23,7 @@ test.describe("homepage", () => {
     await expect(
       hero.getByRole("link", { name: /See the agent system/ }),
     ).toBeVisible();
-    await expect(hero.getByRole("link", { name: /resume PDF/ })).toBeVisible();
+    await expect(hero.getByRole("link", { name: /Resume.*PDF/ })).toBeVisible();
 
     // Cut from the hero: terminal card, social row, "Ask the AI" link.
     await expect(page.getByText("--what-i-ship")).toHaveCount(0);

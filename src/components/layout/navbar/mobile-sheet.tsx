@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { MONO, SectionIndexList } from "./section-index";
+import { LABEL, SectionIndexList } from "./section-index";
 import type { SectionIndex } from "./use-section-index";
 
 const FOCUSABLE =
@@ -31,8 +31,7 @@ function Choice({
       lang={lang}
       aria-pressed={selected}
       className={cn(
-        MONO,
-        "flex-1 rounded-md border px-2 py-2 transition-colors duration-150",
+        "flex-1 rounded-md border px-2 py-2 text-[13px] transition-colors duration-150",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         selected
           ? "border-primary/40 bg-primary/10 text-foreground"
@@ -139,9 +138,7 @@ export function MobileSheet({
 
             {index.segments.length > 0 && (
               <>
-                <p className={cn(MONO, "px-3 pb-1 text-muted-foreground")}>
-                  {t("index_label")}
-                </p>
+                <p className={cn(LABEL, "px-3 pb-1")}>{t("index_label")}</p>
                 <SectionIndexList
                   index={index}
                   size="roomy"
@@ -151,9 +148,7 @@ export function MobileSheet({
               </>
             )}
 
-            <p className={cn(MONO, "px-3 pb-1 text-muted-foreground")}>
-              {t("pages")}
-            </p>
+            <p className={cn(LABEL, "px-3 pb-1")}>{t("pages")}</p>
             <ul className="flex flex-col">
               {routes.map((route) => {
                 const active = pathname.startsWith(route.href);
@@ -198,9 +193,7 @@ export function MobileSheet({
 
             <hr className="my-2 border-border" />
 
-            <p className={cn(MONO, "px-3 pb-1.5 text-muted-foreground")}>
-              {t("language")}
-            </p>
+            <p className={cn(LABEL, "px-3 pb-1.5")}>{t("language")}</p>
             <div className="flex gap-1.5 px-3">
               {locales.map((loc) => (
                 <Choice
