@@ -1,11 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
 import Image from "next/image";
 import { aboutProofPoints, personalInfo } from "@/constants";
-import { fadeIn, defaultViewport } from "@/lib/animations";
 import { useTranslations } from "next-intl";
 
 /**
@@ -42,20 +40,14 @@ export function AboutSection() {
           {/* Proof figures — a ruled ledger, not three dashboard tiles.
               Full width above the fold of the block, because these are the
               only hard numbers in the section. */}
-          <motion.dl
-            variants={fadeIn}
-            initial="hidden"
-            whileInView="visible"
-            viewport={defaultViewport}
-            className="grid grid-cols-3 divide-x divide-border border-y border-border"
-          >
+          <dl className="grid grid-cols-3 divide-x divide-border border-y border-border">
             {aboutProofPoints.map((point) => (
               <div
                 key={point.labelKey}
                 className="group px-4 py-6 first:pl-0 sm:px-6"
               >
                 <dt
-                  className="font-heading text-2xl font-extrabold tabular-nums leading-none tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary-ink sm:text-4xl"
+                  className="font-heading text-2xl font-semibold tabular-nums leading-none tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary-ink sm:text-4xl"
                   style={{ letterSpacing: "-0.04em" }}
                 >
                   {point.value}
@@ -65,19 +57,13 @@ export function AboutSection() {
                 </dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
 
           {/* Portrait only. The "currently building" card that sat beside it
               repeated the stock-analysis pipeline already in the hero
               terminal and leading the Projects section right below. */}
           <div className="mt-8">
-            <motion.div
-              variants={fadeIn}
-              initial="hidden"
-              whileInView="visible"
-              viewport={defaultViewport}
-              className="group relative aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-border shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] md:aspect-[21/9]"
-            >
+            <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-border shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] md:aspect-[21/9]">
               <Image
                 src={personalInfo.profilePicture}
                 alt={`Portrait of ${personalInfo.fullname}`}
@@ -108,7 +94,7 @@ export function AboutSection() {
                 />
                 {personalInfo.contact.location}
               </p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

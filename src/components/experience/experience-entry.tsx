@@ -1,13 +1,11 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { WroteAbout } from "@/components/blog/wrote-about";
 import { EntryPhotos } from "@/components/gallery/entry-photos";
 import { ArtifactLink } from "@/components/project-row";
-import { fadeIn } from "@/lib/animations";
 import { cn, formatTenure, tenureMonths } from "@/lib/utils";
 import type { Experience, WorkProject } from "@/types";
 
@@ -138,7 +136,7 @@ function DeliveredProject({ project }: { project: WorkProject }) {
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h4 className="font-heading text-base font-bold tracking-tight text-foreground">
+        <h4 className="font-heading text-base font-semibold tracking-tight text-foreground">
           {project.title}
         </h4>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -177,11 +175,8 @@ export const ExperienceEntry = React.memo(function ExperienceEntry({
   isCurrent?: boolean;
   postTitles?: Record<string, string>;
 }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <motion.article
-      variants={reduceMotion ? undefined : fadeIn}
+    <article
       className={cn(
         "group grid grid-cols-1 gap-x-12 gap-y-6 py-9 md:grid-cols-[7rem_minmax(0,1fr)] md:py-11",
         isCurrent ? "border-t-2 border-foreground" : "border-t border-border",
@@ -200,7 +195,7 @@ export const ExperienceEntry = React.memo(function ExperienceEntry({
 
         <h3
           className={cn(
-            "mt-4 font-heading font-extrabold leading-[1.08] tracking-tight text-foreground",
+            "mt-4 font-heading font-semibold leading-[1.08] tracking-tight text-foreground",
             isCurrent ? "text-3xl md:text-4xl" : "text-xl md:text-2xl",
           )}
         >
@@ -268,6 +263,6 @@ export const ExperienceEntry = React.memo(function ExperienceEntry({
 
         <EntryPhotos photos={exp.photos} />
       </div>
-    </motion.article>
+    </article>
   );
 });

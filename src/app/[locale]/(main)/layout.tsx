@@ -2,6 +2,7 @@ import { AskKelvin } from "@/components/chat/ask-kelvin";
 import { ChatProvider } from "@/components/chat/chat-provider";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
+import { MotionPreferences } from "@/components/layout/motion-preferences";
 import { PageTransition } from "@/components/layout/page-transition";
 import { experiences, projects } from "@/constants/data";
 import { getAllPostsMeta } from "@/lib/mdx";
@@ -21,11 +22,13 @@ export default function MainLayout({
   // One provider around the page so the hero input and the launcher share
   // the same conversation.
   return (
-    <ChatProvider corpus={corpus}>
-      <Navbar />
-      <PageTransition>{children}</PageTransition>
-      <Footer />
-      <AskKelvin />
-    </ChatProvider>
+    <MotionPreferences>
+      <ChatProvider corpus={corpus}>
+        <Navbar />
+        <PageTransition>{children}</PageTransition>
+        <Footer />
+        <AskKelvin />
+      </ChatProvider>
+    </MotionPreferences>
   );
 }

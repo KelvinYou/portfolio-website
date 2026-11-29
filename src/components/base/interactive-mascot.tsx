@@ -66,7 +66,11 @@ export function InteractiveMascot({
       aria-hidden="true"
       data-mascot-pose={activePose}
       className={cn("pointer-events-none relative aspect-square", className)}
-      style={reducedMotion ? undefined : { x, y, rotate }}
+      // Always bound: branching the style on `reducedMotion` rendered different
+      // attributes on the server (false) and in a reduced-motion browser
+      // (true). Under reduced motion the effect above never writes, so the
+      // springs stay at 0 and the mascot does not move.
+      style={{ x, y, rotate }}
     >
       {poses.map((item, index) => (
         <Image

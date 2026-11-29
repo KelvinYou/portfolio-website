@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 
 // Shared by the locale layout and by global-not-found.tsx, which replaces the
 // root layout outright and so has to declare the document's fonts itself.
-export const archivo = localFont({
+export const openSans = localFont({
   src: [
     {
       path: "../../public/assets/fonts/open-sans-v17-latin-regular.ttf",
@@ -17,11 +17,11 @@ export const archivo = localFont({
       weight: "700",
     },
   ],
-  variable: "--font-archivo",
+  variable: "--font-body",
   display: "swap",
 });
 
-export const spaceGrotesk = localFont({
+export const quicksand = localFont({
   src: [
     {
       path: "../../public/assets/fonts/quicksand-v20-latin-300.ttf",
@@ -36,8 +36,8 @@ export const spaceGrotesk = localFont({
       weight: "600",
     },
   ],
-  variable: "--font-space-grotesk",
+  variable: "--font-display",
   display: "swap",
 });
 
-export const bodyClassName = `${archivo.variable} ${spaceGrotesk.variable} font-sans antialiased`;
+export const bodyClassName = `${openSans.variable} ${quicksand.variable} font-sans antialiased`;

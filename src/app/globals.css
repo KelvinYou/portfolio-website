@@ -7,13 +7,13 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-archivo);
+  --font-sans: var(--font-body);
   /* Registered so `font-heading` is a real utility. tailwind.config.ts declares
      it, but that file is a v3-style config and nothing loads it under v4 —
      there is no `@config` directive — so every `font-heading` in the codebase
      silently fell back to the body face. Headings still looked right only
      because the bare `h1..h6` rule below sets the same family. */
-  --font-heading: var(--font-space-grotesk);
+  --font-heading: var(--font-display);
   /* Chrome-only utility face. System monospace: zero bytes, and SF Mono /
      Cascadia already carry the engineering register the nav is after. */
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono",
@@ -170,12 +170,12 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-family: var(--font-body), system-ui, sans-serif;
     line-height: 1.65;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    font-family: var(--font-display), system-ui, sans-serif;
   }
 
   /* Clears the fixed header when the section index scrolls to a section. */
@@ -239,23 +239,9 @@ section:not([aria-live]) {
    TYPOGRAPHY SYSTEM
    ============================== */
 
-.section-heading {
-  @apply mb-6 text-4xl font-extrabold md:text-5xl lg:text-6xl;
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.section-subheading {
-  @apply mx-auto mb-16 max-w-3xl text-lg text-muted-foreground md:text-xl;
-  font-family: var(--font-archivo), system-ui, sans-serif;
-  letter-spacing: 0.005em;
-  line-height: 1.65;
-}
-
 .hero-heading {
-  @apply text-5xl font-black md:text-6xl lg:text-7xl xl:text-8xl;
-  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  @apply text-5xl font-semibold md:text-6xl lg:text-7xl xl:text-8xl;
+  font-family: var(--font-display), system-ui, sans-serif;
   letter-spacing: -0.04em;
   line-height: 1.0;
 }
@@ -263,44 +249,6 @@ section:not([aria-live]) {
 /* ==============================
    SURFACE & CARD SYSTEM
    ============================== */
-
-/* Standard interactive card — glow on hover */
-.card-interactive {
-  @apply bg-card border border-border rounded-xl transition-all duration-300;
-  will-change: transform, box-shadow;
-}
-
-.card-interactive:hover {
-  border-color: rgba(0, 240, 255, 0.28);
-  box-shadow:
-    0 0 0 1px rgba(0, 240, 255, 0.08),
-    0 12px 40px rgba(0, 0, 0, 0.15),
-    0 0 80px rgba(0, 240, 255, 0.04);
-  transform: translateY(-3px);
-}
-
-.card-interactive:active {
-  transform: translateY(0px);
-  transition-duration: 100ms;
-}
-
-/* Alias for backward compat */
-.card-hover-lift {
-  @apply bg-card border border-border rounded-xl transition-all duration-300;
-  will-change: transform, box-shadow;
-}
-.card-hover-lift:hover {
-  border-color: rgba(0, 240, 255, 0.28);
-  box-shadow:
-    0 0 0 1px rgba(0, 240, 255, 0.08),
-    0 12px 40px rgba(0, 0, 0, 0.15),
-    0 0 80px rgba(0, 240, 255, 0.04);
-  transform: translateY(-3px);
-}
-.card-hover-lift:active {
-  transform: translateY(0px);
-  transition-duration: 100ms;
-}
 
 /* Neo-card alias */
 .neo-card {
@@ -323,46 +271,6 @@ section:not([aria-live]) {
 .dark .glass-card {
   background: rgba(255, 255, 255, 0.03);
   border-color: rgba(255, 255, 255, 0.08);
-}
-
-/* ==============================
-   GLOW & SHADOW SYSTEM
-   ============================== */
-
-/* Soft atmospheric shadows */
-.neo-shadow {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-}
-.neo-shadow-sm {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
-}
-.neo-shadow-lg {
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
-}
-.neo-shadow-primary {
-  box-shadow: 0 0 24px rgba(0, 240, 255, 0.18);
-}
-
-.dark .neo-shadow {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-}
-.dark .neo-shadow-sm {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-}
-.dark .neo-shadow-lg {
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
-}
-
-.shadow-glow {
-  box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
-}
-
-/* Cyan glow variants */
-.glow-cyan-sm {
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
-}
-.glow-cyan {
-  box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);
 }
 
 /* ==============================
@@ -397,23 +305,8 @@ section:not([aria-live]) {
 }
 
 /* ==============================
-   BORDER UTILITIES (legacy compat)
-   ============================== */
-
-.neo-border {
-  border: 1px solid var(--border);
-}
-.neo-border-3 {
-  border: 1px solid var(--border);
-}
-
-/* ==============================
    BACKGROUND & AMBIENCE
    ============================== */
-
-.bg-grid-pattern {
-  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-}
 
 /* Ambient glow behind hero */
 .hero-ambient {
@@ -428,14 +321,6 @@ section:not([aria-live]) {
 /* ==============================
    ANIMATIONS
    ============================== */
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
 
 @keyframes shimmer {
   0% { transform: translateX(-100%) skewX(-15deg); }
@@ -482,21 +367,15 @@ section:not([aria-live]) {
   animation: pulse-glow 2.5s ease-in-out infinite;
 }
 
-@keyframes block-slide-in {
-  from { opacity: 0; transform: translateX(-30px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-.block-slide-in {
-  animation: block-slide-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+/* The two remaining loops are loading states (gallery skeleton, chat busy);
+   under reduced motion the state stays visible without moving. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-shimmer,
+  .energetic-pulse {
+    animation: none;
+  }
 }
 
-@keyframes color-shift {
-  0%, 100% { filter: hue-rotate(0deg); }
-  50% { filter: hue-rotate(10deg); }
-}
-.animate-color-shift {
-  animation: color-shift 3s ease-in-out infinite;
-}
 
 /* ==============================
    SCROLL & LAYOUT UTILITIES

@@ -1,12 +1,10 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { WroteAbout } from "@/components/blog/wrote-about";
 import { Icons } from "@/components/icons";
 import { cn } from "@/lib/utils";
-import { fadeIn } from "@/lib/animations";
 import type { Project, ProjectOutcome } from "@/types";
 
 /**
@@ -163,19 +161,14 @@ export const ProjectRow = React.memo(function ProjectRow({
   project: Project;
   postTitles?: Record<string, string>;
 }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <motion.article
-      variants={reduceMotion ? undefined : fadeIn}
-      className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-border py-8 md:grid-cols-[3.5rem_minmax(0,1fr)_14rem] md:py-9"
-    >
+    <article className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-border py-8 md:grid-cols-[3.5rem_minmax(0,1fr)_14rem] md:py-9">
       <p className="font-mono text-sm tabular-nums text-subtle">
         {project.year}
       </p>
 
       <div className="min-w-0">
-        <h3 className="font-heading text-xl font-bold tracking-tight text-foreground md:text-2xl">
+        <h3 className="font-heading text-xl font-semibold tracking-tight text-foreground md:text-2xl">
           {project.title}
         </h3>
         <p className="mt-2.5 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
@@ -198,7 +191,7 @@ export const ProjectRow = React.memo(function ProjectRow({
         <Evidence outcome={project.outcome} size="row" />
         <Artifact project={project} />
       </div>
-    </motion.article>
+    </article>
   );
 });
 
@@ -213,13 +206,8 @@ export const ProjectLead = React.memo(function ProjectLead({
   project: Project;
   eyebrow: string;
 }) {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <motion.article
-      variants={reduceMotion ? undefined : fadeIn}
-      className="grid grid-cols-1 gap-x-12 gap-y-8 border-t-2 border-foreground pt-8 md:grid-cols-[minmax(0,1fr)_18rem] md:pt-10"
-    >
+    <article className="grid grid-cols-1 gap-x-12 gap-y-8 border-t-2 border-foreground pt-8 md:grid-cols-[minmax(0,1fr)_18rem] md:pt-10">
       <div className="min-w-0">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
           {eyebrow}
@@ -229,7 +217,7 @@ export const ProjectLead = React.memo(function ProjectLead({
           <span className="tabular-nums">{project.year}</span>
         </p>
 
-        <h3 className="mt-4 font-heading text-3xl font-extrabold leading-[1.05] tracking-tight text-foreground md:text-4xl">
+        <h3 className="mt-4 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-4xl">
           {project.title}
         </h3>
         <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-muted-foreground">
@@ -244,6 +232,6 @@ export const ProjectLead = React.memo(function ProjectLead({
         <Evidence outcome={project.outcome} size="lead" />
         <Artifact project={project} />
       </div>
-    </motion.article>
+    </article>
   );
 });

@@ -144,7 +144,7 @@ export function MermaidDiagram({
           startOnLoad: false,
           securityLevel: "strict",
           theme: "base",
-          fontFamily: "var(--font-archivo), system-ui, sans-serif",
+          fontFamily: "var(--font-body), system-ui, sans-serif",
           themeVariables: THEME_VARIABLES[mode],
         });
 

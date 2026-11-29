@@ -1,9 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { ProjectRow } from "@/components/project-row";
-import { staggerContainer, defaultViewport, fadeIn } from "@/lib/animations";
 import type { Project, ProjectKind } from "@/types";
 
 /**
@@ -26,8 +24,6 @@ function ProjectGroup({
   projects: Project[];
   postTitles?: Record<string, string>;
 }) {
-  const reduceMotion = useReducedMotion();
-
   if (!projects.length) return null;
 
   return (
@@ -38,13 +34,7 @@ function ProjectGroup({
     // `md:first:mt-0` is also not redundant — a `md:` media rule outranks a
     // plain `first:` one, so without it the leading group keeps a top margin.
     <div className="mt-16 first:mt-0 md:mt-20 md:first:mt-0">
-      <motion.header
-        className="mb-8 md:mb-10"
-        initial="hidden"
-        whileInView="visible"
-        viewport={defaultViewport}
-        variants={reduceMotion ? undefined : fadeIn}
-      >
+      <header className="mb-8 md:mb-10">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
           {label}
           <span className="mx-2 text-faint" aria-hidden="true">
@@ -55,15 +45,9 @@ function ProjectGroup({
         <h2 className="mt-4 max-w-[54ch] font-heading text-lg font-semibold leading-snug tracking-tight text-foreground md:text-xl">
           {note}
         </h2>
-      </motion.header>
+      </header>
 
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        whileInView="visible"
-        viewport={defaultViewport}
-        className="border-b border-border"
-      >
+      <div className="border-b border-border">
         {projects.map((project) => (
           <ProjectRow
             key={project.title}
@@ -71,7 +55,7 @@ function ProjectGroup({
             postTitles={postTitles}
           />
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

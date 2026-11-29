@@ -1,8 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { fadeIn, defaultViewport } from "@/lib/animations";
-
 interface UnifiedSectionHeaderProps {
   title: string;
   subtitle?: string;
@@ -17,15 +14,9 @@ export function UnifiedSectionHeader({
   const isCenter = align === "center";
 
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={defaultViewport}
-      variants={fadeIn}
-      className={`mb-16 md:mb-20 ${isCenter ? "text-center" : ""}`}
-    >
+    <div className={`mb-16 md:mb-20 ${isCenter ? "text-center" : ""}`}>
       <h2
-        className="font-heading text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground"
+        className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground"
         style={{ letterSpacing: "-0.03em", lineHeight: "1.05" }}
       >
         {title}
@@ -45,6 +36,6 @@ export function UnifiedSectionHeader({
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }
