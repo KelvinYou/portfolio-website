@@ -438,7 +438,10 @@ export const projects: Project[] = [
       },
       { value: "10/12", label: "tickers still net-positive at 30 bps/side" },
     ],
-    links: { repo: "https://github.com/KelvinYou/ai-stock-analysis" },
+    links: {
+      repo: "https://github.com/KelvinYou/ai-stock-analysis",
+      demo: "https://ai-stock-analysis-rosy.vercel.app",
+    },
     access: "public",
     year: 2026,
     techStacks: [
