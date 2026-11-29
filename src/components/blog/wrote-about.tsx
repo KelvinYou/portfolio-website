@@ -52,12 +52,9 @@ export const WroteAbout = React.memo(function WroteAbout({
 
   return (
     <div className="mt-6 flex flex-col gap-2">
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
-        Wrote about this
-        <span className="mx-2 text-faint" aria-hidden="true">
-          /
-        </span>
-        <span className="tabular-nums">{slugs.length}</span>
+      <p className="text-xs text-subtle">
+        Wrote about this{" "}
+        <span className="font-mono tabular-nums">({slugs.length})</span>
       </p>
 
       {visible.map((slug) => (
@@ -69,7 +66,7 @@ export const WroteAbout = React.memo(function WroteAbout({
           do — including keyboard operation and in-page find. */}
       {folded.length > 0 && (
         <details className="group/more mt-1">
-          <summary className="w-fit cursor-pointer list-none font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background">
+          <summary className="w-fit cursor-pointer list-none text-xs text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background">
             <span className="tabular-nums">{folded.length}</span> more
           </summary>
           <div className="mt-2 flex flex-col gap-2">
