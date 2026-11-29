@@ -10,12 +10,16 @@ import {
 
 import { getChatInstructions } from "@/lib/chat/context";
 import { takeChatToken } from "@/lib/chat/rate-limit";
+import { assistantText, textOf } from "@/lib/chat/history";
 import { chatTools, safeAnswerInput } from "@/lib/chat/tools";
 
 // Gemini API free tier (no card): an exhausted quota returns 429, never a
-// bill. Flash-Lite carries the largest free daily allowance; the alias tracks
-// the newest one. See docs/ai-chat.md before changing it.
-const MODEL = google("gemini-flash-lite-latest");
+// bill. Pinned to a concrete Flash-Lite version rather than the
+// `gemini-flash-lite-latest` alias: Google hot-swaps the alias to new releases
+// (with different defaults and costs), which would silently change both the
+// behaviour and the eval baseline. Bump it deliberately and re-run
+// scripts/chat-eval.ts. See docs/ai-chat.md before changing it.
+const MODEL = google("gemini-3.5-flash-lite");
 
 /** Older turns are dropped; the facts are re-sent every time anyway. */
 const MAX_HISTORY = 8;
@@ -23,39 +27,6 @@ const MAX_USER_CHARS = 500;
 const MAX_TOTAL_CHARS = 6000;
 
 export const maxDuration = 30;
-
-type Part = UIMessage["parts"][number];
-
-function textOf(parts: Part[]): string {
-  return parts.map((part) => (part.type === "text" ? part.text : "")).join("");
-}
-
-/**
- * An earlier assistant turn, flattened for the model: its `answer` text plus a
- * "[shown: …]" marker for the cards it displayed. The input is re-validated
- * against the tool's own schema (enum ids, length caps), so a forged tool part
- * from the client either parses into known ids or contributes nothing.
- */
-function assistantText(parts: Part[]): string {
-  const lines: string[] = [];
-  const plain = textOf(parts);
-  if (plain) lines.push(plain);
-  for (const part of parts) {
-    if (part.type !== "tool-answer") continue;
-    const input = safeAnswerInput((part as { input?: unknown }).input);
-    if (!input) continue;
-    lines.push(input.text);
-    const shown = [
-      ...input.projects.map((id) => `project ${id}`),
-      ...input.roles.map((id) => `role ${id}`),
-      ...input.posts.map((slug) => `post ${slug}`),
-      ...(input.skillLayer !== "none" ? [`skills ${input.skillLayer}`] : []),
-      ...(input.contact !== "none" ? [`contact ${input.contact}`] : []),
-    ];
-    if (shown.length) lines.push(`[shown: ${shown.join(", ")}]`);
-  }
-  return lines.join("\n");
-}
 
 function reject(status: number, error: string) {
   return Response.json({ error }, { status });
@@ -105,6 +76,9 @@ export async function POST(req: Request) {
   }
   if (total > MAX_TOTAL_CHARS) return reject(400, "too_long");
 
+  const started = Date.now();
+  let modelId = "unknown";
+
   const result = streamText({
     model: MODEL,
     instructions: getChatInstructions(),
@@ -116,11 +90,49 @@ export async function POST(req: Request) {
     toolChoice: { type: "tool", toolName: "answer" },
     stopWhen: isStepCount(1),
     maxOutputTokens: 500,
+    // One structured line per answer, so real questions can feed the eval.
+    // No question text: only its length, the cards picked and the cost.
+    onFinish: ({ response, totalUsage, toolCalls }) => {
+      const input = safeAnswerInput(toolCalls?.[0]?.input);
+      console.log(
+        JSON.stringify({
+          event: "chat_answer",
+          model: response.modelId,
+          ms: Date.now() - started,
+          inputTokens: totalUsage.inputTokens,
+          outputTokens: totalUsage.outputTokens,
+          turns: cleaned.length,
+          questionChars: lastText.length,
+          cards: input
+            ? {
+                projects: input.projects,
+                roles: input.roles,
+                posts: input.posts,
+                skillLayer: input.skillLayer,
+                contact: input.contact,
+              }
+            : null,
+          followUps: input?.followUps.length ?? 0,
+        }),
+      );
+    },
   });
 
   return createUIMessageStreamResponse({
     stream: toUIMessageStream({
       stream: result.stream,
+      // Model, tokens and latency ride on the message, so the eval script
+      // records what actually answered without calling the model itself.
+      messageMetadata: ({ part }) => {
+        if (part.type === "finish-step") modelId = part.response.modelId;
+        if (part.type !== "finish") return undefined;
+        return {
+          model: modelId,
+          latencyMs: Date.now() - started,
+          inputTokens: part.totalUsage.inputTokens,
+          outputTokens: part.totalUsage.outputTokens,
+        };
+      },
       // Free quota exhausted (429), missing key, provider outage — the visitor sees
       // one generic line and the widget offers WhatsApp instead.
       onError: () => "unavailable",
