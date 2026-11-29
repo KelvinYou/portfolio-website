@@ -7,7 +7,6 @@ import { useState } from "react";
 import { experiences } from "@/constants";
 import { ExperienceEntry } from "@/components/experience/experience-entry";
 import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
-import { staggerContainer, defaultViewport } from "@/lib/animations";
 import { cn } from "@/lib/utils";
 
 export function ExperiencesSection({
@@ -34,13 +33,7 @@ export function ExperiencesSection({
 
         {/* Roles are stored newest first, so the current one leads and takes the
             heavier rule — the same weighting the projects ledger gives its lead. */}
-        <motion.div
-          className="max-w-5xl"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-        >
+        <div className="max-w-5xl">
           {latest && (
             <ExperienceEntry
               experience={latest}
@@ -48,7 +41,7 @@ export function ExperiencesSection({
               postTitles={postTitles}
             />
           )}
-        </motion.div>
+        </div>
 
         {earlier.length > 0 && (
           <div className="max-w-5xl">
@@ -81,11 +74,7 @@ export function ExperiencesSection({
                   transition={{ duration: 0.35, ease: "easeOut" }}
                   className="overflow-hidden"
                 >
-                  <motion.div
-                    variants={staggerContainer}
-                    initial="hidden"
-                    animate="visible"
-                  >
+                  <div>
                     {earlier.map((exp) => (
                       <ExperienceEntry
                         key={`${exp.company}-${exp.startDate}`}
@@ -94,7 +83,7 @@ export function ExperiencesSection({
                         postTitles={postTitles}
                       />
                     ))}
-                  </motion.div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

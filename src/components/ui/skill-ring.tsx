@@ -67,7 +67,7 @@ export function SkillRing({
         {/* Center percentage */}
         <div className="absolute inset-0 flex items-center justify-center rotate-0">
           <motion.span
-            className="text-lg font-extrabold"
+            className="text-lg font-bold"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : { opacity: 0 }}
             transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}

@@ -1,10 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { educations } from "@/constants";
-import { fadeIn, defaultViewport } from "@/lib/animations";
 
 const year = (date: string) => date.slice(0, 4);
 
@@ -20,13 +18,7 @@ export function EducationsSection() {
   return (
     <section id="education">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="max-w-5xl"
-          variants={fadeIn}
-          initial="hidden"
-          whileInView="visible"
-          viewport={defaultViewport}
-        >
+        <div className="max-w-5xl">
           <h2 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
             {t("education_title")}
           </h2>
@@ -68,7 +60,7 @@ export function EducationsSection() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
