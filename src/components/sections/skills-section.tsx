@@ -71,7 +71,7 @@ export function SkillsSection() {
                 </h3>
                 {/* Where this column's strongest claim comes from. One line per
                     column replaces four provenance paragraphs. */}
-                <p className="mt-2 font-mono text-[11px] leading-relaxed tracking-[0.1em] text-muted-foreground/70">
+                <p className="mt-2 font-mono text-[11px] leading-relaxed tracking-[0.1em] text-subtle">
                   {t(`skills_layer_${layer}_source`)}
                 </p>
 
@@ -102,7 +102,7 @@ export function SkillsSection() {
                 {/* Coursework stays under its own layer, but out of the scan
                     path: it's context for the column, not a claim in it. */}
                 {coursework.length > 0 && (
-                  <p className="mt-5 text-[13px] leading-relaxed text-muted-foreground/70">
+                  <p className="mt-5 text-[13px] leading-relaxed text-subtle">
                     <span className="font-mono text-[11px] tracking-[0.12em] uppercase">
                       {t("skills_coursework_label")}
                     </span>
@@ -149,7 +149,7 @@ export function SkillsSection() {
               ))}
             </ul>
             {ops.coursework.length > 0 && (
-              <p className="text-[13px] leading-relaxed text-muted-foreground/70 md:pt-[3px]">
+              <p className="text-[13px] leading-relaxed text-subtle md:pt-[3px]">
                 <span className="font-mono text-[11px] tracking-[0.12em] uppercase">
                   {t("skills_coursework_label")}
                 </span>
@@ -166,7 +166,7 @@ export function SkillsSection() {
             </h3>
             <p className="text-[15px] text-muted-foreground">
               {skillGaps.join(" · ")}
-              <span className="pl-2 text-muted-foreground/70">
+              <span className="pl-2 text-subtle">
                 {t("skills_gap_note")}
               </span>
             </p>
