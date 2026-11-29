@@ -52,7 +52,7 @@ export function AboutSection() {
                 >
                   {point.value}
                 </dt>
-                <dd className="mt-3 text-[10px] uppercase leading-snug tracking-[0.12em] text-muted-foreground sm:text-[11px]">
+                <dd className="mt-3 text-xs leading-snug text-muted-foreground sm:text-[13px]">
                   {t(point.labelKey)}
                 </dd>
               </div>

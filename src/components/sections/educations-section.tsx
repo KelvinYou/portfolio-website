@@ -19,7 +19,7 @@ export function EducationsSection() {
     <section id="education">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl">
-          <h2 className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase">
+          <h2 className="text-sm font-semibold text-foreground">
             {t("education_title")}
           </h2>
           <ul className="mt-4 divide-y divide-border border-y border-border">

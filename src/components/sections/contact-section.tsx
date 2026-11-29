@@ -26,19 +26,14 @@ export function ContactSection() {
       id="contact"
       className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20"
     >
-      {/* Ambient glow */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 h-[400px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-[120px]" />
-      </div>
-
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl">
           {/* Status strip — verifiable facts, not an icon restating the heading */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-5 font-mono text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-5 text-[13px] text-muted-foreground">
             <span>{tc("status_location")}</span>
             <span>{tc("status_reply")}</span>
             <span className="flex items-center gap-2 text-foreground">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               {tc("status_open")}
             </span>
           </div>
@@ -77,7 +72,7 @@ export function ContactSection() {
             <MailComposer />
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted-foreground">
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-muted-foreground">
             <span className="text-subtle">{tc("also_here")}</span>
             {secondary.map((link) => (
               <a
