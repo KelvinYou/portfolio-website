@@ -30,12 +30,20 @@ export function ProjectsSection() {
 
         <div className="max-w-5xl">
           {lead && (
-            <ProjectLead project={lead} eyebrow={kindLabel[lead.kind]} />
+            <ProjectLead
+              project={lead}
+              eyebrow={kindLabel[lead.kind]}
+              showStack={false}
+            />
           )}
 
           <div className="mt-14 md:mt-16">
             {supporting.map((project) => (
-              <ProjectRow key={project.title} project={project} />
+              <ProjectRow
+                key={project.title}
+                project={project}
+                showStack={false}
+              />
             ))}
           </div>
         </div>
