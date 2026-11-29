@@ -152,13 +152,13 @@ function TechList({ techStacks }: { techStacks: string[] }) {
 export const ProjectRow = React.memo(function ProjectRow({
   project,
   postTitles,
-  showStack = true,
+  teaser = false,
 }: {
   project: Project;
   postTitles?: Record<string, string>;
-  /** The homepage teaser drops the stack line: Skills owns that list, and
-   *  each row reads as one sentence beside its numbers. /projects keeps it. */
-  showStack?: boolean;
+  /** Homepage form: the one-line `pitch` instead of the full claim, and no
+   *  stack line (Skills owns that list). /projects renders the full row. */
+  teaser?: boolean;
 }) {
   return (
     <article className="grid grid-cols-1 gap-x-10 gap-y-5 border-t border-border py-9 md:grid-cols-[3.5rem_minmax(0,1fr)_14rem] md:py-11">
@@ -172,10 +172,16 @@ export const ProjectRow = React.memo(function ProjectRow({
         </h3>
         {/* The claim is the row's sentence — the hard part, at reading size —
             so it is set in the foreground, not as a grey caption. */}
-        <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-foreground/85 md:text-base">
-          {project.claim}
-        </p>
-        {showStack && (
+        {teaser ? (
+          <p className="mt-3 max-w-[48ch] text-lg leading-snug text-foreground/90 md:text-xl">
+            {project.pitch ?? project.claim}
+          </p>
+        ) : (
+          <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-foreground/85 md:text-base">
+            {project.claim}
+          </p>
+        )}
+        {!teaser && (
           <div className="mt-4">
             <TechList techStacks={project.techStacks} />
           </div>
@@ -205,11 +211,11 @@ export const ProjectRow = React.memo(function ProjectRow({
 export const ProjectLead = React.memo(function ProjectLead({
   project,
   eyebrow,
-  showStack = true,
+  teaser = false,
 }: {
   project: Project;
   eyebrow: string;
-  showStack?: boolean;
+  teaser?: boolean;
 }) {
   return (
     <article className="grid grid-cols-1 gap-x-12 gap-y-8 border-t-2 border-foreground pt-8 md:grid-cols-[minmax(0,1fr)_18rem] md:pt-10">
@@ -222,10 +228,16 @@ export const ProjectLead = React.memo(function ProjectLead({
         <h3 className="mt-4 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-4xl">
           {project.title}
         </h3>
-        <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-foreground/85 md:text-lg">
-          {project.claim}
-        </p>
-        {showStack && (
+        {teaser ? (
+          <p className="mt-5 max-w-[40ch] text-xl leading-snug text-foreground/90 md:text-2xl">
+            {project.pitch ?? project.claim}
+          </p>
+        ) : (
+          <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-foreground/85 md:text-lg">
+            {project.claim}
+          </p>
+        )}
+        {!teaser && (
           <div className="mt-6">
             <TechList techStacks={project.techStacks} />
           </div>
