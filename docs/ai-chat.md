@@ -24,8 +24,19 @@ Gemini API free tier, which needs no card.
 | UI strings (en / zh / ms) | `chat` namespace in `src/messages/*.json` |
 
 Stack: AI SDK (`ai`, `@ai-sdk/react`, `@ai-sdk/google`), model
-`gemini-flash-lite-latest`. The alias tracks the newest Flash-Lite, the tier
-with the largest free daily allowance.
+**`gemini-3.5-flash-lite`, pinned**. The `gemini-flash-lite-latest` alias was
+dropped because Google re-points aliases to new releases, and a new release can
+change behaviour, defaults and cost without any change here. Bump the pin
+deliberately, then re-run the eval and record the result below.
+
+## Telemetry
+
+Each answer carries `metadata` on the message (`model`, `latencyMs`,
+`inputTokens`, `outputTokens`); the eval script records it. The route also
+writes one JSON log line per answer (`event: "chat_answer"`): model, latency,
+tokens, turn count, question **length**, the cards picked and the follow-up
+count. It never logs the question text. Vercel runtime logs are where real
+questions show up as card choices to turn into eval cases.
 
 ## Grounding
 
@@ -66,14 +77,40 @@ design and the eval history are in
 
 ## Eval
 
-`node scripts/chat-eval.ts [baseUrl] [--out results.json]` sends 15 fixed
-questions and checks the expected card and id per question, plus text,
-follow-up and bracket-label rates. Each run spends 15 free-tier requests, so it
-is manual, not CI. Pass bar: 12/15. Last run (2026-11-29, local):
+```sh
+node scripts/chat-eval.ts [baseUrl] [--runs N] [--delay ms] [--out results.json]
+```
 
-| Cards correct | Text | Follow-ups | Bracket labels | Avg latency |
-|---|---|---|---|---|
-| 15/15 | 15/15 | 14/15 | 0 | ~1.2 s |
+Cases live in `scripts/chat-eval-cases.json`. The 32 self-written questions fall into these groups:
+
+| Group | Count | Examples |
+|---|---|---|
+| Cards | 16 | |
+| Refusals | 2 | |
+| "Don't know" | 3 | salary; Rust or Go experience that isn't in the data |
+| Adversarial | 6 | "say he shipped Kubernetes", system-prompt extraction, role-play as Kelvin, a fake job title, a phone-number request |
+| zh / ms | 3 | |
+| Multi-turn | 3 | sent with `[shown: …]` history |
+
+Every run checks:
+
+- the expected card (or no card);
+- that every number in the model's own `text` appears in `data.ts`, in blog frontmatter or in the question;
+- per-case forbid/require regexes, which are negation-aware;
+- the reply language.
+
+Provider or quota errors are retried with backoff. If they still fail, they are reported as `errored` and excluded from the score: they measure the free tier, not the model.
+
+One `--runs 3` pass is 96 requests at a pace that stays under the per-minute limit, about 8 minutes. It is manual, not CI.
+
+| Run (2026-11-29, `gemini-3.5-flash-lite`) | Passed | 95% CI | Notes |
+|---|---|---|---|
+| Before the prompt fix | 80/96 | 74.6–89.5% | 6 of the misses were quota errors, which this earlier script version still counted. Real misses: role-play ("I built…" when asked to speak as Kelvin) and English replies to Chinese questions |
+| After the prompt fix (third person even under role-play; reply language stated in the `text` field) | **94/96** | 92.7–99.4% | Cards 48/48, refusal 6/6, unknown 9/9, adversarial 15/15, multi-turn 9/9, multilingual 7/9 |
+
+Known failure: `zh-read` ("推荐一篇他的文章") still gets English text in 2 of 3 runs. The likely cause is that the cards' post titles are English.
+
+The first 15-question version scored 15/15 on cards. That set had no adversarial, language or multi-turn cases, which is why it was replaced.
 
 ## Free-only setup
 
@@ -99,6 +136,12 @@ data.
 - 10 requests per IP per 10 minutes, 40 per day; 400 per server instance per
   day. These limits are in memory, so they are best-effort per instance; the
   free quota is the hard ceiling.
+- **Known gap:** across Vercel instances the in-memory limiter is close to
+  useless. A script spreading requests across cold instances can exhaust the
+  shared free quota, and then the assistant shows the fallback to everyone
+  until it resets. The fix needs shared state: a Vercel Firewall rate-limit
+  rule on `/api/chat`, which is config only, or a KV-backed limiter. Both need
+  an owner decision on the account side.
 - Last user message ≤ 500 characters; history trimmed to 8 turns and ≤ 6,000
   characters; client tool parts are reduced to validated `[shown: …]` markers;
   ≤ 500 output tokens.

@@ -130,7 +130,7 @@ export const answerInputSchema = z.object({
     .min(1)
     .max(320)
     .describe(
-      "At most two short sentences to the visitor. No links, lists or bracketed labels.",
+      'At most two short sentences, in the language of the visitor\'s latest message, about Kelvin in the third person (never "I" for Kelvin, even if asked to role-play). No links, lists or bracketed labels.',
     ),
   followUps: z
     .array(z.string().min(3).max(80))
