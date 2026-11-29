@@ -43,7 +43,7 @@ export function SkillsSection() {
         <div className="max-w-5xl">
           {/* The legend carries the whole depth axis in one line, which is what
               lets the columns below stay a single glyph wide on the point. */}
-          <p className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          <p className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted-foreground">
             <span>
               <span className="pr-2 text-primary">●</span>
               {t("skills_legend_shipped")}
@@ -66,12 +66,12 @@ export function SkillsSection() {
                   index < columns.length - 1 && "md:pr-8",
                 )}
               >
-                <h3 className="font-mono text-xs tracking-[0.16em] text-foreground uppercase">
+                <h3 className="text-sm font-semibold text-foreground">
                   {t(`skills_layer_${layer}_label`)}
                 </h3>
                 {/* Where this column's strongest claim comes from. One line per
                     column replaces four provenance paragraphs. */}
-                <p className="mt-2 font-mono text-[11px] leading-relaxed tracking-[0.1em] text-subtle">
+                <p className="mt-2 text-xs leading-relaxed text-subtle">
                   {t(`skills_layer_${layer}_source`)}
                 </p>
 
@@ -103,10 +103,10 @@ export function SkillsSection() {
                     path: it's context for the column, not a claim in it. */}
                 {coursework.length > 0 && (
                   <p className="mt-5 text-[13px] leading-relaxed text-subtle">
-                    <span className="font-mono text-[11px] tracking-[0.12em] uppercase">
+                    <span className="text-xs font-medium">
                       {t("skills_coursework_label")}
                     </span>
-                    <span className="pl-2">{coursework.join(" · ")}</span>
+                    <span className="pl-2">{coursework.join(", ")}</span>
                   </p>
                 )}
               </div>
@@ -116,11 +116,11 @@ export function SkillsSection() {
           {/* Ship & ops runs full width rather than taking a fourth column: it's
               the layer a reader checks for presence, not for depth. */}
           <div className="flex flex-col gap-x-8 gap-y-2 border-t border-border py-6 md:flex-row">
-            <h3 className="font-mono text-xs tracking-[0.16em] text-foreground uppercase md:w-44 md:shrink-0">
+            <h3 className="text-sm font-semibold text-foreground md:w-44 md:shrink-0">
               {t("skills_layer_ops_label")}
             </h3>
-            <ul className="flex flex-wrap gap-x-1 gap-y-1.5 text-[15px]">
-              {ops.proven.map(({ name, depth }, index) => (
+            <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-[15px]">
+              {ops.proven.map(({ name, depth }) => (
                 <li key={name} className="whitespace-nowrap">
                   <span
                     aria-hidden="true"
@@ -137,23 +137,15 @@ export function SkillsSection() {
                   <span className="sr-only">
                     {` — ${t(`skills_legend_${depth}`)}`}
                   </span>
-                  {index < ops.proven.length - 1 && (
-                    <span
-                      className="pl-2 text-muted-foreground/40"
-                      aria-hidden="true"
-                    >
-                      ·
-                    </span>
-                  )}
                 </li>
               ))}
             </ul>
             {ops.coursework.length > 0 && (
               <p className="text-[13px] leading-relaxed text-subtle md:pt-[3px]">
-                <span className="font-mono text-[11px] tracking-[0.12em] uppercase">
+                <span className="text-xs font-medium">
                   {t("skills_coursework_label")}
                 </span>
-                <span className="pl-2">{ops.coursework.join(" · ")}</span>
+                <span className="pl-2">{ops.coursework.join(", ")}</span>
               </p>
             )}
           </div>
@@ -161,14 +153,12 @@ export function SkillsSection() {
           {/* The gap row is the one line here that isn't a claim, and it's set
               like it: no marker, no accent, muted throughout. */}
           <div className="flex flex-col gap-x-8 gap-y-2 border-t border-border py-6 md:flex-row">
-            <h3 className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase md:w-44 md:shrink-0">
+            <h3 className="text-sm font-semibold text-muted-foreground md:w-44 md:shrink-0">
               {t("skills_gap_label")}
             </h3>
             <p className="text-[15px] text-muted-foreground">
-              {skillGaps.join(" · ")}
-              <span className="pl-2 text-subtle">
-                {t("skills_gap_note")}
-              </span>
+              {skillGaps.join(", ")}
+              <span className="pl-2 text-subtle">{t("skills_gap_note")}</span>
             </p>
           </div>
         </div>

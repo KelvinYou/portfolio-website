@@ -34,7 +34,7 @@ export function ProjectsPageHeader() {
       </motion.p>
 
       <motion.p
-        className="mt-5 max-w-[52ch] border-l-2 border-primary pl-4 font-mono text-xs uppercase leading-relaxed tracking-[0.14em] text-muted-foreground"
+        className="mt-5 max-w-[52ch] border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground"
         variants={fadeIn}
       >
         {t("projects_page_legend")}

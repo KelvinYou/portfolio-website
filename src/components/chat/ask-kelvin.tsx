@@ -57,7 +57,7 @@ export function AskKelvin() {
         inert={heroActions}
         className={cn(
           // Solid inverse pill: glass on a void-black page disappeared.
-          "btn-bold-hover fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-foreground text-sm font-medium text-background shadow-lg ring-1 ring-foreground/10 sm:right-6 sm:bottom-6 sm:pr-2 sm:pl-4",
+          "fixed right-4 bottom-4 z-40 flex h-12 min-w-12 items-center justify-center gap-2 rounded-full border border-border bg-popover text-sm font-medium text-foreground shadow-lg transition-colors duration-150 hover:border-foreground/30 sm:right-6 sm:bottom-6 sm:pr-2 sm:pl-4",
           "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
           "transition-[opacity,transform] duration-300 motion-reduce:transition-none",
           heroActions && "pointer-events-none translate-y-3 opacity-0",
@@ -66,7 +66,7 @@ export function AskKelvin() {
       >
         <Sparkles className="size-4" />
         <span className="hidden sm:inline">{t("launcher")}</span>
-        <kbd className="hidden rounded-full border border-background/25 px-2 py-0.5 font-mono text-[10px] text-background/70 sm:inline">
+        <kbd className="hidden rounded-full border border-border px-2 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline">
           ⌘K
         </kbd>
       </button>

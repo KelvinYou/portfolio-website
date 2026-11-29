@@ -68,14 +68,18 @@ visual direction. [Blog system](blog.md) owns the interaction details.
   `font-bold` and above are synthesised by the browser and render smeared.
 
 ### Colors (CSS Variables)
-- **Light mode:** `--background: #FAFAFA`, `--foreground: #09090B`, `--primary: #00F0FF`
-- **Dark mode:** `--background: #000000` (pure black, void-first), `--foreground: #E8E8E8`, `--primary: #00F0FF`
-- Always reference via Tailwind (`bg-background`, `text-foreground`, `text-primary`).
-- Never hardcode hex values in components.
-- **Design System:** Hyper-Minimalist Neo-Brutalism x Apple Spatial Design
-  - Accent color: `#00F0FF` (neon cyan) - use ONLY on hover/active states
-  - Glassmorphism: `bg-white/[0.03] backdrop-blur-md ring-1 ring-white/10`
-  - Mouse spotlight: `radial-gradient(600px circle, rgba(0,240,255,0.06), transparent 40%)`
+- Tokens live in `src/app/globals.css` (`:root` light, `.dark` dark). Reference them via
+  Tailwind (`bg-background`, `text-foreground`, `text-subtle`); never hardcode hex.
+- **Light:** background `#F8F8FC`. **Dark:** background `#07070C`. Body text steps
+  `foreground` → `muted-foreground` → `subtle` → `faint`; text on the page uses
+  `subtle` or stronger (AA), `faint` is for separators only.
+- **Accent `--primary` (#00F0FF) is spent in one place: live state and data** — the
+  section index fill, the current-role and availability dots, the "shipped to paying
+  users" marker, selected chips — plus hover/focus rules. Text in the accent uses
+  `--primary-ink` (the raw cyan is 1.33:1 on the light background).
+- **Not accent:** the name, headings, filled buttons and decoration. Filled buttons are
+  ink (`bg-foreground text-background`); the chat launcher is a `popover` surface. No
+  ambient glows, gradient washes or accent rules under headings.
 
 ### Animations
 - **Library:** Framer Motion v12. `MotionPreferences` (`src/components/layout/motion-preferences.tsx`)
