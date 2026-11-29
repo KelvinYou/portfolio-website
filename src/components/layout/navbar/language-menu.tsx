@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Languages } from "lucide-react";
+import { Check, Languages } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import {
@@ -13,13 +13,15 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-import { MONO } from "./section-index";
+import { NUM } from "./section-index";
 
 /**
  * The language switch names itself: the trigger shows the current locale code
  * instead of hiding behind a settings gear, and each option is written in its
  * own language (English / 中文 / Bahasa Melayu), so a reader who can't read the
- * current page can still find theirs.
+ * current page can still find theirs. The trigger states its value the same
+ * way the theme toggle does — current state, no chevron — and the menu lists
+ * names only: a code column beside each name said the same thing twice.
  */
 export function LanguageMenu() {
   const t = useTranslations("nav");
@@ -41,18 +43,16 @@ export function LanguageMenu() {
         )}
       >
         <Languages className="h-4 w-4" aria-hidden />
-        <span className={cn(MONO, "text-[11px]")}>{locale}</span>
-        <ChevronDown
-          className="h-3 w-3 opacity-60 transition-transform duration-150 [[data-state=open]>&]:rotate-180"
-          aria-hidden
-        />
+        <span className={cn(NUM, "uppercase")}>{locale}</span>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
         align="end"
         sideOffset={10}
         className={cn(
-          "w-auto min-w-[11rem] rounded-xl p-1.5",
+          // Radix focuses the panel itself on open; the global focus-visible
+          // ring belongs on the rows, not around the whole menu.
+          "w-auto min-w-[10rem] rounded-xl p-1.5 focus-visible:outline-none focus-visible:ring-0",
           "border-border/70 bg-popover/80 backdrop-blur-xl",
           "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_-12px_rgba(0,0,0,0.22)]",
           "dark:shadow-[0_1px_2px_rgba(0,0,0,0.6),0_16px_40px_-12px_rgba(0,0,0,0.8)]",
@@ -73,15 +73,6 @@ export function LanguageMenu() {
                 active ? "text-foreground" : "text-muted-foreground",
               )}
             >
-              <span
-                className={cn(
-                  MONO,
-                  "w-5 shrink-0 text-center",
-                  active ? "text-primary-ink" : "opacity-60",
-                )}
-              >
-                {loc}
-              </span>
               <span className="flex-1">{tLang(loc)}</span>
               <Check
                 aria-hidden

@@ -13,7 +13,7 @@
     "pages": "Pages",
     "menu": "Menu",
     "open_menu": "Open menu",
-    "theme_toggle": "Toggle light and dark theme",
+    "theme_dark": "Dark theme",
     "language": "Language",
     "primary": "Primary"
   },
@@ -115,7 +115,7 @@
     "also_here": "Also here"
   },
   "common": {
-    "view_resume": "View Resume",
+    "pdf_new_tab": "(PDF, opens in a new tab)",
     "contact": "Contact",
     "present": "Present",
     "view_project": "View Project",

@@ -90,6 +90,17 @@ visual direction. [Blog system](blog.md) owns the interaction details.
 - **Not allowed:** `whileInView` entrances, magnetic/cursor-following buttons, infinite
   ambient loops (pulses, floats, glows).
 
+### Header chrome
+- **Order (desktop):** logo · section index · Resume · Blog · Projects | language · theme.
+- **Resume** fades in (opacity only, slot reserved) once the hero's own Resume button
+  scrolls away, so nothing beside it moves. Both buttons say "Resume", with a
+  visually hidden "(PDF, opens in a new tab)".
+- **Language and theme state their current value:** the locale code, and the glyph of
+  the mode in force (moon when dark). The theme button is a "Dark theme" switch with
+  `aria-pressed`. The language menu lists endonyms only, with a check on the current one.
+- **Type:** sentence case in the body face; monospace only for section ordinals and
+  the locale code.
+
 ### Icons
 - **Library:** lucide-react (500+ icons).
 - **Registry:** `src/components/icons.tsx` maps string keys to Lucide components.

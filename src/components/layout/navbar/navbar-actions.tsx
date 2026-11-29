@@ -7,26 +7,47 @@ import { cn } from "@/lib/utils";
 import { Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { LanguageMenu } from "./language-menu";
-import { MONO } from "./section-index";
 import { ThemeToggle } from "./theme-toggle";
 
 export function NavbarActions({ onOpenMenu }: { onOpenMenu: () => void }) {
   const t = useTranslations("nav");
+  const tCommon = useTranslations("common");
   const pathname = usePathname();
   // On the homepage the hero carries its own Resume button; the header's
   // copy waits until the hero scrolls away.
   const heroActions = useHeroActionsInView();
+  // Opacity only: the slot keeps its width, so the links beside it hold still
+  // when the hero scrolls away (it used to grow from 0 and push them ~70px).
   const resumeReveal = cn(
-    "overflow-hidden whitespace-nowrap transition-[opacity,max-width,margin] duration-300 motion-reduce:transition-none",
-    heroActions
-      ? "pointer-events-none max-w-0 opacity-0 !px-0 !border-0"
-      : "max-w-32 opacity-100",
+    "whitespace-nowrap transition-[opacity,color,background-color,border-color] duration-200 motion-reduce:transition-none",
+    heroActions ? "pointer-events-none opacity-0" : "opacity-100",
   );
 
   return (
     <div className="flex items-center gap-1">
-      {/* Pages, kept apart from the in-document index by the rule below. */}
       <div className="hidden items-center gap-1 md:flex">
+        {/* A plain anchor, not `Link`: /resume is the PDF itself, so this is a
+            document request to a new tab and not an in-app navigation. It
+            leads the group so that, while it is hidden on the hero, its
+            reserved slot sits in the header's open middle instead of
+            leaving a hole beside the language control. */}
+        <a
+          href={resumeRoute}
+          target="_blank"
+          rel="noopener"
+          inert={heroActions}
+          className={cn(
+            resumeReveal,
+            "mr-1 rounded-md border border-primary/40 bg-primary/10 px-3 py-1 text-[13px] font-medium",
+            "text-foreground",
+            "hover:border-primary hover:bg-primary hover:text-primary-foreground",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          )}
+        >
+          {t("resume")}
+          <span className="sr-only"> {tCommon("pdf_new_tab")}</span>
+        </a>
+
         {routes.map((route) => {
           const active = pathname.startsWith(route.href);
           return (
@@ -47,27 +68,8 @@ export function NavbarActions({ onOpenMenu }: { onOpenMenu: () => void }) {
           );
         })}
 
-        {/* The rule is the split: sections live in the index, pages live here. */}
+        {/* The rule splits pages (left) from preferences (right). */}
         <span className="mx-1.5 h-4 w-px bg-border" aria-hidden />
-
-        {/* A plain anchor, not `Link`: /resume is the PDF itself, so this is a
-            document request to a new tab and not an in-app navigation. */}
-        <a
-          href={resumeRoute}
-          target="_blank"
-          rel="noopener"
-          inert={heroActions}
-          className={cn(
-            MONO,
-            resumeReveal,
-            "rounded-md border border-primary/40 bg-primary/10 px-3 py-1.5",
-            "text-foreground transition-colors duration-150",
-            "hover:border-primary hover:bg-primary hover:text-primary-foreground",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          )}
-        >
-          {t("resume")}
-        </a>
 
         {/* Language and theme get their own controls: each states its
             current value at a glance, which the old settings gear hid. */}
@@ -82,13 +84,13 @@ export function NavbarActions({ onOpenMenu }: { onOpenMenu: () => void }) {
           rel="noopener"
           inert={heroActions}
           className={cn(
-            MONO,
             resumeReveal,
-            "rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1.5 text-foreground",
+            "rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-[13px] font-medium text-foreground",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           )}
         >
           {t("resume")}
+          <span className="sr-only"> {tCommon("pdf_new_tab")}</span>
         </a>
         <ThemeToggle />
         <button

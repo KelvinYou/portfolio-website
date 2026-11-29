@@ -13,7 +13,7 @@
     "pages": "页面",
     "menu": "菜单",
     "open_menu": "打开菜单",
-    "theme_toggle": "切换浅色/深色主题",
+    "theme_dark": "深色主题",
     "language": "语言",
     "primary": "主导航"
   },
@@ -115,7 +115,7 @@
     "also_here": "也在这里"
   },
   "common": {
-    "view_resume": "查看简历",
+    "pdf_new_tab": "（PDF，在新标签页打开）",
     "contact": "联系",
     "present": "至今",
     "view_project": "查看项目",

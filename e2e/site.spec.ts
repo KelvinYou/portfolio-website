@@ -10,7 +10,7 @@ test.describe("navigation and preferences", () => {
     const html = page.locator("html");
     await expect(html).toHaveClass(/dark/);
     const toggle = page
-      .getByRole("button", { name: "Toggle light and dark theme" })
+      .getByRole("button", { name: "Dark theme" })
       .filter({ visible: true });
     await toggle.click();
     await expect(html).toHaveClass(/light/);

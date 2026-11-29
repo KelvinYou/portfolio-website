@@ -15,6 +15,7 @@ import type { MascotPose } from "@/types";
 
 export function HeroSection() {
   const t = useTranslations("hero");
+  const tNav = useTranslations("nav");
   const tCommon = useTranslations("common");
   const [hoveredPose, setHoveredPose] = useState<MascotPose | null>(null);
   const [focusedPose, setFocusedPose] = useState<MascotPose | null>(null);
@@ -154,10 +155,10 @@ export function HeroSection() {
                   buttonVariants({ variant: "outline" }),
                   "rounded-xl px-6 py-3 cursor-pointer border-border transition-all duration-300 hover:border-primary/40 hover:bg-card hover:text-foreground",
                 )}
-                aria-label="Open my resume PDF in a new tab"
               >
                 <FileText className="mr-2 h-4 w-4" aria-hidden="true" />{" "}
-                {tCommon("view_resume")}
+                {tNav("resume")}
+                <span className="sr-only"> {tCommon("pdf_new_tab")}</span>
               </a>
             </motion.div>
           </div>

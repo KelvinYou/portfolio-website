@@ -177,7 +177,7 @@ The homepage SHALL render the following sections in order:
 
 - **FR-07.1:** The system SHALL support three theme modes: Light, Dark, System
 - **FR-07.2:** Theme switching SHALL use the `class` attribute strategy via `next-themes`
-- **FR-07.3:** A theme toggle (Sun/Moon dropdown) SHALL be available in the navbar
+- **FR-07.3:** A one-button "Dark theme" switch SHALL be available in the navbar; its glyph shows the mode in force (Sun or Moon) and `aria-pressed` reports it
 - **FR-07.4:** Default theme SHALL be `system`
 
 ### FR-08: Admin MDX Editor

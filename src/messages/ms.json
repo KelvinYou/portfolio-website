@@ -13,7 +13,7 @@
     "pages": "Halaman",
     "menu": "Menu",
     "open_menu": "Buka menu",
-    "theme_toggle": "Tukar tema cerah dan gelap",
+    "theme_dark": "Tema gelap",
     "language": "Bahasa",
     "primary": "Utama"
   },
@@ -115,7 +115,7 @@
     "also_here": "Juga di sini"
   },
   "common": {
-    "view_resume": "Lihat Resume",
+    "pdf_new_tab": "(PDF, dibuka dalam tab baharu)",
     "contact": "Hubungi",
     "present": "Kini",
     "view_project": "Lihat Projek",
