@@ -27,11 +27,7 @@ function Evidence({
   size: "lead" | "row";
 }) {
   if (!outcome?.length) {
-    return (
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">
-        no measured result
-      </p>
-    );
+    return <p className="text-xs text-subtle">No measured result</p>;
   }
 
   return (
@@ -101,7 +97,7 @@ export function ArtifactLink({
       // matching negative margin keeps the row height exactly where it was.
       // The mobile 44px rule in globals.css covers `button` and
       // `[role="button"]` but not a plain anchor, so these were 16px targets.
-      className="group -my-3.5 inline-flex items-center gap-1.5 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+      className="group -my-3.5 inline-flex items-center gap-1.5 py-3.5 text-[13px] font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
       {kind === "repo" && (
         // The octocat carries interior detail that turns to mud below ~14px;
@@ -139,8 +135,7 @@ function Artifact({ project }: { project: Project }) {
   }
 
   return (
-    <p className="font-mono text-xs uppercase tracking-[0.14em] text-subtle">
-      <span aria-hidden="true">— </span>
+    <p className="text-xs text-subtle">
       {accessLabel[access] || accessLabel.private}
     </p>
   );
@@ -148,8 +143,8 @@ function Artifact({ project }: { project: Project }) {
 
 function TechList({ techStacks }: { techStacks: string[] }) {
   return (
-    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
-      {techStacks.join(" · ")}
+    <p className="text-xs leading-relaxed text-subtle">
+      {techStacks.join(", ")}
     </p>
   );
 }
@@ -209,12 +204,9 @@ export const ProjectLead = React.memo(function ProjectLead({
   return (
     <article className="grid grid-cols-1 gap-x-12 gap-y-8 border-t-2 border-foreground pt-8 md:grid-cols-[minmax(0,1fr)_18rem] md:pt-10">
       <div className="min-w-0">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          {eyebrow}
-          <span className="mx-2 text-faint" aria-hidden="true">
-            /
-          </span>
-          <span className="tabular-nums">{project.year}</span>
+        <p className="text-xs text-muted-foreground">
+          {eyebrow},{" "}
+          <span className="font-mono tabular-nums">{project.year}</span>
         </p>
 
         <h3 className="mt-4 font-heading text-3xl font-semibold leading-[1.05] tracking-tight text-foreground md:text-4xl">

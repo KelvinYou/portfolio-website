@@ -124,7 +124,7 @@ function TenureRail({
         )}
       </p>
 
-      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-subtle md:mt-2">
+      <p className="font-mono text-[11px] tabular-nums text-subtle md:mt-2">
         {formatTenure(months)}
       </p>
     </div>
@@ -159,8 +159,8 @@ function DeliveredProject({ project }: { project: WorkProject }) {
       <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
         <Measured text={project.description} />
       </p>
-      <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
-        {project.techStacks.join(" · ")}
+      <p className="mt-3 text-xs leading-relaxed text-subtle">
+        {project.techStacks.join(", ")}
       </p>
     </div>
   );
@@ -185,12 +185,8 @@ export const ExperienceEntry = React.memo(function ExperienceEntry({
       <TenureRail exp={exp} isCurrent={isCurrent} />
 
       <div className="min-w-0">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          {exp.type}
-          <span className="mx-2 text-faint" aria-hidden="true">
-            /
-          </span>
-          {exp.location}
+        <p className="text-xs text-muted-foreground">
+          {exp.type}, {exp.location}
         </p>
 
         <h3
@@ -245,8 +241,8 @@ export const ExperienceEntry = React.memo(function ExperienceEntry({
           ))}
         </ul>
 
-        <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">
-          {exp.skills.join(" · ")}
+        <p className="mt-7 text-xs leading-relaxed text-subtle">
+          {exp.skills.join(", ")}
         </p>
 
         {exp.projects && exp.projects.length > 0 && (

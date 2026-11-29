@@ -38,9 +38,9 @@ export function NavbarActions({ onOpenMenu }: { onOpenMenu: () => void }) {
           inert={heroActions}
           className={cn(
             resumeReveal,
-            "mr-1 rounded-md border border-primary/40 bg-primary/10 px-3 py-1 text-[13px] font-medium",
+            "mr-1 rounded-md border border-border px-3 py-1 text-[13px] font-medium",
             "text-foreground",
-            "hover:border-primary hover:bg-primary hover:text-primary-foreground",
+            "hover:border-foreground/40 hover:bg-foreground/[0.06]",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           )}
         >
@@ -85,7 +85,7 @@ export function NavbarActions({ onOpenMenu }: { onOpenMenu: () => void }) {
           inert={heroActions}
           className={cn(
             resumeReveal,
-            "rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-[13px] font-medium text-foreground",
+            "rounded-md border border-border px-2.5 py-1 text-[13px] font-medium text-foreground",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           )}
         >

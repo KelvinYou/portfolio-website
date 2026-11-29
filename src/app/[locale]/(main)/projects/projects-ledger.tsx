@@ -35,12 +35,9 @@ function ProjectGroup({
     // plain `first:` one, so without it the leading group keeps a top margin.
     <div className="mt-16 first:mt-0 md:mt-20 md:first:mt-0">
       <header className="mb-8 md:mb-10">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          {label}
-          <span className="mx-2 text-faint" aria-hidden="true">
-            /
-          </span>
-          <span className="tabular-nums">{projects.length}</span>
+        <p className="text-xs text-muted-foreground">
+          {label}{" "}
+          <span className="font-mono tabular-nums">({projects.length})</span>
         </p>
         <h2 className="mt-4 max-w-[54ch] font-heading text-lg font-semibold leading-snug tracking-tight text-foreground md:text-xl">
           {note}

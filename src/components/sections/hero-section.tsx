@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { HeroVisual } from "@/components/sections/hero-visual";
-import { ArrowRight, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { HeroAsk } from "@/components/sections/hero-ask";
 import { HERO_ACTIONS_ATTR } from "@/lib/use-hero-actions-in-view";
 import Link from "next/link";
@@ -25,13 +25,6 @@ export function HeroSection() {
       id="home"
       className="relative flex min-h-screen items-center justify-center overflow-hidden pb-20 pt-32 md:py-32"
     >
-      {/* Ambient background glow */}
-      <div className="hero-ambient" />
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute right-0 top-1/4 w-96 h-96 rounded-full bg-primary/5 blur-[120px]" />
-        <div className="absolute left-1/4 bottom-1/4 w-64 h-64 rounded-full bg-primary/3 blur-[100px]" />
-      </div>
-
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
           {/* Left: Content */}
@@ -53,7 +46,7 @@ export function HeroSection() {
                   {/* The name itself, not a greeting around it. A name
                       doesn't translate, so it lives in data.ts, not in the
                       message catalogues. */}
-                  <span className="inline-block text-primary-ink">
+                  <span className="inline-block text-foreground">
                     {personalInfo.name}
                   </span>
                 </motion.div>
@@ -63,7 +56,7 @@ export function HeroSection() {
             {/* Role — demoted to a label. It was competing with the name at
                 near-display size, which left nothing for the sentence. */}
             <motion.p
-              className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground sm:text-sm"
+              className="mt-4 text-base text-muted-foreground sm:text-lg"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
@@ -122,16 +115,15 @@ export function HeroSection() {
                   setFocusedPose("point");
                 }}
                 onBlur={() => setFocusedPose(null)}
+                // Ink, not accent: the cyan is kept for the section index and
+                // live data, so the one filled button reads as the action.
                 className={cn(
                   buttonVariants(),
-                  "group rounded-xl px-6 py-3 font-semibold cursor-pointer btn-bold-hover",
+                  "cursor-pointer rounded-xl px-6 py-3 font-semibold",
+                  "bg-foreground text-background hover:bg-foreground/85",
                 )}
               >
                 {t("cta_primary")}
-                <ArrowRight
-                  className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
               </Link>
               {/* /resume is the PDF, so this leaves the app: plain anchor,
                     new tab, no locale prefix. */}

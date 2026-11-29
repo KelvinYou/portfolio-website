@@ -235,6 +235,13 @@ section:not([aria-live]) {
   }
 }
 
+/* The hero sits under the fixed 56px header. The bare rule above beats the
+   hero's own `pt-32` utility, which left the name ~8px under the header on
+   phones; the id selector restores a real gap. */
+section#home {
+  padding-top: 6.5rem;
+}
+
 /* ==============================
    TYPOGRAPHY SYSTEM
    ============================== */
@@ -308,15 +315,6 @@ section:not([aria-live]) {
    BACKGROUND & AMBIENCE
    ============================== */
 
-/* Ambient glow behind hero */
-.hero-ambient {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 40% at 70% 50%, rgba(0, 240, 255, 0.05) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 30% at 20% 60%, rgba(0, 240, 255, 0.03) 0%, transparent 60%);
-  pointer-events: none;
-}
 
 /* ==============================
    ANIMATIONS

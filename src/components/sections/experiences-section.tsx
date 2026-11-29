@@ -50,7 +50,7 @@ export function ExperiencesSection({
               onClick={() => setShowEarlier((v) => !v)}
               aria-expanded={showEarlier}
               aria-controls="earlier-roles"
-              className="mt-6 inline-flex items-center gap-2 border-b border-border pb-1 font-mono text-xs tracking-[0.12em] text-muted-foreground uppercase transition-colors hover:border-primary hover:text-foreground"
+              className="mt-6 inline-flex items-center gap-2 border-b border-border pb-1 text-[13px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
             >
               {showEarlier
                 ? t("experience_earlier_hide")
