@@ -1,101 +1,87 @@
 "use client";
 
-import { MapPin } from "lucide-react";
-import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
-import Image from "next/image";
-import { aboutProofPoints, personalInfo } from "@/constants";
+import { ArrowRight, Check } from "lucide-react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
+import { quietlyWrongCases } from "@/constants";
+import { Paths } from "@/enums";
 
 /**
- * Two blocks used to live here and both were cut rather than restyled.
+ * "How I Work", shown rather than claimed.
  *
- * `workSteps` (01 messy problem / 02 design a system / 03 ship it) said what
- * every engineer says about their own process — and restated the section's
- * own subtitle while doing it. `topTechs` listed eight technologies one
- * scroll above SkillsSection, which is the component that owns that list.
+ * A quietly wrong system is one whose own report says everything is fine.
+ * Each case is set as exactly that contrast: the system's claim in its own
+ * voice (monospace, with a confident check), then what actually happened at
+ * reading size, then the cause. Every case is a published write-up the row
+ * links to, and the intro column holds the only homepage route into the full
+ * archive.
  *
- * What is left is the text that only Kelvin could have written: three
- * figures and a portrait.
+ * The intro stays pinned beside the cases on wide screens, an editorial split
+ * no other section uses, so this one reads as a different kind of evidence
+ * from the Projects and Experience ledgers around it.
+ *
+ * It replaced three proof figures that repeated the hero, Projects and
+ * Experience, and a page-wide portrait that said nothing about the work.
  */
-export function AboutSection() {
+export function AboutSection({
+  postTitles = {},
+}: {
+  /** Slug to title, read on the server by the page. */
+  postTitles?: Record<string, string>;
+}) {
   const t = useTranslations("sections");
+  const postCount = Object.keys(postTitles).length;
+  // A case whose post was renamed or removed is dropped, not left dead.
+  const cases = quietlyWrongCases.filter((c) => postTitles[c.slug]);
 
   return (
-    <section id="about" className="py-32 md:py-40">
+    <section id="about">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* One header, not two. This section used to stack an "About Me" /
-            "Learn more about my journey" header on top of an inner "How I
-            Work" heading — the subtitle was template filler and contradicted
-            the heading below it. The real heading is now the section's. */}
-        <UnifiedSectionHeader
-          title={t("about_heading")}
-          subtitle={t("about_hook")}
-        />
-
-        {/* Capped width. The page container runs past 1900px on a wide
-            display, and every proportion here was being multiplied by that:
-            a 2-of-5 column became a 730px-wide photo, and a 4:5 frame turned
-            that into a 900px-tall one. Measure, not fraction. */}
-        <div className="mx-auto max-w-5xl">
-          {/* Proof figures — a ruled ledger, not three dashboard tiles.
-              Full width above the fold of the block, because these are the
-              only hard numbers in the section. */}
-          <dl className="grid grid-cols-3 divide-x divide-border border-y border-border">
-            {aboutProofPoints.map((point) => (
-              <div
-                key={point.labelKey}
-                className="group px-4 py-6 first:pl-0 sm:px-6"
-              >
-                <dt
-                  className="font-heading text-2xl font-semibold tabular-nums leading-none tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary-ink sm:text-4xl"
-                  style={{ letterSpacing: "-0.04em" }}
-                >
-                  {point.value}
-                </dt>
-                <dd className="mt-3 text-xs leading-snug text-muted-foreground sm:text-[13px]">
-                  {t(point.labelKey)}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          {/* Portrait only. The "currently building" card that sat beside it
-              repeated the stock-analysis pipeline already in the hero
-              terminal and leading the Projects section right below. */}
-          <div className="mt-8">
-            <div className="group relative aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-border shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9)] md:aspect-[21/9]">
-              <Image
-                src={personalInfo.profilePicture}
-                alt={`Portrait of ${personalInfo.fullname}`}
-                fill
-                sizes="(min-width: 1024px) 1024px, 100vw"
-                className="object-cover object-[66%_82%] md:object-[60%_68%] transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-                priority={false}
+        <div className="grid max-w-6xl gap-x-16 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="md:sticky md:top-28 md:self-start">
+            <UnifiedSectionHeader
+              title={t("about_heading")}
+              subtitle={t("about_hook")}
+            />
+            <Link
+              href={Paths.Blog}
+              className="group -mt-10 mb-12 inline-flex items-center gap-2 text-[13px] font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary-ink hover:decoration-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background md:-mt-14 md:mb-0"
+            >
+              {t("about_all_posts", { count: postCount })}
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
               />
-              {/* Top scrim keeps the location pill legible; the bottom fade
-                grounds the frame now that no text sits over it. */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/45" />
-              {/* Feathered vignette — fades the photo's own edges into the
-                surrounding void instead of ending in a hard rectangle, so
-                the card reads as blended-in rather than pasted-on. */}
-              <div
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(120% 100% at 50% 40%, transparent 55%, rgba(0,0,0,0.5) 100%)",
-                }}
-              />
-              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/[0.06] transition-all duration-500 group-hover:ring-primary/20" />
-
-              <p className="absolute bottom-5 left-5 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-3 py-1.5 text-xs text-neutral-200 backdrop-blur-md">
-                <MapPin
-                  className="h-3 w-3 shrink-0 text-primary-ink"
-                  aria-hidden="true"
-                />
-                {personalInfo.contact.location}
-              </p>
-            </div>
+            </Link>
           </div>
+
+          <ul className="border-b border-border">
+            {cases.map((c) => (
+              <li key={c.id} className="border-t border-border">
+                <Link
+                  href={`${Paths.Blog}/${c.slug}`}
+                  className="group block py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-9"
+                >
+                  {/* The system's own report — the part that was wrong. */}
+                  <span className="flex items-center gap-2 font-mono text-xs text-subtle">
+                    <Check
+                      className="h-3.5 w-3.5 shrink-0 text-primary-ink"
+                      aria-hidden="true"
+                    />
+                    {t(`about_cases.${c.id}.claim`)}
+                  </span>
+                  <span className="mt-3 block font-heading text-xl font-semibold leading-snug tracking-tight text-foreground underline decoration-transparent decoration-1 underline-offset-[6px] transition-colors duration-200 group-hover:decoration-primary-ink md:text-2xl">
+                    {t(`about_cases.${c.id}.reality`)}
+                  </span>
+                  <span className="mt-3 block max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
+                    {t(`about_cases.${c.id}.cause`)}
+                  </span>
+                  <span className="sr-only"> — {postTitles[c.slug]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
