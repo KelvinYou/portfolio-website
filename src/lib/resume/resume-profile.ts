@@ -64,6 +64,10 @@ const projectDescriptions: Record<string, string> = {
     "Hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff: 93% hit@5 on a 30-query eval. Feeds a four-desk multi-agent pipeline on the Claude Agent SDK with per-desk MCP tool servers, an adversarial debate stage, and walk-forward backtests against buy-and-hold.",
   "Personal-OS":
     "Personal agent system with 12 Claude Code skills on a weekly cadence: MCP integrations, guardrail rules the model cannot override, and an audit agent that reviews the other agents' advice.",
+  // Frontend variant only. The old "95+ Lighthouse" figure had no recorded
+  // source, so it is gone rather than restated.
+  "Personal Website":
+    "Next.js App Router site in three languages with an MDX blog, a Playwright + axe end-to-end suite, and a tool-calling assistant whose answer cards are filled from the site's data, not written by the model.",
 };
 
 // No migration claim: the Flutter → React Native one-codebase attempt was
