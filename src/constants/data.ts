@@ -148,7 +148,7 @@ export const experiences: Experience[] = [
       "Go",
     ],
     logo: "/images/companies/beyondsoft.jpeg",
-    blogSlugs: ["beyondsoft"],
+    blogSlugs: ["micro-frontend-boundaries-that-leaked"],
     photos: [
       {
         id: "beyondsoft-databrain-team",
