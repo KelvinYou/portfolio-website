@@ -23,17 +23,16 @@ Rollback uses Vercel's deployment history (`vercel rollback <deployment>`), not 
 
 The site is not a library, so it has no semantic version. `package.json` `version` is pinned at `0.0.0` so it never looks like one; production is whatever `main` holds, and Vercel's deployment history is the rollback record.
 
-### Launch tags
+### Release tags (automatic)
 
-Tag a merge to `main` that ships something a visitor would notice (a new feature, a redesign, a new section) with its UTC release date, and publish a GitHub Release from it. Routine content edits and fixes are not tagged.
+Every push or merge to `main` that passes CI is tagged and released automatically: the `Tag release` job in `.github/workflows/ci.yml` runs `scripts/release-tag.sh` after `Typecheck, lint, build` succeeds, so only commits that passed every check are tagged.
 
-```bash
-git tag -a v2026.11.28 -m "Ask-about-Kelvin AI chat"
-git push origin v2026.11.28
-gh release create v2026.11.28 --generate-notes --title "2026-11-28 · Ask-about-Kelvin AI chat"
-```
+- Tag: the UTC release date, `vYYYY.MM.DD`; a later release that day gets `vYYYY.MM.DD.2`, `.3`, …
+- GitHub Release title: `YYYY-MM-DD · <newest feat commit in the release>`, or the head commit (the pull request title for a merge commit) when there is none.
+- Notes: the non-merge commits since the previous `v*` tag.
+- Skipped when the commit is already tagged, or when the head commit message contains `[skip release]`.
 
-Use a suffix (`v2026.11.28.2`) for a second launch on the same day. `--generate-notes` lists the merged pull requests since the previous tag.
+`DRY_RUN=1 scripts/release-tag.sh` prints the tag, title and notes the next release would get. Do not create `v*` tags by hand; a manual tag on the head commit makes the job skip that release.
 
 ### Resume tags
 
