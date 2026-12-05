@@ -16,6 +16,8 @@ Ask a single model for a view on a stock and you get a good-looking answer. Flue
 
 My [stock research pipeline](https://github.com/KelvinYou/ai-stock-analysis) is built around that problem. Four analyst desks run concurrently, each on its own MCP server with its own tools. A bull/bear debate engine argues over their reports for three rounds. A research manager rules on the debate. Only then does a synthesizer write a briefing with a signal and a conviction score.
 
+![Four desks run on separate MCP servers and feed one set of analyst reports. A bull/bear debate and a research manager rule on those reports, then a synthesizer writes the briefing. Its conviction is capped by arithmetic recomputed from the desks.](/images/blogs/why-my-analysts-argue-before-answering/pipeline-v3.svg "Four independently-scoped desks feed an adversarial debate; the ruling and the deterministic convergence math reach the synthesizer as separate inputs.")
+
 This post is about why the argument stage exists, and — importantly — why I can't tell you it made the pipeline more accurate.
 
 ## The failure mode I was designing against
@@ -92,7 +94,7 @@ class FundamentalsReport(BaseModel):
 
 ### Why the scoping matters more than it looks
 
-Tool scoping isn't only about tidiness. A desk that could read all the evidence would converge on the same synthesis a single agent produces — you'd have four slightly different voices reaching one consensus, which is a more expensive way to get the same overconfidence.
+Tool scoping isn't only about tidiness. A desk that could read all the evidence would likely converge on the same synthesis a single agent produces — you'd have four slightly different voices reaching one consensus, which would be a more expensive way to get the same overconfidence. That is my expectation from the design; I have not measured it.
 
 Restricting the evidence is what makes the signals *diverse* rather than *duplicated*. It also makes a missing input visible instead of imputed. Two desks refuse to run at all when their evidence isn't there:
 
@@ -116,28 +118,6 @@ The macro desk does the same when no dated rate/FX snapshot is configured, and i
 ## The debate stage
 
 With four reports in hand, the pipeline does not proceed to a summary. It runs three sequential rounds of a bull researcher and a bear researcher, each arguing from the analyst reports as source facts, each rebutting the other.
-
-```mermaid
-%% label: Four independently-scoped desks feed an adversarial debate; the ruling and the deterministic convergence math reach the synthesizer as separate inputs.
-flowchart TD
-    D["Layer 1 — TickerData<br/>(deterministic, no LLM)"] --> F["Fundamentals desk<br/>mcp__fundamentals__*"]
-    D --> S["Sentiment desk<br/>mcp__sentiment__*"]
-    D --> T["Technical desk<br/>mcp__technical__*"]
-    D --> M["Macro/FX desk<br/>mcp__macro__*"]
-    F --> R["AnalystReports<br/>4 × (signal, confidence)"]
-    S --> R
-    T --> R
-    M --> R
-    R --> B["Bull researcher"]
-    R --> E["Bear researcher"]
-    B <--> E
-    B --> V["Research manager<br/>rules on the debate"]
-    E --> V
-    R --> C["compute_signal_convergence<br/>deterministic"]
-    V --> Y["Synthesizer"]
-    C --> Y
-    Y --> Z["Briefing<br/>signal + conviction"]
-```
 
 The two advocates are asymmetric by construction, and both prompts carry the same guard against theatre:
 
@@ -203,7 +183,7 @@ The `invalidation_conditions` field is the one that pays off later. A thesis wit
 
 ## Adjudication under a hard ceiling
 
-The synthesizer merges the reports, the debate, the verdict, and the outcome-memory context into a briefing. It's told the debate is settled and not to re-litigate it:
+The synthesizer merges the reports, the debate, the ruling, and the [outcome-memory](/blog/outcome-memory-lookahead-bias) context into a briefing. It's told the debate is settled and not to re-litigate it:
 
 ```python
 "The debate is already ruled on — do not re-argue it. Carry the "
@@ -211,7 +191,7 @@ The synthesizer merges the reports, the debate, the verdict, and the outcome-mem
 "from the ruling, state why in your explanation."
 ```
 
-It's allowed to depart from the ruling. It just has to say so. That's the difference between adjudicating and averaging: the verdict is advisory, the disagreement between the ruling and the mechanical consensus stays visible, and no layer gets to quietly split the difference.
+It's allowed to depart from the ruling. It just has to say so. That's the difference between adjudicating and averaging: the ruling is advisory, the disagreement between the ruling and the mechanical consensus stays visible, and no layer gets to quietly split the difference.
 
 What the synthesizer is *not* allowed to do is set its own confidence. `signal_convergence` is thrown away and recomputed from the four analyst reports:
 
@@ -255,9 +235,7 @@ A briefing that calls "buy" while the confidence-weighted desks lean net-negativ
 
 ## What this costs
 
-It is not cheap, and I want to be precise about where the cost lands.
-
-**Latency.** The four desks run concurrently via `asyncio.gather`, so Layer 2 costs one desk's wall-clock. The debate cannot be parallelised — round two's rebuttal needs round one's argument, and the bear needs the bull's turn within the same round. Three rounds is six sequential deep-model calls plus a summary call, then adjudication, then synthesis. The argument is most of the runtime.
+**Latency.** The four desks run concurrently via `asyncio.gather`, so the desk stage costs one desk's wall-clock. The debate cannot be parallelised — round two's rebuttal needs round one's argument, and the bear needs the bull's turn within the same round. Three rounds is six sequential deep-model calls plus a summary call, then adjudication, then synthesis. The argument is most of the runtime.
 
 **Tokens.** The desks run on Haiku (`quick_think_model`). The debate runs on Opus (`deep_think_model`), and each round re-sends the accumulated history, so context grows every turn. Adjudication and synthesis are Sonnet. The stage I added to reduce overconfidence is also, by a wide margin, the most expensive stage.
 

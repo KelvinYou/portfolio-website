@@ -70,15 +70,7 @@ That reframes the choice. It isn't "which default is more correct in theory," it
 
 Two gates, evaluated outside-in.
 
-```mermaid
-%% label: Two gates: an approved-rail bypass, then an allowlist on beneficiary type. Every unknown resolves to masked.
-flowchart TD
-    A["Render a recipient name"] --> B{"Rail is one where the payer<br/>typed the name themselves?"}
-    B -- yes --> C["Show in full<br/>(approved exception)"]
-    B -- no --> D{"beneficiaryType === CORPORATE?"}
-    D -- yes --> E["Show in full"]
-    D -- "no / missing / unrecognised" --> F["Mask"]
-```
+![Two gates: an approved-rail bypass, then an allowlist on beneficiary type. Every unknown resolves to masked.](/images/blogs/fail-closed-pii-masking/pii-masking-v3.svg "Two gates: an approved-rail bypass, then an allowlist on beneficiary type. Every unknown resolves to masked.")
 
 The inner gate is four lines and the shape of it is the point:
 

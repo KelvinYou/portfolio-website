@@ -27,20 +27,7 @@ The assumption baked in there is that `t()` is ready to answer by the time this 
 
 ## Why the failure was permanent, not transient
 
-```mermaid
-%% label: The constant is computed during the window where the library returns blanks, then never recomputed.
-sequenceDiagram
-    participant M as Labels module
-    participant I as i18n library
-    participant UI as Components
-    M->>I: t("status.pending")
-    I-->>M: "" (not initialized yet)
-    Note over M: STATUS_LABELS frozen<br/>with blank values
-    I->>I: initialization completes
-    Note over I: translations now available
-    UI->>M: read STATUS_LABELS.pending
-    M-->>UI: "" — forever
-```
+![A labels module builds a constant at import time while the translation library is not ready and returns blanks. The constant is frozen with blank values. When the library finishes initializing, components still read blank labels.](/images/blogs/constants-frozen-at-load-raced-async-init/flow-v3.svg "The constant is computed while the library returns blanks and is never recomputed.")
 
 If the labels had been recomputed on each use, this would have been a brief, self-correcting glitch: blanks for a moment during startup, correct text once the library caught up.
 
@@ -70,15 +57,7 @@ export const statusLabels = () => ({
 });
 ```
 
-```mermaid
-%% label: Deferring evaluation to call time removes the dependency on when the module happened to load.
-flowchart LR
-    A["module loads"] --> B["nothing computed"]
-    C["component renders"] --> D["statusLabels()"]
-    D --> E{"i18n ready?"}
-    E -- yes --> F["correct labels"]
-    E -- "not yet" --> G["blank this render,<br/>correct on the next"]
-```
+![Deferring evaluation to call time removes the dependency on when the module happened to load.](/images/blogs/constants-frozen-at-load-raced-async-init/frozen-labels-v3.svg "Deferring evaluation to call time removes the dependency on when the module happened to load.")
 
 That trades a small amount of repeated work for correctness that doesn't depend on load order.
 

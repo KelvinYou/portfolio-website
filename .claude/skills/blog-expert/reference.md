@@ -23,7 +23,7 @@ date: "YYYY-MM-DD"
 description: "Compelling 1-2 sentence summary, 100-150 chars, includes primary keyword"
 tags: ["Capitalized", "Tag Names", "3-6 Tags"]
 image: "/images/blogs/{slug}/hero.png"
-author: "Me"
+author: "Kelvin You"
 ---
 ```
 
@@ -33,7 +33,7 @@ author: "Me"
 - **description:** 100-150 chars. Action verb + what reader learns + key tech
 - **tags:** 3-6 tags, capitalize first letter (`"React"` not `"react"`)
 - **image:** Path to `public/images/blogs/{slug}/hero.png` (1200x630 for OG)
-- **author:** Always `"Me"`
+- **author:** Always `"Kelvin You"`
 
 ---
 
@@ -343,7 +343,7 @@ Use between major sections for visual separation (consistent with existing posts
 - [ ] Description 100-150 chars with primary keyword
 - [ ] 3-6 capitalized tags
 - [ ] Date in YYYY-MM-DD format
-- [ ] Author is "Me"
+- [ ] Author is "Kelvin You"
 
 ---
 

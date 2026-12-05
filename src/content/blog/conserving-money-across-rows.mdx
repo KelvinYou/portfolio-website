@@ -60,15 +60,7 @@ Floor every share, count how many minor units are missing, and hand them to the 
 
 Three rows sharing `1.00` now yields `0.34 / 0.33 / 0.33`. Someone gets the extra cent. That's fine — what isn't fine is the cent existing nowhere.
 
-```mermaid
-%% label: Allocating a locked group total across rows so the parts sum to the whole by construction.
-flowchart LR
-    A["Group total<br/>(quote locked here)"] --> B["ratio per row<br/>at high precision"]
-    B --> C["floor each share<br/>to minor units"]
-    C --> D["shortfall =<br/>target − Σ floored"]
-    D --> E["give 1 unit each to the<br/>largest discarded fractions"]
-    E --> F["Σ rows == group total"]
-```
+![Allocating a locked group total across rows so the parts sum to the whole by construction.](/images/blogs/conserving-money-across-rows/money-allocation-v3.svg "Allocating a locked group total across rows so the parts sum to the whole by construction.")
 
 ## The basis is the part that bites
 

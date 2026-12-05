@@ -118,21 +118,7 @@ That last check is only possible from outside. `weekly-review` cannot detect tha
 
 And it declines to run on thin data. It needs ≥ 4 weekly reports and ≥ 4 timetables, and if they aren't there it tells me how many more weeks are needed instead of generating an analysis. A pattern claim over two data points is worse than silence, because it comes with the same confident formatting.
 
-```mermaid
-%% label: The second-order loop. Advice is recorded with a pre-registered expectation, reviewed on a date fixed in advance, and audited by a skill that never gives advice itself.
-flowchart TD
-    A["weekly-review<br/>diagnosis + P0/P1/P2"] --> B["coach-planner<br/>timetable"]
-    B --> C["daily logs<br/>what actually happened"]
-    D["decision-log<br/>expected_outcome + review_date<br/>written before the outcome"] --> E["decisions_due.py<br/>review_date <= today"]
-    E --> F["decision-review<br/>expected vs actual<br/>calibration_delta"]
-    C --> F
-    A -.audited.-> G["meta-coach<br/>monthly<br/>audits the advice"]
-    B -.audited.-> G
-    C --> G
-    F -.->|"decision_type mix"| G
-    G ==>|"split / downgrade / drop"| A
-    C --> H["identity-audit<br/>quarterly<br/>behaviour vs stated profile"]
-```
+![Weekly review sets the advice and the coach planner writes the timetable. The decision log records the expected outcome and a review date before anything happens. Daily logs record what happened. A decision review compares expected with actual, and a separate meta-coach audits the advice monthly, which can split, downgrade or drop it before the next weekly review.](/images/blogs/an-agent-that-audits-my-other-agents/flow-v3.svg "The second-order loop. Advice is recorded with a pre-registered expectation, reviewed on a date fixed in advance, and audited by a skill that never gives advice itself.")
 
 ## What this catches that self-review cannot
 

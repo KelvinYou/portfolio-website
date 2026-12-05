@@ -73,18 +73,7 @@ When an agent changes an order feature, I want it to read the order feature, its
 
 The structure would look like this:
 
-```mermaid
-flowchart LR
-    Screen[Feature screen] --> Hook[Query or mutation hook]
-    Hook --> Facade[Feature API facade]
-    Facade --> Client[Generated transport client]
-    Client --> API[Backend route]
-    API --> UseCase[Use case]
-    UseCase --> Repo[Repository]
-    Repo --> DB[(PostgreSQL)]
-    Contract[Shared contract] -. types + validation .-> Facade
-    Contract -. request + response rules .-> API
-```
+![A feature screen calls a hook, a feature API facade and a generated client to reach the backend route, use case, repository and database; a shared contract feeds both the facade and the route.](/images/blogs/if-i-were-building-an-ai-native-app-from-scratch/ai-native-layers-v3.svg "A feature screen calls a hook, a feature API facade and a generated client to reach the backend route, use case, repository and database; a shared contract feeds both the facade and the route.")
 
 The repository would be a monorepo with two deployable applications and a small shared package:
 

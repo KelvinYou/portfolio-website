@@ -53,16 +53,7 @@ if path.startswith("/api/login"):
 
 The letter `l` can be represented as `%6c`. If the WAF checks raw text and the backend decodes before routing, the two components make different decisions:
 
-```mermaid
-%% label: Illustrative mismatch: the WAF accepts the encoded spelling, then the backend decodes it into the protected login route.
-flowchart TD
-    A["POST /api/%6cogin"] --> B["WAF checks raw path"]
-    B --> C["Does not match /api/login"]
-    C --> D["Request forwarded"]
-    D --> E["Backend decodes %6c to l"]
-    E --> F["Router selects /api/login"]
-    F --> G["Credential processing reached"]
-```
+![Illustrative mismatch: the WAF accepts the encoded spelling, then the backend decodes it into the protected login route.](/images/blogs/admin-locked-api-open/admin-waf-bypass-v3.svg "Illustrative mismatch: the WAF accepts the encoded spelling, then the backend decodes it into the protected login route.")
 
 *Figure 2. One request has two representations. The rule checks one; the router uses another.*
 
@@ -107,18 +98,7 @@ return route.handle(request)
 
 The login route permits an unauthenticated identity so credentials can be checked, while still requiring the approved network. Administrative data routes require both the approved network and an authorized identity.
 
-```mermaid
-%% label: Conceptual fixed flow: resolve the route without running it, enforce its network policy, then apply identity rules before the handler.
-flowchart TD
-    A["Incoming request"] --> B["Resolve route using router semantics"]
-    B --> C["Load explicit route policy"]
-    C --> D{"Approved network?"}
-    D -- No --> E["Reject before handler"]
-    D -- Yes --> F{"Identity allowed by this route?"}
-    F -- No --> E
-    F -- Yes --> G["Run handler"]
-    G --> H["Login checks credentials;<br/>admin action uses authorized identity"]
-```
+![Conceptual fixed flow: resolve the route without running it, enforce its network policy, then apply identity rules before the handler.](/images/blogs/admin-locked-api-open/admin-fixed-flow-v3.svg "Conceptual fixed flow: resolve the route without running it, enforce its network policy, then apply identity rules before the handler.")
 
 *Figure 3. Equivalent spellings must receive the same access decision, or be rejected before dispatch.*
 

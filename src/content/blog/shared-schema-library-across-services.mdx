@@ -36,25 +36,7 @@ The load-bearing piece is the data library, and the tell that it isn't a service
 
 No application entry point, no server, no port. It's a dependency — usually a large one, with every model, enum and migration the platform has ever shipped.
 
-```mermaid
-%% label: Every domain service compiles against the same shared data library and build parent.
-flowchart TD
-    subgraph shared["Shared libraries (JARs, not services)"]
-        DC["data library<br/>models · mappers · migrations"]
-        BP["build parent<br/>dependency + plugin versions"]
-    end
-    subgraph services["Domain services (deployable)"]
-        E1["service A"]
-        E2["service B"]
-        E3["service C …"]
-    end
-    DC --> E1
-    DC --> E2
-    DC --> E3
-    BP --> E1
-    BP --> E2
-    BP --> E3
-```
+![Every domain service compiles against the same shared data library and build parent.](/images/blogs/shared-schema-library-across-services/shared-library-v3.svg "Every domain service compiles against the same shared data library and build parent.")
 
 ## What this actually buys
 
@@ -70,15 +52,7 @@ It's easy to read the diagram as a mistake. It isn't, and the benefits are concr
 
 **Coordinated schema changes.** Services that don't upgrade keep running the old model against the new schema. So every migration has to stay compatible with the oldest library version still deployed. In practice that means expand-and-contract: add the column, upgrade every reader, and only then drop or rename the old one.
 
-```mermaid
-%% label: A schema change in the shared library is only finished once the oldest deployed reader has upgraded.
-flowchart LR
-    A["Add a field<br/>(expand)"] --> B["Release new<br/>library version"]
-    B --> C["Services upgrade<br/>on their own schedule"]
-    C --> D{"Oldest deployed<br/>version upgraded?"}
-    D -- "no" --> C
-    D -- "yes" --> E["Remove the old<br/>shape (contract)"]
-```
+![A schema change in the shared library is only finished once the oldest deployed reader has upgraded.](/images/blogs/shared-schema-library-across-services/expand-contract-v3.svg "A schema change in the shared library is only finished once the oldest deployed reader has upgraded.")
 
 **The library becomes a queue.** Any team needing a schema change queues behind every other team's changes to the same library. It becomes the busiest merge target on the platform, and its release cadence gates everyone.
 

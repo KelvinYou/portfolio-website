@@ -44,19 +44,7 @@ Both readings are defensible in isolation. Neither is obviously wrong until you 
 
 A bug report: an account with a configured limit of zero was blocked on one flow and allowed through on another, for what should have been the identical business rule.
 
-```mermaid
-%% label: One rule, three implementations. The same account and amount take different outcomes depending on which path handles it.
-flowchart TD
-    A["Account: limit = 0<br/>Transfer: amount = 1"] --> B["Flow 1"]
-    A --> C["Flow 2"]
-    A --> D["Flow 3"]
-    B --> E["limit > 0 && …<br/>→ allow"]
-    C --> F["amount > limit<br/>→ reject"]
-    D --> G["limit && …<br/>→ allow"]
-    E --> H["money moves"]
-    G --> H
-    F --> I["blocked"]
-```
+![One rule, three implementations. The same account and amount take different outcomes depending on which path handles it.](/images/blogs/three-copies-one-rule-disagreed-on-zero/three-copies-v3.svg "One rule, three implementations. The same account and amount take different outcomes depending on which path handles it.")
 
 Tracing the flows back showed they weren't sharing code at all — each ran its own from-scratch version, and had for long enough that nobody working on one knew the others existed.
 

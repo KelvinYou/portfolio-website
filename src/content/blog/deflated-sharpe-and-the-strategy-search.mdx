@@ -1,5 +1,5 @@
 ---
-title: "Deflated Sharpe: The Backtest Metric That Stops You Fooling Yourself"
+title: "Deflated Sharpe: Price In the Search You Ran"
 date: "2026-08-24"
 description: "A Sharpe from a parameter sweep is an order statistic, not an estimate. How deflated Sharpe and Wilson intervals price in the search you ran."
 tags: ["Statistics", "Backtesting", "Python", "Quant", "Correctness"]
@@ -41,7 +41,7 @@ The direction of the bias also explains why "but I used a holdout" is a partial 
 
 This is a different failure mode from leakage, where the backtest is fed information that did not exist yet. I wrote about that one separately in [the outcome-memory post](/blog/outcome-memory-lookahead-bias) — there the number is contaminated; here the number is clean and the *selection* is the problem. Both produce a metric that is too good, which is why they get confused.
 
-## What deflated Sharpe actually adjusts for
+## What deflated Sharpe adjusts for
 
 Bailey & López de Prado's construction (2014, "The Deflated Sharpe Ratio") builds on the Probabilistic Sharpe Ratio, so it's worth taking them in order.
 
@@ -107,7 +107,7 @@ def test_deflated_sharpe_is_below_undeflated_psr(self):
     self.assertLess(dsr, psr)
 ```
 
-Both tests encode a monotonicity property rather than a value. Pinning the exact float would make them brittle against a change in the approximation; pinning the direction makes them catch the thing that actually matters.
+Both tests encode a monotonicity property rather than a value. Pinning the exact float would make them brittle against a change in the approximation; pinning the direction makes them catch the thing that matters.
 
 ### The denominator is smaller than you think
 
@@ -121,7 +121,9 @@ for start, end in spans:
     total += 1.0 / concurrency if concurrency else 0.0
 ```
 
-A trial concurrent with `c` trials (itself included) contributes `1/c`. It's a per-trial simplification of López de Prado's average-uniqueness weighting — coarser, but it moves the number in the right direction and needs no bar-level data. It also has a documented blind spot: cross-sectional dependence is not captured. Three tech tickers analysed on the same date are close to one bet on one sector, and this counts them as three. So `effective_n` is an **upper bound** on independence, which means every downstream significance figure is the optimistic end of its range. Saying so in the docstring is cheaper than being surprised by it later.
+A trial concurrent with `c` trials (itself included) contributes `1/c`. It's a per-trial simplification of López de Prado's average-uniqueness weighting — coarser, but it moves the number in the right direction and needs no bar-level data. 
+
+It also has a documented blind spot: cross-sectional dependence is not captured. Three tech tickers analysed on the same date are close to one bet on one sector, and this counts them as three. So `effective_n` is an **upper bound** on independence, which means every downstream significance figure is the optimistic end of its range. Saying so in the docstring is cheaper than being surprised by it later.
 
 The whole selection-bias pipeline runs on `effective_n`, not the trade count:
 
@@ -173,15 +175,17 @@ Which turns a line that used to say `hit rate: 64%` into `hit rate: 64% (95% CI 
 
 ## The frozen split is what keeps the correction honest
 
-Here's where I have to be straight about my own numbers, because this is the part that's easy to gloss.
+One limit on my own numbers.
 
 The 30-configuration momentum sweep is protected by a **fixed/frozen split**, not by a DSR figure. Parameters were chosen on 2016–2022 only. The 2023–2026 window was frozen and untouched until a single candidate had been selected. The winner — 20-bar lookback, 20-bar holding — posted a **1.32 Sharpe on that frozen holdout, net of cost**, and at a punitive 30 bps/side, 10 of 12 tickers stayed net-positive.
 
 The DSR machinery in my codebase is wired into a different comparison: the six-strategy portfolio table, where the winner's Sharpe is automatically deflated against the number of candidates scored on the same trials. The parameter sweep doesn't route through it. So what I have on the momentum factor is a structural correction, not a numeric one, and I'm not going to invent a DSR for it.
 
-That distinction matters because the two mechanisms fail differently. A frozen split is binary and brittle: it's airtight until you peek, and there's no partial credit. Once you've looked at the holdout and gone back to tune, you no longer have a holdout — you have a slower, more expensive training set, and no formula can tell you how much of your edge you just spent. DSR is continuous and survives iteration, but only if you count the trials *honestly*, including the ones you ran before you started keeping score. Neither one protects you from the other's failure mode. The split is why my 1.32 means something; the absence of a DSR on it is why I won't call it durable alpha.
+That distinction matters because the two mechanisms fail differently. A frozen split is binary and brittle: it's airtight until you peek, and there's no partial credit. Once you've looked at the holdout and gone back to tune, you no longer have a holdout — you have a slower, more expensive training set, and no formula can tell you how much of your edge you just spent. DSR is continuous and survives iteration, but only if you count the trials *honestly*, including the ones you ran before you started keeping score. 
 
-And the conclusion the sweep actually supports is deflationary anyway: **the factor still lagged buy-and-hold** over the full out-of-sample window. Sharpe 1.32 net of cost, 10/12 tickers positive under stress, and it lost to doing nothing. If the write-up had stopped at the Sharpe, that sentence would never have been written — which is the whole argument for the discipline, made better than any formula makes it.
+Neither one protects you from the other's failure mode. The split is why my 1.32 means something; the absence of a DSR on it is why I won't call it durable alpha.
+
+And the conclusion the sweep supports is deflationary anyway: **the factor still lagged buy-and-hold** over the full out-of-sample window. Sharpe 1.32 net of cost, 10/12 tickers positive under stress, and it lost to doing nothing. If the write-up had stopped at the Sharpe, that sentence would never have been written — which is the whole argument for the discipline, made better than any formula makes it.
 
 The stack, for anyone who wants to poke at it: Python with Pydantic models throughout, FastAPI for the control plane, the Claude Agent SDK and MCP for the analyst layer. The stats module is written from scratch with no scipy — the whole point is honest behaviour in the small-sample regime, which rules out the normal approximations a lightweight dependency would buy. An exact Student-t tail is about 40 lines. scipy is about 30MB. Full code: [github.com/KelvinYou/ai-stock-analysis](https://github.com/KelvinYou/ai-stock-analysis).
 

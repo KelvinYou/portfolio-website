@@ -38,22 +38,7 @@ That last row is the whole bug. By the time the callback runs, both causes look 
 
 ## What actually broke it
 
-```mermaid
-%% label: A cache eviction produces the same downstream signal as authentication, so the invalidation fires against the session that caused it.
-sequenceDiagram
-    participant U as User<br/>(one valid session)
-    participant App as App
-    participant Cache as Session cache
-    participant Inv as Invalidation feature
-    U->>App: normal request
-    App->>Cache: read session mapping
-    Note over Cache: entry evicted earlier<br/>(memory pressure)
-    Cache->>Cache: recompute mapping
-    Cache-->>Inv: "mapping rebuilt"
-    Inv->>Inv: reads this as a new login
-    Inv--xU: invalidate "older" sessions
-    Note over U: logged out, no new login anywhere
-```
+![A user with one valid session makes a request. The session cache entry was evicted and gets recomputed. The invalidation feature reads the rebuild as a new login and logs the user out.](/images/blogs/cache-rebuild-looked-like-a-login/flow-v3.svg "A cache eviction produces the same downstream signal as authentication, so the invalidation fires against the only session.")
 
 The feature did exactly what it was designed to do — kick out the old session. There was no old session. There was one session, and the system invalidated it against itself.
 
@@ -70,14 +55,7 @@ onAuthEpochAdvanced(accountId, (epoch) => {
 
 Cache rebuilds can now happen as often as memory pressure demands without touching session validity at all.
 
-```mermaid
-%% label: Cache lifecycle and authentication become separate signals; only one of them reaches the invalidation feature.
-flowchart LR
-    A["Real login"] --> B["auth epoch++"]
-    C["Eviction /<br/>expiry /<br/>memory pressure"] --> D["mapping rebuild"]
-    B --> E["invalidate older<br/>sessions"]
-    D --> F["no effect on<br/>session validity"]
-```
+![Cache lifecycle and authentication become separate signals; only one of them reaches the invalidation feature.](/images/blogs/cache-rebuild-looked-like-a-login/cache-signals-v3.svg "Cache lifecycle and authentication become separate signals; only one of them reaches the invalidation feature.")
 
 ## The transferable part
 

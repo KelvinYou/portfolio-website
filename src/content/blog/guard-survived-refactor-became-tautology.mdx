@@ -36,21 +36,7 @@ const candidates = await service.listUnclaimed(accountId);
 
 `listUnclaimed` was a perfectly reasonable API for the new service's own purposes. But `r.claimed` is now `false` for every element it returns, so `alreadyClaimed` is `false` by construction.
 
-```mermaid
-%% label: The predicate is unchanged; the set it runs against no longer contains the case it tests for.
-flowchart TD
-    subgraph before["Before the migration"]
-        A["findAllForAccount()"] --> B["claimed + unclaimed"]
-        B --> C{"any claimed?"}
-        C -- yes --> D["block"]
-        C -- no --> E["proceed"]
-    end
-    subgraph after["After the migration"]
-        F["listUnclaimed()"] --> G["unclaimed only"]
-        G --> H{"any claimed?"}
-        H -- "always no" --> I["always proceed"]
-    end
-```
+![The predicate is unchanged; the set it runs against no longer contains the case it tests for.](/images/blogs/guard-survived-refactor-became-tautology/guard-tautology-v3.svg "The predicate is unchanged; the set it runs against no longer contains the case it tests for.")
 
 The guard didn't start returning *wrong* answers. It started returning the *same* answer, always.
 

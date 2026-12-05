@@ -26,16 +26,7 @@ It correctly gated a module's data, for a caller who was, at the time, always co
 
 Reusing the endpoint was the reasonable choice. It existed, it worked, it returned the right shape.
 
-```mermaid
-%% label: The endpoint's permission check still names the original module, so the second caller's users are judged on a scope unrelated to what they're doing.
-flowchart TD
-    A["Case review UI"] --> C["GET /customers/:id/profile"]
-    B["Onboarding workflow<br/>(added later)"] --> C
-    C --> D{"has CASE_REVIEW<br/>permission?"}
-    D -- yes --> E["200 + profile"]
-    D -- no --> F["403"]
-    F --> G["frontend catch{}<br/>→ empty section"]
-```
+![The endpoint's permission check still names the original module, so the second caller's users are judged on a scope unrelated to what they're doing.](/images/blogs/permission-scope-trap-for-a-later-caller/permission-scope-v3.svg "The endpoint's permission check still names the original module, so the second caller's users are judged on a scope unrelated to what they're doing.")
 
 | | Original caller | Later caller |
 | :--- | :--- | :--- |
