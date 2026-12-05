@@ -50,17 +50,7 @@ const isTerminal = status === CaseStatus.ARCHIVED;
 
 `CaseStatus.ARCHIVED` still exists after the merge, so TypeScript is satisfied. But keeping our side made it `5`, while the backend sends `4` for archived and `5` for suspended. So `isTerminal` is now false for every archived record and true for every suspended one. That is worse than always-false: the check is wrong in both directions, and each wrong answer still looks plausible on its own.
 
-```mermaid
-%% label: The conflict resolution changes a value in one file; a boolean in an untouched file now answers for the wrong status.
-flowchart TD
-    A["Merge conflict<br/>in shared enum"] --> B["Keep our side,<br/>discard theirs"]
-    B --> C["Compiler: OK<br/>(the key still exists)"]
-    B --> D["ARCHIVED = 5 locally,<br/>backend sends 4"]
-    D --> E["isTerminal: false for archived,<br/>true for suspended"]
-    C --> F["Merged and deployed"]
-    E --> G["Feature fires on<br/>the wrong records"]
-    F --> G
-```
+![The conflict resolution changes a value in one file; a boolean in an untouched file now answers for the wrong status.](/images/blogs/merge-conflict-enum-keys-runtime-break/enum-merge-v3.svg "The conflict resolution changes a value in one file; a boolean in an untouched file now answers for the wrong status.")
 
 No exception, no log line, no test failure. The feature behind that boolean skipped the records it was meant for and ran on ones it wasn't, and nothing about the deployment looked wrong.
 

@@ -46,36 +46,13 @@ The CAS is easy. What took a fix was where it sits relative to everything else.
 
 The original order was: lock first, then validate.
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant S as Submit handler
-    participant DB as Database
-    C->>S: submit(batchId)
-    S->>DB: CAS DRAFT → PENDING_APPROVAL
-    DB-->>S: ok, locked
-    S->>S: validate recipients, balance, wallets…
-    S--xC: validation failed
-    Note over DB: status already advanced
-```
+![A client submits a batch. The handler takes the compare-and-set lock first and the status advances to pending approval. Validation then fails and the client is rejected, but the batch has already moved past draft.](/images/blogs/cas-instead-of-idempotency-key/order-v3.svg "Lock first, validate second: a failed check leaves the batch advanced and uneditable.")
 
 The failure mode: a validation error leaves the batch advanced past `DRAFT`. It is no longer editable, no longer submittable, and no longer in a state the user can reason about. Whether it recovers depends entirely on whether the surrounding transaction rolls back — which is a fragile thing to make correctness depend on, especially once any step in the handler talks to something that isn't the database.
 
 The fix is to move every read-only check ahead of the CAS:
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant S as Submit handler
-    participant DB as Database
-    C->>S: submit(batchId)
-    S->>S: validate recipients, balance, wallets…
-    S--xC: validation failed (no side effects)
-    C->>S: submit(batchId) again
-    S->>S: validations pass
-    S->>DB: CAS DRAFT → PENDING_APPROVAL
-    DB-->>S: ok, locked
-```
+![The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.](/images/blogs/cas-instead-of-idempotency-key/cas-submit-v3.svg "The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.")
 
 Now a rejected submit leaves the draft exactly as it was, regardless of transaction semantics. The batch stays editable, the user fixes the flagged row, they submit again.
 

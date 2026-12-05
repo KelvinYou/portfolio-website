@@ -20,20 +20,7 @@ The domain: transaction-monitoring alerts get grouped into cases. A **maker** in
 
 Four statuses, and the transitions between them are almost all conditional.
 
-```mermaid
-%% label: Case statuses and transitions, including the RFI pause and the checker's backward return edge.
-stateDiagram-v2
-    [*] --> PendingMaker: alerts grouped into a case
-    PendingMaker --> PendingRFI: request info
-    PendingMaker --> Closed: close (single-approval path)
-    PendingMaker --> PendingChecker: close/escalate (dual-approval path)
-    PendingRFI --> Closed: close (maker phase)
-    PendingRFI --> PendingChecker: escalate (maker phase)
-    PendingChecker --> PendingRFI: request info
-    PendingChecker --> PendingMaker: return
-    PendingChecker --> Closed: close / escalate / suspend
-    Closed --> [*]
-```
+![Case statuses and transitions, including the RFI pause and the checker's backward return edge.](/images/blogs/maker-checker-state-machine/states-v3.svg "Case statuses and transitions, including the RFI pause and the checker's backward return edge.")
 
 Two things in that diagram are doing more work than they look like they are.
 

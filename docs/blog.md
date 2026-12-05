@@ -77,3 +77,12 @@ Interaction references: [NN/g mobile carousels](https://www.nngroup.com/articles
 and [PhotoSwipe zoom](https://photoswipe.com/adjusting-zoom-level/).
 The thumbnail research is from ecommerce; applying it to article discovery is a
 design judgment, not a claim of measured blog engagement improvement.
+
+## Figures and review
+
+Review criteria live in the `blog-expert` skill (`.claude/skills/blog-expert/SKILL.md`, dimensions A–F); this section records only the figure rules the site itself depends on.
+
+- A figure shows a sequence, structure or comparison; it is not decoration. One idea per figure, stated again in the prose.
+- Process and architecture figures are rendered from a spec by the diagram kit in the owner's personal-os repository (`scripts/diagram/`), in the article format: 1000 px canvas, one-line node captions, readable at the ~640 px article column. Detail stays in the prose.
+- Files live in `public/images/blogs/<slug>/`. Use a GIF only where order matters and keep it under about 400 KB; otherwise use a static `.webp` or `.png`. Next serves animated GIFs unoptimized.
+- Every figure has alt text that says what it shows and a title caption (`![alt](src "caption")`). Check it in light and dark mode, since raster images are dimmed in dark mode.

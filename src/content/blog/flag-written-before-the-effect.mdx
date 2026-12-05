@@ -25,23 +25,7 @@ Read quickly, those two lines look like they belong in either order. They don't.
 
 The grant could legitimately decline — not from an error, but from a real business rule: no eligible offer tier existed for that entity at that moment. A decline is a valid outcome, not a bug. The bug was entirely in what happened *around* the decline.
 
-```mermaid
-%% label: The flag is written before the outcome is known, so a legitimate decline is recorded as a completed reward.
-sequenceDiagram
-    participant U as Eligible user
-    participant S as Reward service
-    participant DB as User record
-    U->>S: qualifying action
-    S->>DB: set rewarded = true
-    DB-->>S: ok
-    S->>S: grantReward() → no eligible tier
-    Note over S: declines, returns normally
-    Note over DB: rewarded = true, nothing paid
-    U->>S: qualifies again (tier now exists)
-    S->>DB: read rewarded
-    DB-->>S: true
-    S--xU: skipped, "already rewarded"
-```
+![A user qualifies and the service sets the rewarded flag before granting. The grant declines because no tier exists, so nothing is paid. When the user qualifies again, the flag makes the service skip them.](/images/blogs/flag-written-before-the-effect/flow-v3.svg "The flag is written before the outcome is known, so a legitimate decline is recorded as a completed reward.")
 
 Nothing downstream could tell the difference between "rewarded and paid" and "marked rewarded, paid nothing." Both look identical in the data.
 
@@ -74,16 +58,7 @@ if (result.granted) {
 
 **Generalise the trigger**, so the flag fires off whichever of the two required facts lands second, rather than being written speculatively ahead of either:
 
-```mermaid
-%% label: The completion flag is derived from both facts being present, not written ahead of them.
-flowchart LR
-    A["Fact 1 arrives"] --> C{"Both facts<br/>present?"}
-    B["Fact 2 arrives"] --> C
-    C -- no --> D["wait<br/>(still retryable)"]
-    C -- yes --> E["attempt grant"]
-    E -- granted --> F["write flag"]
-    E -- declined --> D
-```
+![The completion flag is derived from both facts being present, not written ahead of them.](/images/blogs/flag-written-before-the-effect/grant-flag-v3.svg "The completion flag is derived from both facts being present, not written ahead of them.")
 
 The two facts could arrive in either sequence depending on the caller, so keying off "whichever lands second" closes the same class of bug for the other ordering too.
 

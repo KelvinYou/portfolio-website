@@ -25,21 +25,7 @@ For a transfer, that's backwards in one specific case: the first successful atte
 
 ## The failure this avoids
 
-```mermaid
-%% label: The retry is judged against state the first attempt already changed, so a successful transfer reports as ineligible.
-sequenceDiagram
-    participant C as Client
-    participant S as Transfer service
-    participant DB as Ledger
-    C->>S: transfer(ref-42, 100)
-    S->>DB: settle
-    DB-->>S: ok, balance 100 → 0
-    S--xC: response lost (timeout)
-    C->>S: retry transfer(ref-42, 100)
-    S->>DB: read CURRENT balance = 0
-    S--xC: rejected: INSUFFICIENT_FUNDS
-    Note over C: money already moved,<br/>caller told it failed
-```
+![A client sends transfer ref-42 and the service settles it, moving the ledger balance from 100 to 0. The response is lost, so the client retries. The service judges the retry against the current balance of 0 and rejects it, although the money already moved.](/images/blogs/idempotency-check-against-the-wrong-clock/retry-v3.svg "The retry is judged against state the first attempt already changed, so a successful transfer reports as ineligible.")
 
 Rejecting the retry as ineligible is worse than either accepting it or correctly deduplicating it: it tells the caller something failed when in fact their money already moved.
 
@@ -70,22 +56,7 @@ Current state is still used for the actual transfer logic. It's just no longer p
 
 A related fix: the exclusivity lock preventing two concurrent attempts must be held from before the transactional boundary through the entire resolve-and-settle sequence — not released after the dedup check and re-acquired later.
 
-```mermaid
-%% label: A lock covering only the dedup check leaves a window where two retries both pass before either commits.
-flowchart TD
-    subgraph bad["Lock covers only the check"]
-        A1["acquire"] --> B1["dedup check"]
-        B1 --> C1["release"]
-        C1 --> D1["resolve + settle"]
-        D1 --> E1["two retries can<br/>both reach settle"]
-    end
-    subgraph good["Lock spans the critical section"]
-        A2["acquire"] --> B2["dedup check"]
-        B2 --> C2["resolve + settle"]
-        C2 --> D2["commit"]
-        D2 --> E2["release"]
-    end
-```
+![A lock covering only the dedup check leaves a window where two retries both pass before either commits.](/images/blogs/idempotency-check-against-the-wrong-clock/lock-window-v3.svg "A lock covering only the dedup check leaves a window where two retries both pass before either commits.")
 
 ## The transferable part
 

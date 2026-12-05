@@ -14,20 +14,7 @@ author: "Kelvin You"
 
 This isn't the concurrency bug people picture when they hear "race condition." No thread interleaved mid-instruction, nothing needed to happen within microseconds of anything else. It only needed two things to happen out of order at the granularity of ordinary request handling.
 
-```mermaid
-%% label: Two unrelated flows, one wide row. B's full-row save writes back the copy it read before A's update landed.
-sequenceDiagram
-    participant A as Flow A<br/>(owns status)
-    participant DB as Account row
-    participant B as Flow B<br/>(owns timestamp)
-    B->>DB: SELECT * (status = PENDING)
-    DB-->>B: full row snapshot
-    A->>DB: UPDATE status = VERIFIED
-    Note over DB: status is now correct
-    B->>B: row.lastSeenAt = now()
-    B->>DB: UPDATE * (status = PENDING)
-    Note over DB: status silently reverted
-```
+![Flow B reads the account row with status pending. Flow A sets the status to verified. Flow B then saves the whole row back, writing the stale pending status over the verified one.](/images/blogs/read-mutate-write-back-reverted-update/race-v3.svg "Flow B's full-row save writes back the status it read before Flow A's update landed.")
 
 Nothing in that sequence is fast. Flow B's read and its write can be seconds apart — the window is however long the handler takes, not a scheduler quantum.
 
@@ -75,15 +62,7 @@ await repo.updateLastSeenAt(accountId, Date.now());
 
 That closes the specific bug without touching every other flow. The more general fix — optimistic locking with a version column checked on every full-row write — was noted as the right call if more flows end up needing whole-row semantics:
 
-```mermaid
-%% label: The general fix. A version check turns a silent revert into a loud, retryable conflict.
-flowchart LR
-    A["read row<br/>+ version"] --> B["mutate<br/>in memory"]
-    B --> C{"UPDATE … WHERE<br/>version = read_version"}
-    C -- "0 rows" --> D["conflict:<br/>re-read and retry"]
-    C -- "1 row" --> E["committed"]
-    D --> A
-```
+![The general fix. A version check turns a silent revert into a loud, retryable conflict.](/images/blogs/read-mutate-write-back-reverted-update/version-check-v3.svg "The general fix. A version check turns a silent revert into a loud, retryable conflict.")
 
 It wasn't needed here once the actual culprit turned out to be a handler doing more work than it had any reason to.
 

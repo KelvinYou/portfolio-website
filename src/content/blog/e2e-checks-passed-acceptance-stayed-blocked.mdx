@@ -18,6 +18,8 @@ The difficult part of using AI on complex code is deciding whether the result im
 
 That is the problem I want E2E to help with. The starting point is a specific user journey and an expectation that can be checked independently of the code that was just written.
 
+![Before a run, the requirement comes from the PRD, a case list is registered and required checks are kept outside the script. After the run, current-attempt evidence feeds a report of Pass, Blocked and Failed. The claim stays Blocked while any required check is unobserved, and is accepted only when every check was observed.](/images/blogs/e2e-checks-passed-acceptance-stayed-blocked/flow-v3.svg "A passing script is one observation. The acceptance claim waits for every required check, and a report can mix Pass, Blocked and Failed.")
+
 ## The expected behavior needs an independent source
 
 Suppose a PRD specifies a status field, its allowed values and the label shown to the user. The implementation reads another field or applies a different display rule. If the AI writes its test by reading that implementation, it can assert the wrong label perfectly.

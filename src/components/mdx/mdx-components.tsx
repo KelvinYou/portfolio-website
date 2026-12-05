@@ -4,6 +4,7 @@ import { CodeBlock, InlineCode } from "./code-block";
 import { Gallery } from "@/components/gallery";
 import { ArticleCarousel } from "./article-carousel";
 import { ArticleFigure, FIGURE_MEDIA_CLASS } from "./article-figure";
+import { InlineSvg } from "./inline-svg";
 
 /**
  * Long-form styling for post bodies.
@@ -29,6 +30,15 @@ import { ArticleFigure, FIGURE_MEDIA_CLASS } from "./article-figure";
 // `![alt](src "caption")`: alt stays the accessible description; the optional
 // markdown title becomes the visible caption.
 function MdxImg(props: React.ComponentPropsWithoutRef<"img">) {
+  const src = (props.src as string) || "";
+  if (src.endsWith(".svg") && src.startsWith("/")) {
+    // Baked diagram SVGs are inlined (selectable text, animation, light/dark).
+    return (
+      <ArticleFigure caption={props.title}>
+        <InlineSvg src={src} alt={props.alt || ""} />
+      </ArticleFigure>
+    );
+  }
   return (
     <ArticleFigure caption={props.title}>
       <Image

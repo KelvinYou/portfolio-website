@@ -1,7 +1,7 @@
 ---
-title: "Every Boundary Leaked: A Year of Micro-Frontends on an Analytics Platform"
+title: "Every Boundary Leaked: A Year of Micro-Frontends"
 date: "2024-06-04"
-description: "A year building self-serve analytics dashboards for a large games publisher. Every serious bug came from the same mistake: trusting a boundary — a style sandbox, the main thread, a cross-border network, a translated word — to be stronger than it was."
+description: "Every serious bug came from one mistake: trusting a boundary — a style sandbox, the main thread, a cross-border network, a translated word — to be stronger than it was."
 tags: ["Micro-frontends", "React", "TypeScript", "Performance", "System Design"]
 image: "/images/blogs/micro-frontend-boundaries-that-leaked/hero-v2.webp"
 author: "Kelvin You"
@@ -30,31 +30,31 @@ Nobody shipped "the app." Teams shipped sub-apps, and the shell composed them in
 
 ## Boundary 1: the sandbox is a convention, not a wall
 
-A micro-frontend shell promises isolation. What it actually gives you depends on which isolation you asked for, and the default is the weak one.
+A micro-frontend shell promises isolation. What it gives you depends on which isolation you asked for, and the default is the weak one.
 
 qiankun's default style handling scopes a sub-app's stylesheets while it is mounted and rips them out on unmount. That is not the same as isolation. Two sub-apps mounted at once still share one `document`, one cascade, and — critically — one copy of the Ant Design theme, whose class names are global by design. A sub-app raising a modal's `z-index` raises everybody's. A team overriding `.ant-table-cell` padding to fit their layout changes a table three sub-apps away.
 
-![Two simultaneously mounted apps share one document. A global .ant-table-cell padding rule reaches the tables in both apps despite their separate component trees.](/images/blogs/micro-frontend-boundaries-that-leaked/shared-cascade.webp)
+![Two simultaneously mounted apps share one document. A global .ant-table-cell padding rule reaches the tables in both apps despite their separate component trees.](/images/blogs/micro-frontend-boundaries-that-leaked/shared-cascade-v3.svg "A global .ant-table-cell rule reaches the tables in both mounted apps.")
 
 *Conceptual example: the same global selector reaches both tables. The 16px value illustrates the mechanism; it is not a recovered production setting.*
 
 Real isolation means opting into `strictStyleIsolation` (shadow DOM) or `experimentalStyleIsolation` (runtime selector prefixing), and both cost you something. Shadow DOM breaks any library that portals into `document.body` — which Ant Design's modals, dropdowns and tooltips all do. Selector prefixing handles that but doesn't touch styles injected at runtime.
 
-There is no setting that means "isolated, free." What I actually learned here is smaller and more useful than the config flag: **in a shared runtime, a global selector is an API you didn't document.** Once I started reading `.ant-table-cell` as a public interface rather than an implementation detail, the class of bug stopped surprising me.
+There is no setting that means "isolated, free." What I learned here is smaller and more useful than the config flag: **in a shared runtime, a global selector is an API you didn't document.** Once I started reading `.ant-table-cell` as a public interface rather than an implementation detail, the class of bug stopped surprising me.
 
 ## Boundary 2: the main thread doesn't care whose code it is
 
 The dashboards let users pull real result sets — the pathological case being a table past 100,000 rows. Rendering that is the easy half. Infinite scroll only mounts the rows you have scrolled to, though it keeps every one of them mounted after that. Windowing (virtualization) goes further and caps the DOM at the rows on screen.
 
-The half that actually hurt was everything *before* render. Parsing the response, reshaping it for the grid, running the filter — all of it synchronous, all of it on the one thread that also owns scrolling. Cap the mounted rows as tightly as you like and the list still freezes every time someone types in the filter box.
+The half that hurt was everything *before* render. Parsing the response, reshaping it for the grid, running the filter — all of it synchronous, all of it on the one thread that also owns scrolling. Cap the mounted rows as tightly as you like and the list still freezes every time someone types in the filter box.
 
 So the fix came in three parts, and the order matters:
 
-1. **Profile first.** The React DevTools flame chart tells you which components re-render; the Performance panel tells you what actually blocked the frame. They disagree more often than you'd expect, and the second one is the one users feel.
+1. **Profile first.** The React DevTools flame chart tells you which components re-render; the Performance panel tells you what blocked the frame. They disagree more often than you'd expect, and the second one is the one users feel.
 2. **Move the work off the thread.** Parsing and reshaping went to a Web Worker, so the main thread stays free to take input while that work runs. The move isn't free: `postMessage` copies its payload with structured clone, and copying 100,000 reshaped rows back is its own main-thread cost. Send back only what the grid needs, or transfer an `ArrayBuffer` instead of copying it.
 3. **Memoize last.** `useMemo` and `useCallback` on the heavy visualization components — genuinely useful, and genuinely the smallest of the three. Memoization stops you redoing work; it never makes the work cheap.
 
-![Infinite scroll limits how many rows are mounted, but parsing, reshaping and filtering on the main thread still make input wait. Moving parsing and reshaping to a Worker leaves the main thread free to respond while that work runs.](/images/blogs/micro-frontend-boundaries-that-leaked/thread-work.webp)
+![Infinite scroll limits how many rows are mounted, but parsing, reshaping and filtering on the main thread still make input wait. Moving parsing and reshaping to a Worker leaves the main thread free to respond while that work runs.](/images/blogs/micro-frontend-boundaries-that-leaked/thread-work-v3.svg "Moving parsing and reshaping to a Worker leaves the main thread free to respond.")
 
 *Conceptual allocation of work, not a measured timeline. Only parsing and reshaping move to the Worker.*
 
@@ -85,6 +85,6 @@ Two things.
 
 **Read the system, not the file.** The instinct from university is to find the file with the bug in it. In a composed runtime the bug is usually in the space *between* two files that were each written correctly.
 
-**Find out where the boundary actually is before you trust it.** Not what the docs promise — what the config you're running actually enables. Style isolation, thread isolation, network reachability, shared vocabulary: in every case I was defended by something weaker than I assumed, and finding that out took ten minutes I kept not spending.
+**Find out where the boundary is before you trust it.** Not what the docs promise — what the config you're running enables. Style isolation, thread isolation, network reachability, shared vocabulary: in every case I was defended by something weaker than I assumed, and finding that out took ten minutes I kept not spending.
 
 The composed-runtime lesson is the one that transferred. I've since worked in stacks with no qiankun anywhere in them and hit the exact same shape of bug — two things sharing a namespace that each believed they owned.

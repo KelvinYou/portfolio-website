@@ -37,15 +37,7 @@ Both are, at the data layer, an absence of an *enabled* row. To the business the
 
 Once that distinction doesn't exist in the returned value, no amount of care in the calling code can recover it. The information is already gone by the time the fallback runs.
 
-```mermaid
-%% label: Two states with opposite intent collapse into one return value, and the fallback treats them identically.
-flowchart TD
-    A["Lookup config<br/>for tenant"] --> B["WHERE enabled = true"]
-    B -- "no row: never configured" --> C["null"]
-    B -- "row exists, enabled = false" --> C
-    C --> D["fallback:<br/>inherit shared defaults"]
-    D --> E["customer keeps<br/>working normally"]
-```
+![Two states with opposite intent collapse into one return value, and the fallback treats them identically.](/images/blogs/never-configured-vs-disabled-same-fallback/fallback-collapse-v3.svg "Two states with opposite intent collapse into one return value, and the fallback treats them identically.")
 
 ## What it looked like operationally
 
@@ -65,15 +57,7 @@ if (row.enabled === false) return DENY;        // explicit, authoritative
 return row;
 ```
 
-```mermaid
-%% label: An explicit disabled state now short-circuits before the fallback can be reached.
-flowchart LR
-    A["Lookup"] --> B{"Row exists?"}
-    B -- no --> C["shared defaults"]
-    B -- yes --> D{"enabled?"}
-    D -- yes --> E["use tenant config"]
-    D -- no --> F["DENY<br/>(no fallback)"]
-```
+![An explicit disabled state now short-circuits before the fallback can be reached.](/images/blogs/never-configured-vs-disabled-same-fallback/fallback-fixed-v3.svg "An explicit disabled state now short-circuits before the fallback can be reached.")
 
 The rule that came out of it: **no fallback once a lookup resolves to a value that means something on its own.** A fallback is for the absence of a decision, never for a decision you'd rather not honour.
 
