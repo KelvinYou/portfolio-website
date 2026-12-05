@@ -30,7 +30,7 @@ Every push or merge to `main` that passes CI is tagged and released automaticall
 - Tag: the UTC release date, `vYYYY.MM.DD`; a later release that day gets `vYYYY.MM.DD.2`, `.3`, …
 - GitHub Release title: `YYYY-MM-DD · <newest feat commit in the release>`, or the head commit (the pull request title for a merge commit) when there is none.
 - Notes: the non-merge commits since the previous `v*` tag.
-- Skipped when the commit is already tagged, or when the head commit message contains `[skip release]`.
+- Skipped when the commit is already tagged, or when a line of the head commit message is exactly `[skip release]`.
 
 `DRY_RUN=1 scripts/release-tag.sh` prints the tag, title and notes the next release would get. Do not create `v*` tags by hand; a manual tag on the head commit makes the job skip that release.
 

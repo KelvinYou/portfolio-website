@@ -6,15 +6,15 @@
 #   DRY_RUN=1 scripts/release-tag.sh   # print the tag, title and notes only
 #
 # Tag: vYYYY.MM.DD, then vYYYY.MM.DD.2, .3 ... for later releases that day.
-# Skipped when nothing is new since the previous release tag, or when the head
-# commit message contains "[skip release]".
+# Skipped when HEAD already carries a release tag, or when a line of the head
+# commit message is exactly "[skip release]" (a mention inside prose does not count).
 set -euo pipefail
 
 if [ -n "$(git tag --points-at HEAD --list 'v[0-9]*')" ]; then
   echo "HEAD is already released as $(git tag --points-at HEAD --list 'v[0-9]*' | head -1)"
   exit 0
 fi
-if git log -1 --format=%B | grep -qF '[skip release]'; then
+if git log -1 --format=%B | grep -qxF '[skip release]'; then
   echo "Head commit asks to skip the release"
   exit 0
 fi
