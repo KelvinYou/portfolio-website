@@ -81,7 +81,7 @@ export const experiences: Experience[] = [
     responsibilities: [
       "Built and owned the shared React component library (TypeScript, Storybook) behind LessenPro's screens.",
       "Replaced refetchQueries with Apollo cache.modify writes, so new tickets skip a full list refetch.",
-      "Rebuilt the vendor app mobile-first with the design and backend teams.",
+      "Built the vendor lead flow: accepting jobs, file uploads, and a gallery that previews images, video and PDFs the same way on Chrome and Safari.",
     ],
     skills: [
       "React",
