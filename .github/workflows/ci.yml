@@ -60,3 +60,26 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  # Every push to main that passes the checks above becomes a dated release
+  # (vYYYY.MM.DD, .2 for a second one that day). Rules: docs/release.md.
+  release:
+    name: Tag release
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          scripts/release-tag.sh
