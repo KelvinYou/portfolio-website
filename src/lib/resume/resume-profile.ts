@@ -61,9 +61,9 @@ const orderSkillGroups = (labels: readonly string[]) =>
 // repos with no users behind them, so neither says "production".
 const projectDescriptions: Record<string, string> = {
   "Multi-Agent Stock Analysis":
-    "Hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff: 93% hit@5 on a 30-query eval. Feeds a four-desk multi-agent pipeline on the Claude Agent SDK with per-desk MCP tool servers, an adversarial debate stage, and walk-forward backtests against buy-and-hold.",
+    "Hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff: 93% hit@5 on a 30-query eval. Feeds a four-desk multi-agent pipeline on the Claude Agent SDK with per-desk MCP tool servers, an adversarial debate stage, and walk-forward backtests against buy-and-hold, which it has not beaten after costs.",
   "Personal-OS":
-    "Personal agent system with 12 Claude Code skills on a weekly cadence: MCP integrations, guardrail rules the model cannot override, and an audit agent that reviews the other agents' advice.",
+    "Personal agent system with 12 Claude Code skills. Each session becomes an eval record with scripted signals; the judgement fields stay empty until a human or a separate audit agent fills them, so no model grades itself.",
   // Frontend variant only. The old "95+ Lighthouse" figure had no recorded
   // source, so it is gone rather than restated.
   "Personal Website":
@@ -97,10 +97,10 @@ const variants: Record<ResumeVariant, VariantConfig> = {
     dtcpayBullets: [
       "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",
       "Built booth credentials and a row-locked, retrying prize-delivery queue (Kotlin + Spring Boot) for a festival lucky draw: 3 days live, ~1,400 scans, 628 prize bundles.",
-      "Built most of the bulk-payment flow in React, plus Kotlin cent-exact cross-currency splits and a duplicate-submit guard; no batch total mismatch since release.",
-      "Cut the frontend CI build from 6 to 2.5 minutes by dropping unneeded bundles and parallelising steps.",
+      "Built most of the bulk-payment flow in React, plus Kotlin cent-exact cross-currency splits; no batch total mismatch since release. Submits reuse an idempotency key only when no response came back, so timeout retries are safe.",
+      "Built the compliance team's KYT/AML alert and case screens: maker-checker decisions gated by role and review phase, with a notes-and-files timeline.",
       "Built fail-closed PII masking across 7 payment surfaces: names stay masked unless the backend marks them corporate.",
-      "Set up in-repo ADRs, memory and rules that Claude Code reads every session, so agent-written changes follow the same contracts.",
+      "Made agent-written code reviewable: in-repo ADRs and rules Claude Code loads every session, plus checks that block a change until tests pass.",
     ],
     dtcpayTitleSuffix: " (Full-stack scope)",
     skillGroupOrder: [
