@@ -212,5 +212,12 @@ export function searchProfile(query: string, limit = 8): SearchHit[] {
     .filter((h) => h.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, Math.min(Math.max(limit, 1), MAX_RESULTS))
-    .map(({ score: _score, ...hit }) => hit);
+    .map(
+      (h): SearchHit => ({
+        kind: h.kind,
+        id: h.id,
+        title: h.title,
+        snippet: h.snippet,
+      }),
+    );
 }
