@@ -10,10 +10,11 @@ const withBundleAnalyzerConfig = withBundleAnalyzer({
 
 const nextConfig: NextConfig = {
   turbopack: {},
-  // The chat route reads blog frontmatter from disk at runtime to ground its
-  // answers; make sure the posts ship inside that function.
+  // The chat and MCP routes read blog frontmatter from disk at runtime; make
+  // sure the posts ship inside those functions.
   outputFileTracingIncludes: {
     "/api/chat": ["./src/content/blog/**/*.mdx"],
+    "/api/mcp": ["./src/content/blog/**/*.mdx"],
   },
   // Renamed blog slugs: keep old links working.
   async redirects() {
