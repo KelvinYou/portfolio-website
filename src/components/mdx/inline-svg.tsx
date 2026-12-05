@@ -14,7 +14,10 @@ export async function InlineSvg({ src, alt }: { src: string; alt: string }) {
   const file = path.resolve(root, `.${src}`);
   if (!file.startsWith(root + path.sep)) return null; // never read outside public/
   const raw = (await readFile(file, "utf8")).replace(/^<\?xml[^>]*>\s*/, "");
-  const label = alt.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const label = alt
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/"/g, "&quot;");
   const markup = raw.replace(/^<svg /, `<svg aria-label="${label}" `);
   return (
     <div
