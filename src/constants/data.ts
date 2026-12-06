@@ -561,6 +561,7 @@ export const projects: Project[] = [
       "Prompt-injection Tests",
       "GitHub Actions",
     ],
+    blogSlugs: ["the-code-under-test-found-the-bug-in-its-golden-set"],
   },
   {
     id: "travel-guide",
