@@ -533,6 +533,36 @@ export const projects: Project[] = [
     blogSlugs: ["why-i-wont-put-agentic-ai-on-my-resume"],
   },
   {
+    id: "recon-assistant",
+    title: "Reconciliation Assistant",
+    kind: "system",
+    pitch:
+      "Code decides every match. The model only explains, with line citations.",
+    claim:
+      "Bank-to-ledger reconciliation where code owns every money decision — fees, splits, FX within tolerance, installment rounding — and a model only explains each match or exception, citing line IDs. Fifteen golden cases came before the matcher, and the matcher then exposed two cases contradicting a third; the fix went to the cases, not the code.",
+    // Source: KelvinYou/recon-assistant evals/reports/2026-12-06-template.md and
+    // its CI job. The set is self-written and the passing explainer is the
+    // template baseline; the Claude explainer has no recorded run yet, so no
+    // model number belongs here until its report exists.
+    outcome: [
+      {
+        value: "15/15",
+        label:
+          "self-written golden cases pass in CI: exact decisions, plus citation and forbidden-phrase checks on each explanation",
+      },
+    ],
+    links: { repo: "https://github.com/KelvinYou/recon-assistant" },
+    access: "public",
+    year: 2026,
+    techStacks: [
+      "Python",
+      "Evals",
+      "Claude API",
+      "Prompt-injection Tests",
+      "GitHub Actions",
+    ],
+  },
+  {
     id: "travel-guide",
     title: "Travel Guide",
     kind: "coursework",
