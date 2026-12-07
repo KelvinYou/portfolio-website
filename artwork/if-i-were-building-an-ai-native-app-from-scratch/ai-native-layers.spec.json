@@ -1,0 +1,232 @@
+{
+ "alt": "A feature screen calls a hook, a feature API facade and a generated client to reach the backend route, use case, repository and database; a shared contract feeds both the facade and the route.",
+ "desc": "A feature screen calls a hook, a feature API facade and a generated client to reach the backend route, use case, repository and database; a shared contract feeds both the facade and the route.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 1001
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 967.0,
+   "h": 325.0,
+   "hue": "blue",
+   "title": "Frontend"
+  },
+  {
+   "x": 30.0,
+   "y": 640.0,
+   "w": 967.0,
+   "h": 325.0,
+   "hue": "teal",
+   "title": "Backend"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "app",
+   "x": 130,
+   "y": 150,
+   "label": "Screen",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Feature screen"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "code",
+   "x": 377,
+   "y": 150,
+   "label": "Hook",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Query or mutation"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "package",
+   "x": 623,
+   "y": 150,
+   "label": "API facade",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Per feature"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "cloud",
+   "x": 870,
+   "y": 150,
+   "label": "Client",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Generated transport"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "doc",
+   "x": 623,
+   "y": 475,
+   "label": "Shared contract",
+   "labelSize": 22,
+   "labelDy": 86
+  },
+  {
+   "id": "n6",
+   "icon": "api",
+   "x": 870,
+   "y": 775,
+   "label": "Route",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Backend"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n7",
+   "icon": "gear",
+   "x": 623,
+   "y": 775,
+   "label": "Use case",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 6,
+   "phase": 5.5
+  },
+  {
+   "id": "n8",
+   "icon": "registry",
+   "x": 377,
+   "y": 775,
+   "label": "Repository",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 7,
+   "phase": 6.5
+  },
+  {
+   "id": "n9",
+   "icon": "database",
+   "x": 130,
+   "y": 775,
+   "label": "PostgreSQL",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 8,
+   "phase": 7.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "s-h",
+   "path": "M204,150 L303,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "h-f",
+   "path": "M451,150 L549,150",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "f-c",
+   "path": "M697,150 L796,150",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "c-a",
+   "path": "M870,281 V706",
+   "from": "n4",
+   "to": "n6",
+   "phase": 4.5
+  },
+  {
+   "id": "a-u",
+   "path": "M796,775 L697,775",
+   "from": "n6",
+   "to": "n7",
+   "phase": 5.5
+  },
+  {
+   "id": "u-r",
+   "path": "M549,775 L451,775",
+   "from": "n7",
+   "to": "n8",
+   "phase": 6.5
+  },
+  {
+   "id": "r-d",
+   "path": "M303,775 L204,775",
+   "from": "n8",
+   "to": "n9",
+   "phase": 7.5
+  },
+  {
+   "id": "k-f",
+   "path": "M623,406 L623,281",
+   "from": "n5",
+   "to": "n3",
+   "label": "types + validation",
+   "labelAt": [
+    637.0,
+    392.0,
+    "start"
+   ],
+   "hue": "orange",
+   "kind": "depends"
+  },
+  {
+   "id": "k-a",
+   "path": "M697,475 H835 V706",
+   "from": "n5",
+   "to": "n6",
+   "label": "rules",
+   "labelAt": [
+    711.0,
+    463.0,
+    "start"
+   ],
+   "hue": "orange",
+   "kind": "depends"
+  }
+ ],
+ "legend": {
+  "labels": {
+   "depends": "Shared contract"
+  }
+ }
+}

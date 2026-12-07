@@ -1,0 +1,152 @@
+{
+ "alt": "A cache eviction produces the same downstream signal as authentication, so the invalidation fires against the only session.",
+ "desc": "A user with one valid session makes a request. The session cache entry was evicted and gets recomputed. The invalidation feature reads the rebuild as a new login and logs the user out.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 994
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 50.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "blue",
+   "title": "User"
+  },
+  {
+   "x": 40.0,
+   "y": 370.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "pink",
+   "title": "Session cache"
+  },
+  {
+   "x": 40.0,
+   "y": 690.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "teal",
+   "title": "Invalidation"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "user",
+   "x": 170,
+   "y": 174,
+   "label": "Request",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "One valid session"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "trash",
+   "x": 335,
+   "y": 494,
+   "label": "Entry evicted",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Memory pressure"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "refresh",
+   "x": 500,
+   "y": 494,
+   "label": "Recompute",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Mapping rebuilt"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "bell",
+   "x": 665,
+   "y": 814,
+   "label": "Sees new login",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Cannot tell causes apart"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "lock",
+   "x": 830,
+   "y": 174,
+   "label": "Logged out",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "No second login"
+   ],
+   "subSize": 19,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "u0-c1",
+   "path": "M186,296 V349 H319 V429",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "c1-c2",
+   "path": "M391,494 H432",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "c2-i3",
+   "path": "M516,616 V669 H649 V749",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5,
+   "kind": "async"
+  },
+  {
+   "id": "i3-u4",
+   "path": "M737,814 H982 V174 H910",
+   "from": "n4",
+   "to": "n5",
+   "phase": 4.5,
+   "kind": "failure"
+  }
+ ],
+ "legend": {
+  "labels": {
+   "async": "Downstream signal",
+   "failure": "Forced logout"
+  }
+ }
+}

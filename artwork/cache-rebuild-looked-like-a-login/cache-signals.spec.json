@@ -1,0 +1,143 @@
+{
+ "alt": "Cache lifecycle and authentication become separate signals; only one of them reaches the invalidation feature.",
+ "desc": "Cache lifecycle and authentication become separate signals; only one of them reaches the invalidation feature.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 726
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 135.0,
+   "y": 15.0,
+   "w": 730.0,
+   "h": 325.0,
+   "hue": "blue",
+   "title": "Authentication"
+  },
+  {
+   "x": 135.0,
+   "y": 365.0,
+   "w": 730.0,
+   "h": 325.0,
+   "hue": "pink",
+   "title": "Cache lifecycle"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "user",
+   "x": 250,
+   "y": 150,
+   "label": "Real login",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "lock",
+   "x": 500,
+   "y": 150,
+   "label": "Auth epoch",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Incremented"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "check",
+   "x": 750,
+   "y": 150,
+   "label": "Invalidate",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Older sessions"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "cache",
+   "x": 250,
+   "y": 500,
+   "label": "Cache churn",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Eviction, expiry, memory"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n5",
+   "icon": "gear",
+   "x": 500,
+   "y": 500,
+   "label": "Mapping rebuild",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n6",
+   "icon": "cloud",
+   "x": 750,
+   "y": 500,
+   "label": "No effect",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Session validity unchanged"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M324,150 L426,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M574,150 L676,150",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "d-e",
+   "path": "M324,500 L426,500",
+   "from": "n4",
+   "to": "n5",
+   "phase": 1.5
+  },
+  {
+   "id": "e-f",
+   "path": "M574,500 L676,500",
+   "from": "n5",
+   "to": "n6",
+   "phase": 2.5
+  }
+ ]
+}

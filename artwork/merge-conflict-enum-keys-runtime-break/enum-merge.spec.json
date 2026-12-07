@@ -1,0 +1,175 @@
+{
+ "alt": "The conflict resolution changes a value in one file; a boolean in an untouched file now answers for the wrong status.",
+ "desc": "The conflict resolution changes a value in one file; a boolean in an untouched file now answers for the wrong status.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1013,
+  "h": 876
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 950.0,
+   "h": 825.0,
+   "hue": "blue",
+   "title": "Merge"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "git",
+   "x": 130,
+   "y": 400,
+   "label": "Merge conflict",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Shared enum"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 315,
+   "y": 400,
+   "label": "Keep our side",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Discard theirs"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "check",
+   "x": 500,
+   "y": 150,
+   "label": "Compiler OK",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Key still exists"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "database",
+   "x": 500,
+   "y": 650,
+   "label": "ARCHIVED = 5",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Backend sends 4"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n5",
+   "icon": "rollout",
+   "x": 685,
+   "y": 150,
+   "label": "Deployed",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n6",
+   "icon": "gear",
+   "x": 685,
+   "y": 650,
+   "label": "isTerminal",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "False for archived"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n7",
+   "icon": "bell",
+   "x": 870,
+   "y": 400,
+   "label": "Wrong records",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Feature fires there"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M204,400 L241,400",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M389,388 H500 V281",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "b-d",
+   "path": "M389,412 H500 V581",
+   "from": "n2",
+   "to": "n4",
+   "phase": 2.5
+  },
+  {
+   "id": "c-f",
+   "path": "M574,150 L611,150",
+   "from": "n3",
+   "to": "n5",
+   "phase": 3.5
+  },
+  {
+   "id": "d-e",
+   "path": "M574,650 L611,650",
+   "from": "n4",
+   "to": "n6",
+   "phase": 3.5
+  },
+  {
+   "id": "f-g",
+   "path": "M759,150 H870 V331",
+   "from": "n5",
+   "to": "n7",
+   "phase": 4.5
+  },
+  {
+   "id": "e-g",
+   "path": "M759,650 H870 V531",
+   "from": "n6",
+   "to": "n7",
+   "phase": 4.5
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "alt": "Deferring evaluation to call time removes the dependency on when the module happened to load.",
+ "desc": "Deferring evaluation to call time removes the dependency on when the module happened to load.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 1076
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 473.0,
+   "h": 325.0,
+   "hue": "blue",
+   "title": "Load time"
+  },
+  {
+   "x": 30.0,
+   "y": 365.0,
+   "w": 967.0,
+   "h": 675.0,
+   "hue": "green",
+   "title": "Render time"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 130,
+   "y": 150,
+   "label": "Module loads",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "cloud",
+   "x": 377,
+   "y": 150,
+   "label": "Nothing computed",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "No constant"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "app",
+   "x": 130,
+   "y": 500,
+   "label": "Component",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Renders"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n4",
+   "icon": "gear",
+   "x": 377,
+   "y": 500,
+   "label": "statusLabels()",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Called at render"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n5",
+   "icon": "decision",
+   "x": 623,
+   "y": 500,
+   "label": "i18n ready?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n6",
+   "icon": "check",
+   "x": 870,
+   "y": 500,
+   "label": "Correct labels",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n7",
+   "icon": "bell",
+   "x": 623,
+   "y": 850,
+   "label": "Blank this render",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Correct on the next"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M204,150 L303,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "c-d",
+   "path": "M204,500 L303,500",
+   "from": "n3",
+   "to": "n4",
+   "phase": 1.5
+  },
+  {
+   "id": "d-e",
+   "path": "M451,500 L545,500",
+   "from": "n4",
+   "to": "n5",
+   "phase": 2.5
+  },
+  {
+   "id": "e-f",
+   "path": "M701,500 L796,500",
+   "from": "n5",
+   "to": "n6",
+   "label": "yes",
+   "labelAt": [
+    748.5,
+    486.0,
+    "middle"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "e-g",
+   "path": "M623,604 L623,781",
+   "from": "n5",
+   "to": "n7",
+   "label": "not yet",
+   "labelAt": [
+    637.0,
+    638.0,
+    "start"
+   ],
+   "hue": "blue",
+   "phase": 3.5
+  }
+ ]
+}

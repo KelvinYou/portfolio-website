@@ -1,0 +1,203 @@
+{
+ "alt": "Moving parsing and reshaping to a Worker leaves the main thread free to respond.",
+ "desc": "Infinite scroll limits how many rows are mounted, but parsing, reshaping and filtering on the main thread still make input wait. Moving parsing and reshaping to a Worker leaves the main thread free to respond while that work runs.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 994
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 50.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "pink",
+   "title": "Infinite scroll only"
+  },
+  {
+   "x": 40.0,
+   "y": 370.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "blue",
+   "title": "With Worker: main thread"
+  },
+  {
+   "x": 40.0,
+   "y": 690.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "green",
+   "title": "With Worker: worker"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "gear",
+   "x": 170,
+   "y": 174,
+   "label": "Parse",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Input waits"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 390,
+   "y": 174,
+   "label": "Reshape",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Input waits"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "gear",
+   "x": 610,
+   "y": 174,
+   "label": "Filter",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Input waits"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "table",
+   "x": 830,
+   "y": 174,
+   "label": "Render",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Loaded rows only"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "user",
+   "x": 170,
+   "y": 494,
+   "label": "Input",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "UI can respond"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n6",
+   "icon": "table",
+   "x": 830,
+   "y": 494,
+   "label": "Render",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Loaded rows only"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n7",
+   "icon": "gear",
+   "x": 390,
+   "y": 814,
+   "label": "Parse",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Off the main thread"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n8",
+   "icon": "gear",
+   "x": 610,
+   "y": 814,
+   "label": "Reshape",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Off the main thread"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a0-a1",
+   "path": "M228,174 H320",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "a1-a2",
+   "path": "M448,174 H540",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "a2-a3",
+   "path": "M668,174 H742",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "b0-b3",
+   "path": "M231,494 H742",
+   "from": "n5",
+   "to": "n6",
+   "phase": 3.5
+  },
+  {
+   "id": "w1-w2",
+   "path": "M448,814 H540",
+   "from": "n7",
+   "to": "n8",
+   "phase": 2.5
+  },
+  {
+   "id": "w2-b3",
+   "path": "M626,751 V655 H814 V622",
+   "from": "n8",
+   "to": "n6",
+   "phase": 3.5
+  }
+ ]
+}

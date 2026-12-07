@@ -1,0 +1,208 @@
+{
+ "alt": "Case statuses and transitions, including the RFI pause and the checker's backward return edge.",
+ "desc": "Case statuses and transitions, including the RFI pause and the checker's backward return edge.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 851
+ },
+ "panels": [],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "alert",
+   "x": 130,
+   "y": 400,
+   "label": "Alerts grouped",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Case created"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5,
+   "start": "top"
+  },
+  {
+   "id": "n2",
+   "icon": "user",
+   "x": 377,
+   "y": 400,
+   "label": "PendingMaker",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Maker works the case"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "mail",
+   "x": 623,
+   "y": 150,
+   "label": "PendingRFI",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Waiting for info"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "check",
+   "x": 623,
+   "y": 650,
+   "label": "PendingChecker",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Checker reviews"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "lock",
+   "x": 870,
+   "y": 400,
+   "label": "Closed",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Terminal"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5,
+   "terminal": true
+  }
+ ],
+ "edges": [
+  {
+   "id": "s-m",
+   "path": "M204,400 L303,400",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "m-r",
+   "path": "M377,331 V150 H549",
+   "from": "n2",
+   "to": "n3",
+   "label": "request info",
+   "labelAt": [
+    391,
+    270,
+    "start"
+   ],
+   "hue": "blue",
+   "phase": 2.5,
+   "kind": "async"
+  },
+  {
+   "id": "m-c",
+   "path": "M451,400 H500 V650 H549",
+   "from": "n2",
+   "to": "n4",
+   "label": "dual-approval",
+   "labelAt": [
+    441.0,
+    388.0,
+    "start"
+   ],
+   "hue": "blue",
+   "phase": 3.5
+  },
+  {
+   "id": "r-c",
+   "path": "M602,281 L602,581",
+   "from": "n3",
+   "to": "n4",
+   "label": "escalate",
+   "labelAt": [
+    588,
+    318,
+    "end"
+   ],
+   "hue": "blue",
+   "phase": 3.5
+  },
+  {
+   "id": "c-r",
+   "path": "M660,581 L660,281",
+   "from": "n4",
+   "to": "n3",
+   "label": "request info",
+   "labelAt": [
+    674,
+    567,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 2.5,
+   "kind": "async"
+  },
+  {
+   "id": "r-x",
+   "path": "M697,150 H870 V331",
+   "from": "n3",
+   "to": "n5",
+   "label": "close",
+   "labelAt": [
+    711.0,
+    138.0,
+    "start"
+   ],
+   "hue": "blue",
+   "phase": 4.5
+  },
+  {
+   "id": "c-x",
+   "path": "M697,650 H870 V531",
+   "from": "n4",
+   "to": "n5",
+   "label": "close",
+   "labelAt": [
+    711.0,
+    638.0,
+    "start"
+   ],
+   "hue": "blue",
+   "phase": 4.5
+  },
+  {
+   "id": "c-m",
+   "path": "M623,781 V807 H377 V531",
+   "from": "n4",
+   "to": "n2",
+   "label": "return",
+   "labelAt": [
+    637.0,
+    815.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 1.5,
+   "kind": "return"
+  }
+ ],
+ "badges": false,
+ "legend": {
+  "labels": {
+   "main": "Moves forward",
+   "async": "Waits for information",
+   "return": "Sent back to the maker"
+  }
+ }
+}

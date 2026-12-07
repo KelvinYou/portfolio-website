@@ -1,0 +1,84 @@
+{
+ "alt": "A global .ant-table-cell rule reaches the tables in both mounted apps.",
+ "desc": "Two simultaneously mounted apps share one document. A global .ant-table-cell padding rule reaches the tables in both apps despite their separate component trees.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 626
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 290.0,
+   "w": 920.0,
+   "h": 300.0,
+   "hue": "green",
+   "title": "document"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 500,
+   "y": 120,
+   "label": "`.ant-table-cell`",
+   "labelSize": 24,
+   "labelDy": 102,
+   "sub": [
+    "`padding: 16px`"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "table",
+   "x": 300,
+   "y": 450,
+   "label": "App A",
+   "labelSize": 24,
+   "labelDy": 102,
+   "sub": [
+    "Its table"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "table",
+   "x": 700,
+   "y": 450,
+   "label": "App B",
+   "labelSize": 24,
+   "labelDy": 102,
+   "sub": [
+    "Its table"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "r-a",
+   "path": "M484,268 V345 H300 V388",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "r-b",
+   "path": "M516,268 V345 H700 V388",
+   "from": "n1",
+   "to": "n3",
+   "phase": 1.5
+  }
+ ]
+}

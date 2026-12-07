@@ -1,0 +1,137 @@
+{
+ "alt": "Flow B's full-row save writes back the status it read before Flow A's update landed.",
+ "desc": "Flow B reads the account row with status pending. Flow A sets the status to verified. Flow B then saves the whole row back, writing the stale pending status over the verified one.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 994
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 50.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "blue",
+   "title": "Flow A"
+  },
+  {
+   "x": 40.0,
+   "y": 370.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "pink",
+   "title": "Account row"
+  },
+  {
+   "x": 40.0,
+   "y": 690.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "teal",
+   "title": "Flow B"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 170,
+   "y": 814,
+   "label": "Read row",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "status = PENDING"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 390,
+   "y": 174,
+   "label": "Set status",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "VERIFIED"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "database",
+   "x": 390,
+   "y": 494,
+   "label": "status = VERIFIED",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Correct"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "gear",
+   "x": 610,
+   "y": 814,
+   "label": "Save whole row",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Writes PENDING back"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "database",
+   "x": 830,
+   "y": 494,
+   "label": "status = PENDING",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Silently reverted"
+   ],
+   "subSize": 19,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "b0-b2",
+   "path": "M221,814 H540",
+   "from": "n1",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "a1-r1",
+   "path": "M390,296 V429",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "b2-r3",
+   "path": "M626,751 V655 H814 V622",
+   "from": "n4",
+   "to": "n5",
+   "phase": 4.5
+  }
+ ]
+}

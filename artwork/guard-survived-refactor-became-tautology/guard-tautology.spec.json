@@ -1,0 +1,214 @@
+{
+ "alt": "The predicate is unchanged; the set it runs against no longer contains the case it tests for.",
+ "desc": "The predicate is unchanged; the set it runs against no longer contains the case it tests for.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 1026
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 967.0,
+   "h": 575.0,
+   "hue": "green",
+   "title": "Before the migration"
+  },
+  {
+   "x": 30.0,
+   "y": 665.0,
+   "w": 967.0,
+   "h": 325.0,
+   "hue": "pink",
+   "title": "After the migration"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 130,
+   "y": 150,
+   "label": "All for account",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "`findAllForAccount()`"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "queue",
+   "x": 377,
+   "y": 150,
+   "label": "Both kinds",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Claimed and unclaimed"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "decision",
+   "x": 623,
+   "y": 150,
+   "label": "Any claimed?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "lock",
+   "x": 870,
+   "y": 150,
+   "label": "Block",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "check",
+   "x": 623,
+   "y": 400,
+   "label": "Proceed",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n6",
+   "icon": "doc",
+   "x": 130,
+   "y": 800,
+   "label": "Unclaimed",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "`listUnclaimed()`"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n7",
+   "icon": "queue",
+   "x": 377,
+   "y": 800,
+   "label": "Unclaimed only",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n8",
+   "icon": "decision",
+   "x": 623,
+   "y": 800,
+   "label": "Any claimed?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n9",
+   "icon": "bell",
+   "x": 870,
+   "y": 800,
+   "label": "Always proceed",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M204,150 L303,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M451,150 L545,150",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "c-d",
+   "path": "M701,150 L796,150",
+   "from": "n3",
+   "to": "n4",
+   "label": "yes",
+   "labelAt": [
+    748.5,
+    136.0,
+    "middle"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "c-e",
+   "path": "M623,254 L623,331",
+   "from": "n3",
+   "to": "n3",
+   "label": "no",
+   "labelAt": [
+    637.0,
+    288.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 2.5
+  },
+  {
+   "id": "f-g",
+   "path": "M204,800 L303,800",
+   "from": "n6",
+   "to": "n7",
+   "phase": 1.5
+  },
+  {
+   "id": "g-h",
+   "path": "M451,800 L545,800",
+   "from": "n7",
+   "to": "n8",
+   "phase": 2.5
+  },
+  {
+   "id": "h-i",
+   "path": "M701,800 L796,800",
+   "from": "n8",
+   "to": "n9",
+   "label": "never",
+   "labelAt": [
+    748.5,
+    786.0,
+    "middle"
+   ],
+   "hue": "orange",
+   "phase": 3.5
+  }
+ ]
+}

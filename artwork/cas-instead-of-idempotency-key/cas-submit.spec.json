@@ -1,0 +1,144 @@
+{
+ "alt": "The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.",
+ "desc": "The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 994
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 50.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "blue",
+   "title": "Client"
+  },
+  {
+   "x": 40.0,
+   "y": 370.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "pink",
+   "title": "Submit handler"
+  },
+  {
+   "x": 40.0,
+   "y": 690.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "green",
+   "title": "Database"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "user",
+   "x": 170,
+   "y": 174,
+   "label": "Submit",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "batchId"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 335,
+   "y": 494,
+   "label": "Validate",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Fails, no side effects"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "user",
+   "x": 500,
+   "y": 174,
+   "label": "Submit again",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Same batchId"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "gear",
+   "x": 665,
+   "y": 494,
+   "label": "Validate",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "All checks pass"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "database",
+   "x": 830,
+   "y": 814,
+   "label": "CAS",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "DRAFT to PENDING_APPROVAL"
+   ],
+   "subSize": 19,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0-s1",
+   "path": "M186,296 V349 H319 V429",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "s1-c2",
+   "path": "M351,431 V335 H484 V302",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "c2-s3",
+   "path": "M516,296 V349 H649 V429",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "s3-d4",
+   "path": "M681,616 V669 H814 V749",
+   "from": "n4",
+   "to": "n5",
+   "phase": 4.5
+  }
+ ]
+}

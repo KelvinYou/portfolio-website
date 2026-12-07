@@ -1,0 +1,130 @@
+{
+ "alt": "Every domain service compiles against the same shared data library and build parent.",
+ "desc": "Every domain service compiles against the same shared data library and build parent.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 976
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 135.0,
+   "y": 15.0,
+   "w": 730.0,
+   "h": 925.0,
+   "hue": "blue",
+   "title": "Shared libraries and services"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "database",
+   "x": 500,
+   "y": 150,
+   "label": "Data library",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Models, mappers, migrations"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "server",
+   "x": 250,
+   "y": 450,
+   "label": "Service A",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "server",
+   "x": 500,
+   "y": 450,
+   "label": "Service B",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n4",
+   "icon": "server",
+   "x": 750,
+   "y": 450,
+   "label": "Service C …",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n5",
+   "icon": "package",
+   "x": 500,
+   "y": 750,
+   "label": "Build parent",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Dependency and plugin versions"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "dc-e1",
+   "path": "M476,281 V323 H250 V381",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "dc-e2",
+   "path": "M500,281 L500,381",
+   "from": "n1",
+   "to": "n3",
+   "phase": 1.5
+  },
+  {
+   "id": "dc-e3",
+   "path": "M524,281 V347 H750 V381",
+   "from": "n1",
+   "to": "n4",
+   "phase": 1.5
+  },
+  {
+   "id": "bp-e1",
+   "path": "M476,681 V609.5 H250 V554",
+   "from": "n5",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "bp-e2",
+   "path": "M500,681 L500,554",
+   "from": "n5",
+   "to": "n3",
+   "phase": 1.5
+  },
+  {
+   "id": "bp-e3",
+   "path": "M524,681 V633.5 H750 V554",
+   "from": "n5",
+   "to": "n4",
+   "phase": 1.5
+  }
+ ]
+}

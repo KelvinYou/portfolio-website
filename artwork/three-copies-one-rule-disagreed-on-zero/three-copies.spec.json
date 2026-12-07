@@ -1,0 +1,203 @@
+{
+ "alt": "One rule, three implementations. The same account and amount take different outcomes depending on which path handles it.",
+ "desc": "One rule, three implementations. The same account and amount take different outcomes depending on which path handles it.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 876
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 967.0,
+   "h": 825.0,
+   "hue": "pink",
+   "title": "Three implementations"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "wallet",
+   "x": 130,
+   "y": 400,
+   "label": "Same request",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "limit = 0, amount = 1"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 377,
+   "y": 150,
+   "label": "Flow 1",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "gear",
+   "x": 377,
+   "y": 400,
+   "label": "Flow 3",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n4",
+   "icon": "gear",
+   "x": 377,
+   "y": 650,
+   "label": "Flow 2",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n5",
+   "icon": "check",
+   "x": 623,
+   "y": 150,
+   "label": "Allow",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "`limit > 0 && …`"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n6",
+   "icon": "check",
+   "x": 623,
+   "y": 400,
+   "label": "Allow",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "`limit && …`"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n7",
+   "icon": "lock",
+   "x": 623,
+   "y": 650,
+   "label": "Reject",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "`amount > limit`"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n8",
+   "icon": "wallet",
+   "x": 870,
+   "y": 150,
+   "label": "Money moves",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n9",
+   "icon": "bell",
+   "x": 870,
+   "y": 650,
+   "label": "Blocked",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-f1",
+   "path": "M204,376 H253.5 V150 H303",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "a-f3",
+   "path": "M204,400 L303,400",
+   "from": "n1",
+   "to": "n3",
+   "phase": 1.5
+  },
+  {
+   "id": "a-f2",
+   "path": "M204,424 H253.5 V650 H303",
+   "from": "n1",
+   "to": "n4",
+   "phase": 1.5
+  },
+  {
+   "id": "f1-o1",
+   "path": "M451,150 L549,150",
+   "from": "n2",
+   "to": "n5",
+   "phase": 2.5
+  },
+  {
+   "id": "f3-o3",
+   "path": "M451,400 L549,400",
+   "from": "n3",
+   "to": "n6",
+   "phase": 2.5
+  },
+  {
+   "id": "f2-o2",
+   "path": "M451,650 L549,650",
+   "from": "n4",
+   "to": "n7",
+   "phase": 2.5
+  },
+  {
+   "id": "o1-h",
+   "path": "M697,150 L796,150",
+   "from": "n5",
+   "to": "n8",
+   "phase": 3.5
+  },
+  {
+   "id": "o3-h",
+   "path": "M697,400 H870 V254",
+   "from": "n6",
+   "to": "n8",
+   "phase": 3.5
+  },
+  {
+   "id": "o2-i",
+   "path": "M697,650 L796,650",
+   "from": "n7",
+   "to": "n9",
+   "phase": 3.5
+  }
+ ]
+}
