@@ -1,0 +1,166 @@
+{
+ "alt": "The flag is written before the outcome is known, so a legitimate decline is recorded as a completed reward.",
+ "desc": "A user qualifies and the service sets the rewarded flag before granting. The grant declines because no tier exists, so nothing is paid. When the user qualifies again, the flag makes the service skip them.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 994
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 50.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "blue",
+   "title": "User"
+  },
+  {
+   "x": 40.0,
+   "y": 370.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "pink",
+   "title": "Reward service"
+  },
+  {
+   "x": 40.0,
+   "y": 690.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "teal",
+   "title": "User record"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "user",
+   "x": 170,
+   "y": 174,
+   "label": "Qualifies",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "First attempt"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 390,
+   "y": 494,
+   "label": "Set flag",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Before the outcome"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "database",
+   "x": 390,
+   "y": 814,
+   "label": "rewarded = true",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Nothing paid"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "gear",
+   "x": 610,
+   "y": 494,
+   "label": "Grant reward",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "No tier: declines"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "user",
+   "x": 830,
+   "y": 174,
+   "label": "Qualifies again",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Tier now exists"
+   ],
+   "subSize": 19,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n6",
+   "icon": "lock",
+   "x": 830,
+   "y": 494,
+   "label": "Skipped",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Already rewarded"
+   ],
+   "subSize": 19,
+   "step": 6,
+   "phase": 5.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "u0-s1",
+   "path": "M186,296 V349 H374 V429",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "s1-r1",
+   "path": "M390,616 V749",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "s1-s2",
+   "path": "M448,494 H540",
+   "from": "n2",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "s2-u3",
+   "path": "M626,431 V335 H814 V302",
+   "from": "n4",
+   "to": "n5",
+   "phase": 4.5
+  },
+  {
+   "id": "u3-s3",
+   "path": "M830,296 V429",
+   "from": "n5",
+   "to": "n6",
+   "phase": 5.5
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "alt": "A passing script is one observation. The acceptance claim waits for every required check, and a report can mix Pass, Blocked and Failed.",
+ "desc": "Before a run, the requirement comes from the PRD, a case list is registered and required checks are kept outside the script. After the run, current-attempt evidence feeds a report of Pass, Blocked and Failed. The claim stays Blocked while any required check is unobserved, and is accepted only when every check was observed.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 911
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 215.0,
+   "w": 920.0,
+   "h": 300.0,
+   "hue": "blue",
+   "title": "1 · Before the run"
+  },
+  {
+   "x": 40.0,
+   "y": 545.0,
+   "w": 920.0,
+   "h": 330.0,
+   "hue": "pink",
+   "title": "2 · After the run"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 160,
+   "y": 320,
+   "label": "Requirement",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "PRD, not the code"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "queue",
+   "x": 390,
+   "y": 320,
+   "label": "Case list",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "32 registered cases"
+   ],
+   "subSize": 20,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "lock",
+   "x": 620,
+   "y": 320,
+   "label": "Required checks",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Kept outside the script"
+   ],
+   "subSize": 20,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "gear",
+   "x": 850,
+   "y": 320,
+   "label": "Run",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Browser and API"
+   ],
+   "subSize": 20,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "database",
+   "x": 850,
+   "y": 680,
+   "label": "Evidence",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Current attempt only"
+   ],
+   "subSize": 20,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n6",
+   "icon": "chart",
+   "x": 620,
+   "y": 680,
+   "label": "Report",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Pass, Blocked, Failed"
+   ],
+   "subSize": 20,
+   "step": 6,
+   "phase": 5.5
+  },
+  {
+   "id": "n7",
+   "icon": "bell",
+   "x": 390,
+   "y": 680,
+   "label": "Claim",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Blocked while unseen"
+   ],
+   "subSize": 20,
+   "step": 7,
+   "phase": 6.5
+  },
+  {
+   "id": "n8",
+   "icon": "check",
+   "x": 160,
+   "y": 680,
+   "label": "Accepted",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Every check observed"
+   ],
+   "subSize": 20,
+   "step": 8,
+   "phase": 7.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a1-a2",
+   "path": "M211,320 H300",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "a2-a3",
+   "path": "M468,320 H560",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "a3-a4",
+   "path": "M668,320 H780",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "a4-b1",
+   "path": "M850,471 V615",
+   "from": "n4",
+   "to": "n5",
+   "phase": 4.5
+  },
+  {
+   "id": "b1-b2",
+   "path": "M794,680 H698",
+   "from": "n5",
+   "to": "n6",
+   "phase": 5.5
+  },
+  {
+   "id": "b2-b3",
+   "path": "M554,680 H464",
+   "from": "n6",
+   "to": "n7",
+   "phase": 6.5
+  },
+  {
+   "id": "b3-b4",
+   "path": "M328,680 H226",
+   "from": "n7",
+   "to": "n8",
+   "phase": 7.5
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "alt": "Illustrative mismatch: the WAF accepts the encoded spelling, then the backend decodes it into the protected login route.",
+ "desc": "Illustrative mismatch: the WAF accepts the encoded spelling, then the backend decodes it into the protected login route.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 726
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 967.0,
+   "h": 325.0,
+   "hue": "blue",
+   "title": "WAF"
+  },
+  {
+   "x": 263.0,
+   "y": 365.0,
+   "w": 720.0,
+   "h": 325.0,
+   "hue": "pink",
+   "title": "Backend"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "api",
+   "x": 130,
+   "y": 150,
+   "label": "POST /api/%6cogin",
+   "labelSize": 19,
+   "labelDy": 86,
+   "sub": [
+    "Encoded path"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "lock",
+   "x": 377,
+   "y": 150,
+   "label": "WAF",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Checks the raw path"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "doc",
+   "x": 623,
+   "y": 150,
+   "label": "No match",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Not /api/login"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "mail",
+   "x": 870,
+   "y": 150,
+   "label": "Forwarded",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Request passes"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "gear",
+   "x": 870,
+   "y": 500,
+   "label": "Decode",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "%6c becomes l"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n6",
+   "icon": "api",
+   "x": 623,
+   "y": 500,
+   "label": "Router",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Selects /api/login"
+   ],
+   "subSize": 18,
+   "step": 6,
+   "phase": 5.5
+  },
+  {
+   "id": "n7",
+   "icon": "bell",
+   "x": 377,
+   "y": 500,
+   "label": "Reached",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Credential processing"
+   ],
+   "subSize": 18,
+   "step": 7,
+   "phase": 6.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M204,150 L303,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M451,150 L549,150",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "c-d",
+   "path": "M697,150 L796,150",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "d-e",
+   "path": "M870,281 L870,431",
+   "from": "n4",
+   "to": "n5",
+   "phase": 4.5
+  },
+  {
+   "id": "e-f",
+   "path": "M796,500 L697,500",
+   "from": "n5",
+   "to": "n6",
+   "phase": 5.5
+  },
+  {
+   "id": "f-g",
+   "path": "M549,500 L451,500",
+   "from": "n6",
+   "to": "n7",
+   "phase": 6.5
+  }
+ ]
+}

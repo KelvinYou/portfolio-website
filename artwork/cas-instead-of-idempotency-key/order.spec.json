@@ -1,0 +1,122 @@
+{
+ "alt": "Lock first, validate second: a failed check leaves the batch advanced and uneditable.",
+ "desc": "A client submits a batch. The handler takes the compare-and-set lock first and the status advances to pending approval. Validation then fails and the client is rejected, but the batch has already moved past draft.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 994
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 50.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "blue",
+   "title": "Client"
+  },
+  {
+   "x": 40.0,
+   "y": 370.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "pink",
+   "title": "Submit handler"
+  },
+  {
+   "x": 40.0,
+   "y": 690.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "teal",
+   "title": "Database"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "user",
+   "x": 170,
+   "y": 174,
+   "label": "Submit",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "batchId"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "database",
+   "x": 390,
+   "y": 814,
+   "label": "CAS to PENDING",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Locked, committed"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "gear",
+   "x": 610,
+   "y": 494,
+   "label": "Validate",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Recipients, balance"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "chat",
+   "x": 830,
+   "y": 174,
+   "label": "Rejected",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Validation failed"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0-d1",
+   "path": "M186,296 V349 H374 V749",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "d1-s2",
+   "path": "M406,751 V655 H594 V622",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "s2-c3",
+   "path": "M626,431 V335 H814 V302",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5
+  }
+ ]
+}

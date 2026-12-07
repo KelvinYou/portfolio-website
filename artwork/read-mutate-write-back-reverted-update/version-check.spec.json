@@ -1,0 +1,145 @@
+{
+ "alt": "The general fix. A version check turns a silent revert into a loud, retryable conflict.",
+ "desc": "The general fix. A version check turns a silent revert into a loud, retryable conflict.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 626
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 967.0,
+   "h": 575.0,
+   "hue": "green",
+   "title": "Optimistic update"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "database",
+   "x": 130,
+   "y": 150,
+   "label": "Read row",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Plus version"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 377,
+   "y": 150,
+   "label": "Mutate",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "In memory"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "decision",
+   "x": 623,
+   "y": 150,
+   "label": "Version match?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "UPDATE where version"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "check",
+   "x": 870,
+   "y": 150,
+   "label": "Committed",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "bell",
+   "x": 623,
+   "y": 400,
+   "label": "Conflict",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Re-read and retry"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M204,150 L303,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M451,150 L545,150",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "c-e",
+   "path": "M701,150 L796,150",
+   "from": "n3",
+   "to": "n4",
+   "label": "1 row",
+   "labelAt": [
+    748.5,
+    136.0,
+    "middle"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "c-d",
+   "path": "M623,281 L623,331",
+   "from": "n3",
+   "to": "n3",
+   "label": "0 rows",
+   "labelAt": [
+    637.0,
+    315.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 2.5
+  },
+  {
+   "id": "d-a",
+   "path": "M549,400 H130 V281",
+   "from": "n5",
+   "to": "n1",
+   "phase": 0.5
+  }
+ ]
+}

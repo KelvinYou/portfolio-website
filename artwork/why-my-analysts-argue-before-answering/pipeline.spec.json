@@ -1,0 +1,202 @@
+{
+ "alt": "Four independently-scoped desks feed an adversarial debate; the ruling and the deterministic convergence math reach the synthesizer as separate inputs.",
+ "desc": "Four desks run on separate MCP servers and feed one set of analyst reports. A bull/bear debate and a research manager rule on those reports, then a synthesizer writes the briefing. Its conviction is capped by arithmetic recomputed from the desks.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 911
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 215.0,
+   "w": 920.0,
+   "h": 300.0,
+   "hue": "blue",
+   "title": "1 · Desks"
+  },
+  {
+   "x": 40.0,
+   "y": 545.0,
+   "w": 920.0,
+   "h": 330.0,
+   "hue": "pink",
+   "title": "2 · Decide"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "chart",
+   "x": 160,
+   "y": 320,
+   "label": "Fundamentals",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Own MCP server"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "chat",
+   "x": 390,
+   "y": 320,
+   "label": "Sentiment",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Own MCP server"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n3",
+   "icon": "api",
+   "x": 620,
+   "y": 320,
+   "label": "Technical",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Own MCP server"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n4",
+   "icon": "globe",
+   "x": 850,
+   "y": 320,
+   "label": "Macro / FX",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Own MCP server"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n5",
+   "icon": "doc",
+   "x": 320,
+   "y": 680,
+   "label": "Reports",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "4 signals"
+   ],
+   "subSize": 20,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n6",
+   "icon": "chat",
+   "x": 500,
+   "y": 680,
+   "label": "Bull vs bear",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "3 rounds"
+   ],
+   "subSize": 20,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n7",
+   "icon": "gear",
+   "x": 680,
+   "y": 680,
+   "label": "Manager",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Rules it"
+   ],
+   "subSize": 20,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n8",
+   "icon": "check",
+   "x": 860,
+   "y": 680,
+   "label": "Synthesizer",
+   "labelSize": 26,
+   "labelDy": 102,
+   "sub": [
+    "Capped score"
+   ],
+   "subSize": 20,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "d1-r1",
+   "path": "M160,490 V504 H320 V612",
+   "from": "n1",
+   "to": "n5",
+   "phase": 1.5
+  },
+  {
+   "id": "d2-r1",
+   "path": "M390,490 V504 H320 V612",
+   "from": "n2",
+   "to": "n5",
+   "phase": 1.5
+  },
+  {
+   "id": "d3-r1",
+   "path": "M620,490 V504 H320 V612",
+   "from": "n3",
+   "to": "n5",
+   "phase": 1.5
+  },
+  {
+   "id": "d4-r1",
+   "path": "M850,490 V504 H320 V612",
+   "from": "n4",
+   "to": "n5",
+   "phase": 1.5
+  },
+  {
+   "id": "r1-r2",
+   "path": "M371,680 H412",
+   "from": "n5",
+   "to": "n6",
+   "phase": 2.5
+  },
+  {
+   "id": "r2-r3",
+   "path": "M576,680 H610",
+   "from": "n6",
+   "to": "n7",
+   "phase": 3.5
+  },
+  {
+   "id": "r3-r4",
+   "path": "M738,680 H794",
+   "from": "n7",
+   "to": "n8",
+   "phase": 4.5
+  }
+ ]
+}

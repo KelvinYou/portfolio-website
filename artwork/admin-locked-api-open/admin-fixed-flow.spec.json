@@ -1,0 +1,225 @@
+{
+ "alt": "Conceptual fixed flow: resolve the route without running it, enforce its network policy, then apply identity rules before the handler.",
+ "desc": "Conceptual fixed flow: resolve the route without running it, enforce its network policy, then apply identity rules before the handler.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1013,
+  "h": 876
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 950.0,
+   "h": 825.0,
+   "hue": "blue",
+   "title": "Request path"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "api",
+   "x": 130,
+   "y": 150,
+   "label": "Request",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Incoming"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 315,
+   "y": 150,
+   "label": "Resolve route",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Router semantics"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "doc",
+   "x": 500,
+   "y": 150,
+   "label": "Load policy",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Explicit, per route"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "decision",
+   "x": 685,
+   "y": 150,
+   "label": "Network ok?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Approved network"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "lock",
+   "x": 870,
+   "y": 400,
+   "label": "Reject",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Before the handler"
+   ],
+   "subSize": 18,
+   "step": 6,
+   "phase": 5.5
+  },
+  {
+   "id": "n6",
+   "icon": "decision",
+   "x": 685,
+   "y": 400,
+   "label": "Identity ok?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Allowed by this route"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n7",
+   "icon": "gear",
+   "x": 685,
+   "y": 650,
+   "label": "Run handler",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 6,
+   "phase": 5.5
+  },
+  {
+   "id": "n8",
+   "icon": "check",
+   "x": 500,
+   "y": 650,
+   "label": "Authorized",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Login checks credentials"
+   ],
+   "subSize": 18,
+   "step": 7,
+   "phase": 6.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M204,150 L241,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M389,150 L426,150",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "c-d",
+   "path": "M574,150 L607,150",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "d-f",
+   "path": "M685,281 L685,334",
+   "from": "n4",
+   "to": "n4",
+   "label": "yes",
+   "labelAt": [
+    699.0,
+    315.0,
+    "start"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "d-e",
+   "path": "M763,150 H870 V331",
+   "from": "n4",
+   "to": "n5",
+   "label": "no",
+   "labelAt": [
+    777.0,
+    138.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 5.5
+  },
+  {
+   "id": "f-e",
+   "path": "M763,400 L796,400",
+   "from": "n6",
+   "to": "n5",
+   "label": "no",
+   "labelAt": [
+    779.5,
+    386.0,
+    "middle"
+   ],
+   "hue": "pink",
+   "phase": 5.5
+  },
+  {
+   "id": "f-g",
+   "path": "M685,531 L685,581",
+   "from": "n6",
+   "to": "n6",
+   "label": "yes",
+   "labelAt": [
+    699.0,
+    565.0,
+    "start"
+   ],
+   "hue": "teal",
+   "phase": 4.5
+  },
+  {
+   "id": "g-h",
+   "path": "M611,650 L574,650",
+   "from": "n7",
+   "to": "n8",
+   "phase": 6.5
+  }
+ ]
+}

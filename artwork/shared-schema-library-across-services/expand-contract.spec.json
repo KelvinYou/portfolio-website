@@ -1,0 +1,149 @@
+{
+ "alt": "A schema change in the shared library is only finished once the oldest deployed reader has upgraded.",
+ "desc": "A schema change in the shared library is only finished once the oldest deployed reader has upgraded.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 626
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 967.0,
+   "h": 575.0,
+   "hue": "teal",
+   "title": "Expand, then contract"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 130,
+   "y": 150,
+   "label": "Add a field",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Expand"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "package",
+   "x": 377,
+   "y": 150,
+   "label": "Release library",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "New version"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "server",
+   "x": 623,
+   "y": 150,
+   "label": "Services upgrade",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Own schedule"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "decision",
+   "x": 870,
+   "y": 150,
+   "label": "Oldest upgraded?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Oldest deployed version"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "check",
+   "x": 870,
+   "y": 400,
+   "label": "Remove old shape",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Contract"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M204,150 L303,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M451,150 L549,150",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "c-d",
+   "path": "M697,150 L792,150",
+   "from": "n3",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "d-e",
+   "path": "M870,281 L870,331",
+   "from": "n4",
+   "to": "n4",
+   "label": "yes",
+   "labelAt": [
+    884.0,
+    315.0,
+    "start"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "d-c",
+   "path": "M870,84 V58 H623 V81",
+   "from": "n4",
+   "to": "n3",
+   "label": "no",
+   "labelAt": [
+    884.0,
+    70.0,
+    "start"
+   ],
+   "hue": "orange",
+   "phase": 2.5
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "alt": "The endpoint's permission check still names the original module, so the second caller's users are judged on a scope unrelated to what they're doing.",
+ "desc": "The endpoint's permission check still names the original module, so the second caller's users are judged on a scope unrelated to what they're doing.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 876
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 967.0,
+   "h": 825.0,
+   "hue": "blue",
+   "title": "Profile endpoint"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "user",
+   "x": 130,
+   "y": 150,
+   "label": "Case review UI",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "user",
+   "x": 130,
+   "y": 650,
+   "label": "Onboarding",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Added later"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n3",
+   "icon": "api",
+   "x": 377,
+   "y": 400,
+   "label": "GET profile",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "/customers/:id/profile"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n4",
+   "icon": "decision",
+   "x": 623,
+   "y": 400,
+   "label": "Permission ok?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "CASE_REVIEW"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n5",
+   "icon": "check",
+   "x": 623,
+   "y": 150,
+   "label": "200 + profile",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n6",
+   "icon": "lock",
+   "x": 870,
+   "y": 400,
+   "label": "403",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n7",
+   "icon": "bell",
+   "x": 870,
+   "y": 650,
+   "label": "Empty section",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Frontend catch {}"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-c",
+   "path": "M130,254 V388 H303",
+   "from": "n1",
+   "to": "n3",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M130,581 V412 H303",
+   "from": "n2",
+   "to": "n3",
+   "phase": 1.5
+  },
+  {
+   "id": "c-d",
+   "path": "M451,400 L545,400",
+   "from": "n3",
+   "to": "n4",
+   "phase": 2.5
+  },
+  {
+   "id": "d-e",
+   "path": "M623,334 L623,254",
+   "from": "n5",
+   "to": "n5",
+   "label": "yes",
+   "labelAt": [
+    637.0,
+    320.0,
+    "start"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "d-f",
+   "path": "M701,400 L796,400",
+   "from": "n4",
+   "to": "n6",
+   "label": "no",
+   "labelAt": [
+    748.5,
+    386.0,
+    "middle"
+   ],
+   "hue": "pink",
+   "phase": 3.5
+  },
+  {
+   "id": "f-g",
+   "path": "M870,504 L870,581",
+   "from": "n6",
+   "to": "n6",
+   "phase": 3.5
+  }
+ ]
+}

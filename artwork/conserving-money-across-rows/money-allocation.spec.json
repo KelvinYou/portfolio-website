@@ -1,0 +1,150 @@
+{
+ "alt": "Allocating a locked group total across rows so the parts sum to the whole by construction.",
+ "desc": "Allocating a locked group total across rows so the parts sum to the whole by construction.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 626
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 135.0,
+   "y": 15.0,
+   "w": 730.0,
+   "h": 575.0,
+   "hue": "green",
+   "title": "Allocation"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "wallet",
+   "x": 250,
+   "y": 150,
+   "label": "Group total",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Quote locked here"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 500,
+   "y": 150,
+   "label": "Ratio per row",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "High precision"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "gear",
+   "x": 750,
+   "y": 150,
+   "label": "Floor shares",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "To minor units"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "gear",
+   "x": 750,
+   "y": 400,
+   "label": "Shortfall",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Target minus floored sum"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "queue",
+   "x": 500,
+   "y": 400,
+   "label": "Top up",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "1 unit to largest fractions"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n6",
+   "icon": "check",
+   "x": 250,
+   "y": 400,
+   "label": "Sum equals total",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "By construction"
+   ],
+   "subSize": 18,
+   "step": 6,
+   "phase": 5.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M324,150 L426,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M574,150 L676,150",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "c-d",
+   "path": "M750,281 L750,331",
+   "from": "n3",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "d-e",
+   "path": "M676,400 L574,400",
+   "from": "n4",
+   "to": "n5",
+   "phase": 4.5
+  },
+  {
+   "id": "e-f",
+   "path": "M426,400 L324,400",
+   "from": "n5",
+   "to": "n6",
+   "phase": 5.5
+  }
+ ]
+}

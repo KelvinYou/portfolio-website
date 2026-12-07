@@ -1,0 +1,174 @@
+{
+ "alt": "Two gates: an approved-rail bypass, then an allowlist on beneficiary type. Every unknown resolves to masked.",
+ "desc": "Two gates: an approved-rail bypass, then an allowlist on beneficiary type. Every unknown resolves to masked.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 876
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 135.0,
+   "y": 15.0,
+   "w": 730.0,
+   "h": 825.0,
+   "hue": "blue",
+   "title": "Masking decision"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "user",
+   "x": 250,
+   "y": 150,
+   "label": "Render a name",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Recipient"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "decision",
+   "x": 500,
+   "y": 150,
+   "label": "Payer typed it?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Approved rail"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "check",
+   "x": 750,
+   "y": 150,
+   "label": "Show in full",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Approved exception"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "decision",
+   "x": 500,
+   "y": 400,
+   "label": "Corporate?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "beneficiaryType"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n5",
+   "icon": "check",
+   "x": 750,
+   "y": 400,
+   "label": "Show in full",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n6",
+   "icon": "lock",
+   "x": 500,
+   "y": 650,
+   "label": "Mask",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "No, missing or unknown"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M324,150 L422,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M578,150 L676,150",
+   "from": "n2",
+   "to": "n3",
+   "label": "yes",
+   "labelAt": [
+    627.0,
+    136.0,
+    "middle"
+   ],
+   "hue": "teal",
+   "phase": 2.5
+  },
+  {
+   "id": "b-d",
+   "path": "M500,281 L500,334",
+   "from": "n2",
+   "to": "n2",
+   "label": "no",
+   "labelAt": [
+    514.0,
+    315.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 1.5
+  },
+  {
+   "id": "d-e",
+   "path": "M578,400 L676,400",
+   "from": "n4",
+   "to": "n5",
+   "label": "yes",
+   "labelAt": [
+    627.0,
+    386.0,
+    "middle"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "d-f",
+   "path": "M500,531 L500,581",
+   "from": "n4",
+   "to": "n4",
+   "label": "no",
+   "labelAt": [
+    514.0,
+    565.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 2.5
+  }
+ ]
+}

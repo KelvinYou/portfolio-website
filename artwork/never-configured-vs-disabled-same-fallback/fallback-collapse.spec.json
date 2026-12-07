@@ -1,0 +1,179 @@
+{
+ "alt": "Two states with opposite intent collapse into one return value, and the fallback treats them identically.",
+ "desc": "Two states with opposite intent collapse into one return value, and the fallback treats them identically.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1013,
+  "h": 876
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 950.0,
+   "h": 825.0,
+   "hue": "pink",
+   "title": "Tenant lookup"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "database",
+   "x": 130,
+   "y": 400,
+   "label": "Lookup",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Config for tenant"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 315,
+   "y": 400,
+   "label": "enabled = true",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "WHERE clause"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "cloud",
+   "x": 500,
+   "y": 150,
+   "label": "Never configured",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "No row"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "lock",
+   "x": 500,
+   "y": 650,
+   "label": "Disabled",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "enabled = false"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n5",
+   "icon": "doc",
+   "x": 685,
+   "y": 400,
+   "label": "null",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Both collapse here"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n6",
+   "icon": "gear",
+   "x": 870,
+   "y": 400,
+   "label": "Fallback",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Inherit shared defaults"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n7",
+   "icon": "check",
+   "x": 870,
+   "y": 650,
+   "label": "Works as normal",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Customer unaware"
+   ],
+   "subSize": 18,
+   "step": 6,
+   "phase": 5.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M204,400 L241,400",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-n1",
+   "path": "M389,388 H500 V281",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "b-n2",
+   "path": "M389,412 H500 V581",
+   "from": "n2",
+   "to": "n4",
+   "phase": 2.5
+  },
+  {
+   "id": "n1-c",
+   "path": "M574,150 H685 V331",
+   "from": "n3",
+   "to": "n5",
+   "phase": 3.5
+  },
+  {
+   "id": "n2-c",
+   "path": "M574,650 H685 V531",
+   "from": "n4",
+   "to": "n5",
+   "phase": 3.5
+  },
+  {
+   "id": "c-d",
+   "path": "M759,400 L796,400",
+   "from": "n5",
+   "to": "n6",
+   "phase": 4.5
+  },
+  {
+   "id": "d-e",
+   "path": "M870,531 L870,581",
+   "from": "n6",
+   "to": "n6",
+   "phase": 4.5
+  }
+ ]
+}

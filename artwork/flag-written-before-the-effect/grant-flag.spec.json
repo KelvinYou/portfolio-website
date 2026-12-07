@@ -1,0 +1,169 @@
+{
+ "alt": "The completion flag is derived from both facts being present, not written ahead of them.",
+ "desc": "The completion flag is derived from both facts being present, not written ahead of them.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1030,
+  "h": 876
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 30.0,
+   "y": 15.0,
+   "w": 967.0,
+   "h": 825.0,
+   "hue": "green",
+   "title": "Grant flow"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 130,
+   "y": 150,
+   "label": "Fact 1 arrives",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "doc",
+   "x": 130,
+   "y": 650,
+   "label": "Fact 2 arrives",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n3",
+   "icon": "decision",
+   "x": 377,
+   "y": 400,
+   "label": "Both present?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n4",
+   "icon": "bell",
+   "x": 623,
+   "y": 150,
+   "label": "Wait",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Still retryable"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "gear",
+   "x": 623,
+   "y": 400,
+   "label": "Attempt grant",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n6",
+   "icon": "check",
+   "x": 870,
+   "y": 400,
+   "label": "Write flag",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "Only when granted"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-q",
+   "path": "M130,254 V388 H299",
+   "from": "n1",
+   "to": "n3",
+   "phase": 1.5
+  },
+  {
+   "id": "b-q",
+   "path": "M130,581 V412 H299",
+   "from": "n2",
+   "to": "n3",
+   "phase": 1.5
+  },
+  {
+   "id": "q-d",
+   "path": "M377,334 V150 H549",
+   "from": "n3",
+   "to": "n4",
+   "label": "no",
+   "labelAt": [
+    391.0,
+    320.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 3.5
+  },
+  {
+   "id": "q-e",
+   "path": "M455,400 L549,400",
+   "from": "n3",
+   "to": "n5",
+   "label": "yes",
+   "labelAt": [
+    502.0,
+    386.0,
+    "middle"
+   ],
+   "hue": "teal",
+   "phase": 2.5
+  },
+  {
+   "id": "e-f",
+   "path": "M697,400 L796,400",
+   "from": "n5",
+   "to": "n6",
+   "label": "granted",
+   "labelAt": [
+    746.5,
+    386.0,
+    "middle"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "e-d",
+   "path": "M623,331 L623,281",
+   "from": "n4",
+   "to": "n4",
+   "label": "declined",
+   "labelAt": [
+    637.0,
+    317.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 3.5
+  }
+ ]
+}

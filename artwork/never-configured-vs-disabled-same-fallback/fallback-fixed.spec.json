@@ -1,0 +1,158 @@
+{
+ "alt": "An explicit disabled state now short-circuits before the fallback can be reached.",
+ "desc": "An explicit disabled state now short-circuits before the fallback can be reached.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 876
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 135.0,
+   "y": 15.0,
+   "w": 730.0,
+   "h": 825.0,
+   "hue": "green",
+   "title": "Tenant lookup"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "database",
+   "x": 250,
+   "y": 150,
+   "label": "Lookup",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "decision",
+   "x": 500,
+   "y": 150,
+   "label": "Row exists?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "cloud",
+   "x": 750,
+   "y": 150,
+   "label": "Shared defaults",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "decision",
+   "x": 500,
+   "y": 400,
+   "label": "Enabled?",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n5",
+   "icon": "check",
+   "x": 750,
+   "y": 400,
+   "label": "Tenant config",
+   "labelSize": 22,
+   "labelDy": 86,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n6",
+   "icon": "lock",
+   "x": 500,
+   "y": 650,
+   "label": "Deny",
+   "labelSize": 22,
+   "labelDy": 86,
+   "sub": [
+    "No fallback"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "path": "M324,150 L422,150",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "path": "M578,150 L676,150",
+   "from": "n2",
+   "to": "n3",
+   "label": "no",
+   "labelAt": [
+    627.0,
+    136.0,
+    "middle"
+   ],
+   "hue": "pink",
+   "phase": 2.5
+  },
+  {
+   "id": "b-d",
+   "path": "M500,254 L500,334",
+   "from": "n2",
+   "to": "n2",
+   "label": "yes",
+   "labelAt": [
+    514.0,
+    288.0,
+    "start"
+   ],
+   "hue": "teal",
+   "phase": 1.5
+  },
+  {
+   "id": "d-e",
+   "path": "M578,400 L676,400",
+   "from": "n4",
+   "to": "n5",
+   "label": "yes",
+   "labelAt": [
+    627.0,
+    386.0,
+    "middle"
+   ],
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "d-f",
+   "path": "M500,504 L500,581",
+   "from": "n4",
+   "to": "n4",
+   "label": "no",
+   "labelAt": [
+    514.0,
+    538.0,
+    "start"
+   ],
+   "hue": "pink",
+   "phase": 2.5
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "alt": "The retry is judged against state the first attempt already changed, so a successful transfer reports as ineligible.",
+ "desc": "A client sends transfer ref-42 and the service settles it, moving the ledger balance from 100 to 0. The response is lost, so the client retries. The service judges the retry against the current balance of 0 and rejects it, although the money already moved.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 922
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 50.0,
+   "w": 920.0,
+   "h": 240.0,
+   "hue": "blue",
+   "title": "Client"
+  },
+  {
+   "x": 40.0,
+   "y": 346.0,
+   "w": 920.0,
+   "h": 240.0,
+   "hue": "pink",
+   "title": "Transfer service"
+  },
+  {
+   "x": 40.0,
+   "y": 642.0,
+   "w": 920.0,
+   "h": 240.0,
+   "hue": "teal",
+   "title": "Ledger"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "user",
+   "x": 170,
+   "y": 150,
+   "label": "Send",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "ref-42, 100"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "gear",
+   "x": 390,
+   "y": 446,
+   "label": "Settle",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "First attempt"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "database",
+   "x": 390,
+   "y": 742,
+   "label": "Balance 100 to 0",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Money moved"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "phone",
+   "x": 610,
+   "y": 150,
+   "label": "Retry",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Response was lost"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "gear",
+   "x": 830,
+   "y": 446,
+   "label": "Judge retry",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Against current state"
+   ],
+   "subSize": 19,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n6",
+   "icon": "database",
+   "x": 830,
+   "y": 742,
+   "label": "Balance = 0",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Read now"
+   ],
+   "subSize": 19,
+   "step": 6,
+   "phase": 5.5
+  },
+  {
+   "id": "n7",
+   "icon": "chat",
+   "x": 830,
+   "y": 150,
+   "label": "Rejected",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Told it failed"
+   ],
+   "subSize": 19,
+   "step": 7,
+   "phase": 6.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "c0-s1",
+   "path": "M186,272 V325 H374 V381",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "s1-l1",
+   "path": "M390,568 V677",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "s1-c2",
+   "path": "M406,383 V311 H594 V278",
+   "from": "n2",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "c2-s3",
+   "path": "M626,272 V325 H814 V381",
+   "from": "n4",
+   "to": "n5",
+   "phase": 4.5
+  },
+  {
+   "id": "s3-l3",
+   "path": "M830,568 V677",
+   "from": "n5",
+   "to": "n6",
+   "phase": 5.5
+  },
+  {
+   "id": "s3-c3",
+   "path": "M830,383 V278",
+   "from": "n5",
+   "to": "n7",
+   "phase": 6.5
+  }
+ ]
+}

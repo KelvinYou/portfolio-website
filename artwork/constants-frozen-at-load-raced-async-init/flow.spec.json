@@ -1,0 +1,144 @@
+{
+ "alt": "The constant is computed while the library returns blanks and is never recomputed.",
+ "desc": "A labels module builds a constant at import time while the translation library is not ready and returns blanks. The constant is frozen with blank values. When the library finishes initializing, components still read blank labels.",
+ "bare": true,
+ "crop": true,
+ "canvas": {
+  "w": 1000,
+  "h": 994
+ },
+ "depth": true,
+ "panels": [
+  {
+   "x": 40.0,
+   "y": 50.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "blue",
+   "title": "Labels module"
+  },
+  {
+   "x": 40.0,
+   "y": 370.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "pink",
+   "title": "i18n library"
+  },
+  {
+   "x": 40.0,
+   "y": 690.0,
+   "w": 920.0,
+   "h": 264.0,
+   "hue": "teal",
+   "title": "Components"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 170,
+   "y": 174,
+   "label": "Build constant",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "At import time"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "globe",
+   "x": 170,
+   "y": 494,
+   "label": "Not ready",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Returns blank"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "lock",
+   "x": 390,
+   "y": 174,
+   "label": "Frozen",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Blank values kept"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n4",
+   "icon": "globe",
+   "x": 610,
+   "y": 494,
+   "label": "Init completes",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Translations ready"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n5",
+   "icon": "browser",
+   "x": 830,
+   "y": 814,
+   "label": "Read label",
+   "labelSize": 24,
+   "labelDy": 86,
+   "sub": [
+    "Blank, forever"
+   ],
+   "subSize": 19,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "m0-i0",
+   "path": "M170,296 V429",
+   "from": "n1",
+   "to": "n2",
+   "phase": 1.5
+  },
+  {
+   "id": "i0-m1",
+   "path": "M186,431 V335 H374 V302",
+   "from": "n2",
+   "to": "n3",
+   "phase": 2.5
+  },
+  {
+   "id": "i0-i2",
+   "path": "M228,494 H540",
+   "from": "n2",
+   "to": "n4",
+   "phase": 3.5
+  },
+  {
+   "id": "m1-c3",
+   "path": "M406,296 V349 H814 V749",
+   "from": "n3",
+   "to": "n5",
+   "phase": 4.5
+  }
+ ]
+}
