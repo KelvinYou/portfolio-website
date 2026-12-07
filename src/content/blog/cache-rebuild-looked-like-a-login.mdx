@@ -38,7 +38,7 @@ That last row is the whole bug. By the time the callback runs, both causes look 
 
 ## What actually broke it
 
-![A user with one valid session makes a request. The session cache entry was evicted and gets recomputed. The invalidation feature reads the rebuild as a new login and logs the user out.](/images/blogs/cache-rebuild-looked-like-a-login/flow-v3.svg "A cache eviction produces the same downstream signal as authentication, so the invalidation fires against the only session.")
+![A user with one valid session makes a request. The session cache entry was evicted and gets recomputed. The invalidation feature reads the rebuild as a new login and logs the user out.](/images/blogs/cache-rebuild-looked-like-a-login/flow-v4.svg "A cache eviction produces the same downstream signal as authentication, so the invalidation fires against the only session.")
 
 The feature did exactly what it was designed to do — kick out the old session. There was no old session. There was one session, and the system invalidated it against itself.
 
