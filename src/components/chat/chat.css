@@ -1,0 +1,357 @@
+/* ==============================
+   CHAT LAYER — "Signal Core"
+   The assistant's own surface on top of the cinematic layer: a living core
+   (state orb), a beam of light that orbits borders, and the streaming caret.
+   Motion choreography lives in the chat components (GSAP); this file owns
+   the looping, CSS-only pieces. Reduced motion stops every loop.
+   ============================== */
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---------- Beam border: a comet of light running around the edge ---------- */
+/* Needs a positioned host: add `relative` (or `fixed`) beside it. This file
+   is unlayered, so setting `position` here would beat every Tailwind utility. */
+.chat-beam {
+  isolation: isolate;
+}
+.chat-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 250deg,
+    rgba(124, 92, 255, 0.9) 300deg,
+    #00f0ff 340deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--beam-opacity, 0.55);
+  transition: opacity 400ms ease;
+  animation: chat-beam-spin var(--beam-speed, 6s) linear infinite;
+  pointer-events: none;
+}
+.chat-beam:hover,
+.chat-beam:focus-within,
+.chat-beam[data-live="true"] {
+  --beam-opacity: 1;
+  --beam-speed: 2.6s;
+}
+@keyframes chat-beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+/* ---------- The core: the assistant's state, drawn as light ---------- */
+.chat-core {
+  --core-size: 2rem;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--core-size);
+  height: var(--core-size);
+  flex-shrink: 0;
+}
+.chat-core__orb {
+  position: absolute;
+  inset: 18%;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 35% 30%, #ffffff 0%, rgba(255, 255, 255, 0) 28%),
+    radial-gradient(circle at 50% 55%, #00f0ff 0%, #2e8bff 40%, #7c5cff 78%, #2a1866 100%);
+  box-shadow:
+    0 0 calc(var(--core-size) * 0.35) rgba(0, 240, 255, 0.55),
+    0 0 calc(var(--core-size) * 0.8) rgba(124, 92, 255, 0.35);
+  animation: chat-core-breathe 3.6s ease-in-out infinite;
+}
+.chat-core__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background: conic-gradient(from 0deg, transparent 0 55%, #00f0ff 80%, transparent 100%) border-box;
+  -webkit-mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: chat-core-spin 5s linear infinite;
+}
+.chat-core__ring--b {
+  inset: -14%;
+  opacity: 0.55;
+  background: conic-gradient(from 180deg, transparent 0 60%, #a28bff 85%, transparent 100%) border-box;
+  animation-duration: 8s;
+  animation-direction: reverse;
+}
+.chat-core[data-state="thinking"] .chat-core__ring {
+  animation-duration: 0.9s;
+}
+.chat-core[data-state="thinking"] .chat-core__ring--b {
+  animation-duration: 1.4s;
+  opacity: 1;
+}
+.chat-core[data-state="thinking"] .chat-core__orb {
+  animation: chat-core-think 0.9s ease-in-out infinite;
+}
+.chat-core[data-state="speaking"] .chat-core__orb {
+  animation: chat-core-speak 0.45s ease-in-out infinite alternate;
+}
+.chat-core[data-state="speaking"] .chat-core__ring {
+  animation-duration: 2s;
+}
+@keyframes chat-core-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes chat-core-breathe {
+  0%,
+  100% {
+    transform: scale(0.92);
+    filter: saturate(1);
+  }
+  50% {
+    transform: scale(1.04);
+    filter: saturate(1.3);
+  }
+}
+@keyframes chat-core-think {
+  0%,
+  100% {
+    transform: scale(0.8);
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    transform: scale(1.05);
+    filter: hue-rotate(40deg) brightness(1.25);
+  }
+}
+@keyframes chat-core-speak {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- Panel atmosphere: aurora behind the conversation ---------- */
+.chat-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.chat-aurora::before,
+.chat-aurora::after {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+.chat-aurora::before {
+  top: -30%;
+  left: -15%;
+  background: radial-gradient(circle, var(--glow-a), transparent 65%);
+  animation: chat-aurora-a 18s ease-in-out infinite alternate;
+}
+.chat-aurora::after {
+  right: -20%;
+  bottom: -35%;
+  background: radial-gradient(circle, var(--glow-b), transparent 65%);
+  animation: chat-aurora-b 22s ease-in-out infinite alternate;
+}
+.chat-aurora[data-live="true"]::before,
+.chat-aurora[data-live="true"]::after {
+  opacity: 0.95;
+  animation-duration: 6s;
+}
+@keyframes chat-aurora-a {
+  to {
+    transform: translate3d(25%, 20%, 0) scale(1.2);
+  }
+}
+@keyframes chat-aurora-b {
+  to {
+    transform: translate3d(-20%, -15%, 0) scale(1.15);
+  }
+}
+
+/* Fine grid that fades out from the top: an instrument panel, not a page. */
+.chat-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--glass-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glass-border) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* A scan line that sweeps the header while an answer is in flight. */
+.chat-scan {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.chat-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #00f0ff, #a28bff, transparent);
+  transform: translateX(-100%);
+  opacity: 0;
+}
+.chat-scan[data-live="true"]::after {
+  opacity: 1;
+  animation: chat-scan-sweep 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes chat-scan-sweep {
+  to {
+    transform: translateX(260%);
+  }
+}
+
+/* ---------- Streaming caret after the last streamed glyph ---------- */
+.chat-caret > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.2em;
+  vertical-align: -0.18em;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #00f0ff, #7c5cff);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.7);
+  animation: chat-caret-blink 0.9s steps(2, jump-none) infinite;
+}
+@keyframes chat-caret-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Thinking: three bars that wave. */
+.chat-wave {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+.chat-wave > span {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #00f0ff, #7c5cff);
+  transform-origin: bottom;
+  animation: chat-wave 0.9s ease-in-out infinite;
+}
+.chat-wave > span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.chat-wave > span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.chat-wave > span:nth-child(4) {
+  animation-delay: 0.45s;
+}
+@keyframes chat-wave {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* User turn: ink bubble with a lit gradient rim. */
+.chat-bubble-user {
+  background:
+    linear-gradient(var(--foreground), var(--foreground)) padding-box,
+    linear-gradient(135deg, #00f0ff, #7c5cff) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 10px 30px -12px rgba(0, 240, 255, 0.45);
+}
+
+/* Gradient hairline down the left of an assistant answer. */
+.chat-answer-rail {
+  position: relative;
+}
+.chat-answer-rail::before {
+  content: "";
+  position: absolute;
+  top: 2.25rem;
+  bottom: 0.25rem;
+  left: 0.75rem;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.6), rgba(124, 92, 255, 0.25) 60%, transparent);
+  transform-origin: top;
+  transform: scaleY(var(--rail, 1));
+}
+
+/* Inside a clipped panel the beam sits on the padding edge. */
+.chat-beam--inset::before {
+  inset: 0;
+}
+
+/* Skeleton bar: a band of cyan light sweeping a muted track. */
+.chat-skel {
+  background: linear-gradient(
+      100deg,
+      var(--muted) 30%,
+      color-mix(in oklab, #00f0ff 35%, var(--muted)) 50%,
+      var(--muted) 70%
+    )
+    0 0 / 250% 100%;
+  animation: chat-skel 1.6s ease-in-out infinite;
+}
+@keyframes chat-skel {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-skel,
+  .chat-beam::before,
+  .chat-core__orb,
+  .chat-core__ring,
+  .chat-aurora::before,
+  .chat-aurora::after,
+  .chat-scan::after,
+  .chat-caret > :last-child::after,
+  .chat-wave > span {
+    animation: none !important;
+  }
+  .chat-wave > span {
+    transform: scaleY(0.6);
+  }
+}

@@ -1,14 +1,21 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { experiences } from "@/constants";
+import { useScrollDrawnRules } from "@/lib/use-scroll-drawn-rules";
+import { tenureMonths } from "@/lib/utils";
+import { ChapterRail } from "@/components/experience/chapter-rail";
 import { ExperienceEntry } from "@/components/experience/experience-entry";
+import { useExperienceMotion } from "@/components/experience/use-experience-motion";
 import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
-import { cn } from "@/lib/utils";
 
+/**
+ * The career as a reel of chapters. On wide screens a sticky rail tracks the
+ * role at the reading line (rolling year, scrubbed spine); every role is a lit
+ * glass card whose headline always shows. Only the latest opens by default —
+ * all five laid out flat ran to ~3,900px and buried the one a reader came for.
+ */
 export function ExperiencesSection({
   postTitles,
 }: {
@@ -16,79 +23,76 @@ export function ExperiencesSection({
   postTitles?: Record<string, string>;
 }) {
   const t = useTranslations("sections");
-  const [showEarlier, setShowEarlier] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const [openIds, setOpenIds] = useState<Set<string>>(
+    () => new Set(experiences[0] ? [experiences[0].id] : []),
+  );
 
-  // Only the latest role is open by default. All five laid out flat ran to
-  // ~3,900px — longer than every other section combined — and buried the one
-  // a reader came for under the ones they skim.
-  const [latest, ...earlier] = experiences;
+  const maxMonths = useMemo(
+    () =>
+      Math.max(
+        1,
+        ...experiences.map((e) => tenureMonths(e.startDate, e.endDate)),
+      ),
+    [],
+  );
+
+  const toggle = useCallback((id: string) => {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const labels = useMemo(
+    () => ({
+      open: t("experience_details"),
+      close: t("experience_details_hide"),
+      now: "NOW",
+    }),
+    [t],
+  );
+
+  useExperienceMotion(sectionRef, setActive);
+  useScrollDrawnRules(sectionRef);
 
   return (
-    <section id="experience">
+    <section id="experience" ref={sectionRef} className="py-32 md:py-40">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <UnifiedSectionHeader
+          index="04"
           title={t("experience_title")}
           subtitle={t("experience_subtitle")}
         />
 
-        {/* Roles are stored newest first, so the current one leads and takes the
-            heavier rule — the same weighting the projects ledger gives its lead. */}
-        <div className="max-w-5xl">
-          {latest && (
-            <ExperienceEntry
-              experience={latest}
-              isCurrent={!latest.endDate}
-              postTitles={postTitles}
-            />
-          )}
-        </div>
+        <div className="grid gap-12 lg:grid-cols-[15rem_minmax(0,1fr)] xl:gap-20">
+          <ChapterRail
+            roles={experiences}
+            active={active}
+            label={t("experience_chapters")}
+            now={labels.now}
+          />
 
-        {earlier.length > 0 && (
-          <div className="max-w-5xl">
-            <button
-              type="button"
-              onClick={() => setShowEarlier((v) => !v)}
-              aria-expanded={showEarlier}
-              aria-controls="earlier-roles"
-              className="mt-6 inline-flex items-center gap-2 border-b border-border pb-1 text-[13px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground"
-            >
-              {showEarlier
-                ? t("experience_earlier_hide")
-                : t("experience_earlier", { count: earlier.length })}
-              <ChevronDown
-                className={cn(
-                  "size-3.5 transition-transform duration-300",
-                  showEarlier && "rotate-180",
-                )}
-                aria-hidden
+          <div data-role-list="" className="max-w-4xl space-y-8 md:space-y-10">
+            {experiences.map((exp, index) => (
+              <ExperienceEntry
+                key={exp.id}
+                experience={exp}
+                index={index}
+                total={experiences.length}
+                maxMonths={maxMonths}
+                isCurrent={!exp.endDate}
+                open={openIds.has(exp.id)}
+                onToggle={toggle}
+                labels={labels}
+                postTitles={postTitles}
               />
-            </button>
-
-            <AnimatePresence initial={false}>
-              {showEarlier && (
-                <motion.div
-                  id="earlier-roles"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="overflow-hidden"
-                >
-                  <div>
-                    {earlier.map((exp) => (
-                      <ExperienceEntry
-                        key={`${exp.company}-${exp.startDate}`}
-                        experience={exp}
-                        isCurrent={false}
-                        postTitles={postTitles}
-                      />
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

@@ -13,6 +13,7 @@ This directory owns durable project knowledge. `AGENTS.md` stays a short instruc
 | Blog publishing or MDX behavior | [Blog system](blog.md) |
 | Ask-about-Kelvin AI chat, its cost and limits | [AI chat](ai-chat.md) |
 | Public MCP endpoint (`/api/mcp`): tools, data, limits, how to connect | [MCP server](mcp.md) |
+| Canonical/hreflang, JSON-LD, `llms.txt`, ARD manifest, AEO/GEO and agentic audits | [Search and agent discovery](seo.md) |
 | Chat redesign: generative-UI answers, full-screen overlay, hero input (implemented) | [Generative UI design](design/ai-chat-generative-ui.md) |
 | Next chat phase: JD Matcher and public eval page (draft) | [JD Matcher & evals design](design/jd-matcher-and-chat-evals.md) |
 | End-to-end tests, the chat mock, axe checks | [Testing](testing.md) |

@@ -1,34 +1,27 @@
 "use client";
 
-import { ArrowUpRight, Check, Copy, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { memo, useState } from "react";
+import { memo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
 import { AnswerCards, CardSkeleton } from "@/components/chat/chat-cards";
-import type { AnswerData, ChatUIMessage } from "@/lib/chat/card-types";
+import { ChatCore } from "@/components/chat/chat-core";
+import {
+  useFirstMount,
+  usePopIn,
+  useTurnEnter,
+} from "@/components/chat/chat-motion";
+import { answerOf, messageText } from "@/components/chat/message-parts";
+import type { ChatUIMessage } from "@/lib/chat/card-types";
+import { cn } from "@/lib/utils";
+
+export { answerOf, messageText };
 
 export interface ChatMessageProps {
   message: ChatUIMessage;
   /** True while this message is still being produced. */
   pending: boolean;
-}
-
-/** Plain text parts only — what a user typed, or a non-tool fallback reply. */
-export function messageText(message: ChatUIMessage): string {
-  return message.parts
-    .map((part) => (part.type === "text" ? part.text : ""))
-    .join("");
-}
-
-/** The resolved `answer` of an assistant message, once the server returned it. */
-export function answerOf(message: ChatUIMessage): AnswerData | null {
-  for (const part of message.parts) {
-    if (part.type === "tool-answer" && part.state === "output-available") {
-      return part.output;
-    }
-  }
-  return null;
 }
 
 /** The model's words so far: the answer text, else any plain text parts. */
@@ -50,12 +43,15 @@ export const ChatMessage = memo(function ChatMessage({
 }: ChatMessageProps) {
   const t = useTranslations("chat");
   const [copied, setCopied] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const fresh = useFirstMount(message.id);
+  useTurnEnter(root, message.role === "user" ? "user" : "assistant", fresh);
   const text = wordsOf(message);
 
   if (message.role === "user") {
     return (
-      <div className="flex justify-end">
-        <p className="max-w-[85%] rounded-2xl rounded-br-md bg-foreground px-3.5 py-2 text-sm leading-relaxed whitespace-pre-wrap text-background">
+      <div ref={root} className="flex justify-end">
+        <p className="chat-bubble-user max-w-[85%] rounded-3xl rounded-br-md px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap text-background">
           {text}
         </p>
       </div>
@@ -78,16 +74,23 @@ export const ChatMessage = memo(function ChatMessage({
   }
 
   return (
-    <div className="group flex gap-3">
-      <span
-        aria-hidden
-        className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-border"
-      >
-        <Sparkles className="size-3" />
+    <div
+      ref={root}
+      className="chat-answer-rail group flex gap-3"
+      style={{ "--rail": 1 } as React.CSSProperties}
+    >
+      <span data-t="core" className="mt-0.5 inline-flex">
+        <ChatCore state={pending ? "speaking" : "idle"} size={26} />
       </span>
-      <div className="min-w-0 flex-1 space-y-3">
+      <div className="min-w-0 flex-1 space-y-4">
         {text && (
-          <div className="text-[15px] leading-relaxed text-foreground [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-4 [&_p+p]:mt-2 [&_strong]:font-semibold">
+          <div
+            data-t="words"
+            className={cn(
+              "text-[15px] leading-relaxed text-foreground [&_a]:underline [&_a]:decoration-primary-ink/40 [&_a]:underline-offset-4 [&_p+p]:mt-2 [&_strong]:font-semibold [&_strong]:text-primary-ink",
+              pending && !answer && "chat-caret",
+            )}
+          >
             {/* Markdown only matters for a plain-text fallback reply; the
                 answer tool's text is asked to carry no markup. */}
             <ReactMarkdown
@@ -107,12 +110,12 @@ export const ChatMessage = memo(function ChatMessage({
           <p className="text-sm text-muted-foreground">{t("answer_failed")}</p>
         )}
         {awaitingCards && pending && <CardSkeleton />}
-        {answer && <AnswerCards answer={answer} />}
+        {answer && <AnswerCards answer={answer} animate={fresh} />}
         {!pending && text && (
           <button
             type="button"
             onClick={copy}
-            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs text-muted-foreground opacity-100 transition-opacity hover:text-foreground focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+            className="inline-flex items-center gap-1 rounded-full px-2 py-1 font-mono text-[11px] tracking-wide text-muted-foreground opacity-100 transition-[opacity,background-color] hover:bg-[var(--glass)] hover:text-foreground focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
           >
             {copied ? (
               <Check className="size-3" />
@@ -136,28 +139,50 @@ export function FollowUps({
   onAsk: (text: string) => void;
 }) {
   const t = useTranslations("chat");
+  const root = useRef<HTMLDivElement>(null);
+  usePopIn(root);
   return (
-    <div className="pl-9">
-      <p className="mb-2 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
-        {t("follow_ups")}
-      </p>
+    <div ref={root} className="pl-9">
+      <p className="cine-eyebrow mb-3 text-[11px]">{t("follow_ups")}</p>
       <ul className="flex flex-wrap gap-2">
         {questions.map((q) => (
-          <li key={q}>
+          <li key={q} data-pop="">
             <button
               type="button"
               onClick={() => onAsk(q)}
-              className="group inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+              className="chat-beam relative group inline-flex items-center gap-1.5 rounded-full border border-border bg-[var(--glass)] px-3.5 py-1.5 text-left text-xs text-muted-foreground backdrop-blur transition-[color,transform] duration-300 [--beam-opacity:0.25] hover:-translate-y-0.5 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
             >
               {q}
               <ArrowUpRight
-                className="size-3 shrink-0 opacity-50 transition-opacity group-hover:opacity-100"
+                className="size-3 shrink-0 opacity-50 transition-[opacity,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                 aria-hidden
               />
             </button>
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Waiting for the first token: the core spins up and the bars wave. */
+export function ChatThinking({ label }: { label: string }) {
+  const root = useRef<HTMLDivElement>(null);
+  usePopIn(root);
+  return (
+    <div ref={root} className="flex items-center gap-3">
+      <span data-pop="" className="inline-flex">
+        <ChatCore state="thinking" size={26} />
+      </span>
+      <span data-pop="" className="chat-wave" aria-hidden>
+        <span />
+        <span />
+        <span />
+        <span />
+      </span>
+      <p data-pop="" className="text-shimmer font-mono text-xs tracking-wide">
+        {label}
+      </p>
     </div>
   );
 }

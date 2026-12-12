@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { Space_Grotesk } from "next/font/google";
 
 // Shared by the locale layout and by global-not-found.tsx, which replaces the
 // root layout outright and so has to declare the document's fonts itself.
@@ -21,23 +22,13 @@ export const openSans = localFont({
   display: "swap",
 });
 
-export const quicksand = localFont({
-  src: [
-    {
-      path: "../../public/assets/fonts/quicksand-v20-latin-300.ttf",
-      weight: "300",
-    },
-    {
-      path: "../../public/assets/fonts/quicksand-v20-latin-regular.ttf",
-      weight: "400",
-    },
-    {
-      path: "../../public/assets/fonts/quicksand-v20-latin-600.ttf",
-      weight: "600",
-    },
-  ],
+// Display face for the cinematic redesign: a tight grotesk reads as "engineered"
+// at poster sizes, where the old rounded Quicksand read as friendly-casual.
+export const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
 
-export const bodyClassName = `${openSans.variable} ${quicksand.variable} font-sans antialiased`;
+export const bodyClassName = `${openSans.variable} ${spaceGrotesk.variable} font-sans antialiased`;

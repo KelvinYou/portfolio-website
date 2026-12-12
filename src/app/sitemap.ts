@@ -1,21 +1,11 @@
 import { MetadataRoute } from "next";
 import { domainPath } from "@/constants";
-import { locales, defaultLocale } from "@/i18n/routing";
+import { languageAlternates } from "@/lib/seo";
 import { getAllPostsMeta } from "@/lib/mdx";
 import dayjs from "dayjs";
 
-function localizedUrl(path: string, locale: string): string {
-  if (locale === defaultLocale) return `${domainPath}${path}`;
-  return `${domainPath}/${locale}${path}`;
-}
-
 function alternates(path: string) {
-  const languages: Record<string, string> = {};
-  for (const locale of locales) {
-    languages[locale] = localizedUrl(path, locale);
-  }
-  languages["x-default"] = localizedUrl(path, defaultLocale);
-  return { languages };
+  return { languages: languageAlternates(path) };
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -59,7 +49,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: dayjs(post.frontmatter.date).toISOString(),
     changeFrequency: "monthly" as const,
     priority: 0.6,
-    alternates: alternates(`/blog/${post.slug}`),
+    // No `alternates`: posts are English only, and /zh and /ms copies
+    // canonicalize to the English URL.
   }));
 
   return [...staticPages, ...blogPages];

@@ -491,3 +491,232 @@ section#home {
   width: 24px;
   height: 24px;
 }
+
+/* ==============================
+   CINEMATIC LAYER (homepage redesign)
+   Atmosphere, glass, gradient type and the spotlight. Owned by
+   src/components/cinematic/; rules in docs/design-system.md.
+   ============================== */
+
+:root {
+  --glow-a: rgba(0, 200, 220, 0.22);
+  --glow-b: rgba(124, 92, 255, 0.16);
+  --glow-c: rgba(0, 240, 255, 0.1);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(12, 12, 20, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --grain-opacity: 0.035;
+  --title-from: #0c0c14;
+  --title-to: #3d3d58;
+}
+
+.dark {
+  --glow-a: rgba(0, 240, 255, 0.16);
+  --glow-b: rgba(124, 92, 255, 0.18);
+  --glow-c: rgba(0, 240, 255, 0.07);
+  --glass: rgba(18, 18, 30, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --grain-opacity: 0.06;
+  --title-from: #ffffff;
+  --title-to: #8d8da8;
+}
+
+/* Fixed atmosphere behind the page: three slow light pools and film grain. */
+.cine-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cine-backdrop::before,
+.cine-backdrop::after {
+  content: "";
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.cine-backdrop::before {
+  top: -30vmax;
+  right: -20vmax;
+  background: radial-gradient(circle, var(--glow-a), transparent 65%);
+  animation: cine-drift-a 26s ease-in-out infinite alternate;
+}
+.cine-backdrop::after {
+  bottom: -35vmax;
+  left: -25vmax;
+  background: radial-gradient(circle, var(--glow-b), transparent 65%);
+  animation: cine-drift-b 32s ease-in-out infinite alternate;
+}
+.cine-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes cine-drift-a {
+  to { transform: translate3d(-12vmax, 10vmax, 0) scale(1.15); }
+}
+@keyframes cine-cue {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(200%); }
+}
+@keyframes cine-drift-b {
+  to { transform: translate3d(14vmax, -8vmax, 0) scale(1.1); }
+}
+
+/* Display type that catches the light: ink at the top, falling to slate. */
+.cine-title {
+  background: linear-gradient(180deg, var(--title-from) 30%, var(--title-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.cine-accent-text {
+  background: linear-gradient(160deg, var(--primary-ink) 20%, #7c5cff 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .cine-accent-text {
+  background-image: linear-gradient(160deg, #00f0ff 20%, #a28bff 95%);
+}
+
+/* Oversized hollow display type: a watermark the content sits in front of. */
+.cine-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--glass-border);
+  opacity: 0.9;
+}
+.dark .cine-outline {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.07);
+}
+
+/* A ledger row that lights up and leans in under the pointer. */
+.cine-row {
+  position: relative;
+  border-radius: 1.25rem;
+  transition:
+    background-color 500ms ease,
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cine-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--primary), #7c5cff);
+  transform: scaleY(0);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cine-row:hover,
+.cine-row:focus-within {
+  background-color: var(--glass);
+}
+.cine-row:hover::after,
+.cine-row:focus-within::after {
+  transform: scaleY(1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cine-row:hover {
+    transform: translateX(0.5rem);
+  }
+}
+
+/* Reading progress: a hairline of light along the top edge. */
+.cine-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--primary), #7c5cff);
+  box-shadow: 0 0 12px var(--glow-a);
+}
+
+/* Glass panel with a 1px top highlight and a gradient hairline border. */
+.cine-glass {
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 30px 80px -40px rgba(0, 0, 0, 0.45);
+}
+
+/* Pointer spotlight: a component sets --mx/--my on pointermove. */
+.cine-spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.cine-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--glow-a),
+    transparent 60%
+  );
+}
+.cine-spotlight:hover::before,
+.cine-spotlight:focus-within::before {
+  opacity: 1;
+}
+
+/* Section eyebrow: index, rule, label. */
+.cine-eyebrow {
+  @apply flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em] text-subtle;
+}
+.cine-eyebrow::after {
+  content: "";
+  height: 1px;
+  width: 4rem;
+  background: linear-gradient(90deg, var(--primary), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine-backdrop::before,
+  .cine-backdrop::after {
+    animation: none;
+  }
+}
+
+/* Scroll reveals hide content with inline styles; paper never waits for them. */
+@media print {
+  [data-reveal],
+  [data-reveal] *,
+  [data-ap-body] *,
+  [data-ap-body] * * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+  /* Diagram strokes mid-draw carry an inline dash pattern. */
+  [data-ap-body] svg * {
+    stroke-dasharray: none !important;
+  }
+  .cine-backdrop,
+  .cine-grain {
+    display: none;
+  }
+}

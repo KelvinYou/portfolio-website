@@ -29,21 +29,25 @@ test.describe("homepage", () => {
     await expect(page.getByText("--what-i-ship")).toHaveCount(0);
     await expect(hero.getByRole("link", { name: "GitHub" })).toHaveCount(0);
 
-    // Duplicates of the hero's actions wait until it scrolls away.
+    // Duplicates of the hero's actions wait until it scrolls away. The
+    // assistant is one dock: the hero field, which becomes the corner pill.
     const headerResume = page.locator('header a[href="/resume"]').first();
-    const launcher = page.locator("button[aria-haspopup=dialog]");
+    const pill = page.locator("[data-ask-pill]");
     await expect(headerResume).toHaveCSS("opacity", "0");
-    await expect(launcher).toHaveCSS("opacity", "0");
-    expect(await launcher.evaluate((el) => (el as HTMLElement).inert)).toBe(
-      true,
-    );
+    await expect(pill).toHaveCount(0);
 
     await page.locator("#projects").scrollIntoViewIfNeeded();
     await expect(headerResume).toHaveCSS("opacity", "1");
-    await expect(launcher).toHaveCSS("opacity", "1");
-    expect(await launcher.evaluate((el) => (el as HTMLElement).inert)).toBe(
-      false,
-    );
+    await expect(pill).toBeVisible();
+    await expect(hero.locator("[data-ask-slot] input")).toHaveCount(0);
+
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(pill).toHaveCount(0);
+    await expect(
+      hero.getByRole("textbox", {
+        name: "Ask the AI assistant about Kelvin's work",
+      }),
+    ).toBeVisible();
 
     expect(errors).toEqual([]);
   });
@@ -108,9 +112,6 @@ test.describe("homepage", () => {
       "opacity",
       "1",
     );
-    await expect(page.locator("button[aria-haspopup=dialog]")).toHaveCSS(
-      "opacity",
-      "1",
-    );
+    await expect(page.locator("[data-ask-pill]")).toBeVisible();
   });
 });

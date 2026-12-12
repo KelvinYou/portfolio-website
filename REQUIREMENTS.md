@@ -36,21 +36,19 @@
 
 ### 1.1 Purpose
 
-A personal portfolio website for Kelvin You, a Frontend Engineer, to showcase professional experience, projects, skills, education, blog posts, and products/services. The site serves as a digital resume and professional brand.
+A personal portfolio website for Kelvin You, a Frontend Engineer, to showcase professional experience, projects, skills, education, and blog posts. The site serves as a digital resume and professional brand.
 
 ### 1.2 Goals
 
 - **Professional Presence:** Establish a polished online identity targeting senior engineering roles
 - **Content Platform:** Publish technical blog posts in MDX format
 - **Project Showcase:** Display personal and professional projects with details
-- **Lead Generation:** Offer products/services (templates, SaaS) with pricing
 - **Multi-language Reach:** Support English, Chinese (中文), and Malay (Bahasa Melayu)
 
 ### 1.3 Target Audience
 
 - Hiring managers and technical recruiters
 - Fellow engineers and tech community members
-- Potential clients for products/services
 - General visitors exploring the portfolio
 
 ---
@@ -149,17 +147,11 @@ The homepage SHALL render the following sections in order:
 - **FR-04.2:** A download option SHALL be available
 - **FR-04.3:** A "Resume" button SHALL appear in the navbar (desktop only)
 
-### FR-05: Products & Services
+### FR-05: Products & Services (removed)
 
-- **FR-05.1:** The `/products-services` page SHALL display template products with pricing:
-  - Dashboard Pro ($79) — 50+ components, 10+ pages
-  - Landing Suite ($59) — 5 landing pages, SEO-optimized
-- **FR-05.2:** The page SHALL display SaaS pricing tiers for PTIB tuition management:
-  - Starter ($29/mo, 50 students)
-  - Professional ($79/mo, 200 students, highlighted)
-  - Enterprise ($199/mo, unlimited, contact sales)
-- **FR-05.3:** A monthly/annual billing toggle SHALL adjust pricing display
-- **FR-05.4:** A feature comparison table SHALL compare all SaaS tiers (12 features)
+Removed 2026-12-10. The `/products-services` page carried placeholder products,
+prices and a "Your Name" title, was linked from nowhere, and did not serve the
+portfolio's goal. The number is kept so later FR references stay stable.
 
 ### FR-06: Navigation
 
@@ -253,7 +245,6 @@ The homepage SHALL render the following sections in order:
 | `/blog/[slug]` | Main | Static + ISR (3600s) | Individual blog post |
 | `/projects` | Main | Server | Full project listing |
 | `/resume` | Main | Server | PDF resume viewer |
-| `/products-services` | Main | Server | Products & Services landing |
 | `/mdx-editor` | Admin | Server (dev-only) | MDX blog editor |
 | `/zh/*`, `/ms/*` | Main | Server | Localized variants of all pages |
 
@@ -298,7 +289,6 @@ The homepage SHALL render the following sections in order:
 | Blog Components | 2 | `src/components/blog/` |
 | MDX Components | 3 | `src/components/mdx/` |
 | Gallery Components | 5 | `src/components/gallery/` |
-| Products/Services | 10+ | `src/components/products-services/` |
 | Standalone Components | 6 | `src/components/` |
 
 ### 7.3 Section Component Pattern
@@ -794,13 +784,13 @@ These items are observations from the current codebase that may warrant future a
 
 3. **Footer Duplication:** Both `src/components/sections/footer-section.tsx` and `src/components/layout/footer.tsx` exist. The layout footer (with i18n) is the one in use; the section footer appears to be legacy.
 
-4. **Products/Services Metadata:** The page metadata contains `"Your Name"` placeholder instead of "Kelvin You".
+4. **Products/Services Metadata:** Resolved 2026-12-10 — the page was removed.
 
 5. **Blog-Project Linking:** Some blog posts (e.g., `autocomplete-search`) are not cross-referenced via `blogSlugs` in the projects array.
 
 6. **Certifications Display:** `certifications` data exists in `data.ts` but has no visible rendering on any page.
 
-7. **Local Animation Variants:** Several components define animation variants locally instead of importing from `lib/animations.ts` (blog pages, education section, products/services). Consider centralizing.
+7. **Local Animation Variants:** Several components define animation variants locally instead of importing from `lib/animations.ts` (blog pages, education section). Consider centralizing.
 
 8. **i18n for Blog:** Blog content is not dynamically translated — posts are written in a single language each. Consider adding locale-specific blog routing if multi-language blog content grows.
 

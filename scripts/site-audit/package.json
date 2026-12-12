@@ -1,0 +1,16 @@
+{
+  "name": "site-audit",
+  "private": true,
+  "type": "module",
+  "description": "Standalone verification tooling: crawls a running portfolio site and scores its SEO, plus Lighthouse performance, accessibility, best practices and agentic browsing, and AEO/GEO readiness. Not a dependency of the app itself.",
+  "scripts": {
+    "audit": "node audit.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "chrome-launcher": "1.2.3",
+    "lighthouse": "13.7.0",
+    "node-html-parser": "9.0.16",
+    "robots-parser": "3.1.2"
+  }
+}

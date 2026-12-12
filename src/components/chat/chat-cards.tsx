@@ -2,7 +2,9 @@
 
 import { Mail } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useRef, useState } from "react";
+
+import { useCardsEnter } from "@/components/chat/chat-motion";
 
 import {
   ChatLink,
@@ -12,6 +14,7 @@ import {
   eyebrow,
 } from "@/components/chat/chat-record-cards";
 import { MailComposer } from "@/components/base/mail-composer";
+import { moveSpotlight } from "@/components/cinematic/atmosphere";
 import {
   MAX_CARDS_PER_ANSWER,
   type AnswerData,
@@ -31,7 +34,16 @@ import { cn } from "@/lib/utils";
  * merely mention work, so it renders as a one-line action that expands into
  * the composer, and never competes for a card slot.
  */
-export function AnswerCards({ answer }: { answer: AnswerData }) {
+export function AnswerCards({
+  answer,
+  animate = false,
+}: {
+  answer: AnswerData;
+  /** Deal the cards in (first arrival only, not on reopen). */
+  animate?: boolean;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  useCardsEnter(root, animate);
   const linked = new Set(
     [...answer.projects, ...answer.roles].flatMap((x) =>
       x.posts.map((p) => p.slug),
@@ -52,7 +64,7 @@ export function AnswerCards({ answer }: { answer: AnswerData }) {
 
   if (cards.length === 0 && !answer.contact) return null;
   return (
-    <div className="space-y-3">
+    <div ref={root} className="space-y-3">
       {cards}
       {answer.contact && <ContactAction topic={answer.contact} />}
     </div>
@@ -69,7 +81,7 @@ function ContactAction({ topic }: { topic: ContactTopic }) {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="group inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-sm text-foreground transition-colors hover:border-primary/60 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+      className="chat-beam relative group inline-flex items-center gap-2 rounded-full border border-border bg-[var(--glass)] px-4 py-2 text-sm text-foreground backdrop-blur transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
     >
       <Mail
         className="size-4 text-muted-foreground transition-colors group-hover:text-primary-ink"
@@ -82,11 +94,15 @@ function ContactAction({ topic }: { topic: ContactTopic }) {
 
 export function CardSkeleton() {
   return (
-    <div aria-hidden className={cn(cardShell, "animate-pulse space-y-3")}>
-      <div className="h-3 w-24 rounded bg-muted" />
-      <div className="h-5 w-2/3 rounded bg-muted" />
-      <div className="h-3 w-full rounded bg-muted" />
-      <div className="h-3 w-5/6 rounded bg-muted" />
+    <div
+      aria-hidden
+      data-live="true"
+      className={cn(cardShell, "chat-beam relative space-y-3 overflow-hidden")}
+    >
+      <div className="chat-skel h-3 w-24 rounded-full" />
+      <div className="chat-skel h-5 w-2/3 rounded-full" />
+      <div className="chat-skel h-3 w-full rounded-full" />
+      <div className="chat-skel h-3 w-5/6 rounded-full" />
     </div>
   );
 }
@@ -97,7 +113,7 @@ function PostList({ posts }: { posts: PostCardData[] }) {
   const fmt = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
 
   return (
-    <div className={cardShell}>
+    <div className={cardShell} onPointerMove={moveSpotlight}>
       <p className={eyebrow}>{t("card_reading")}</p>
       <ul className="mt-2 divide-y divide-border">
         {posts.map((post) => (
@@ -130,7 +146,7 @@ function SkillDepth({ data }: { data: SkillsCardData }) {
   const gaps = data.skills.filter((s) => s.depth === "gap");
 
   return (
-    <div className={cardShell}>
+    <div className={cardShell} onPointerMove={moveSpotlight}>
       <p className={eyebrow}>{ts(`skills_layer_${data.layer}_label`)}</p>
       <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
         {proven.map(({ name, depth }) => (

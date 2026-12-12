@@ -1,44 +1,35 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { staggerContainerWithTiming, fadeIn } from "@/lib/animations";
+import { CinematicPageHeader } from "@/components/cinematic/page-header";
 import { projects } from "@/constants/data";
 
 export function ProjectsPageHeader() {
   const t = useTranslations("sections");
 
+  // Counted from the array, never spelled out in copy: hardcoded counts went
+  // stale the first time a project was removed.
+  const years = projects.map((project) => project.year);
+  const shipped = projects.filter((project) => project.outcome?.length).length;
+
   return (
-    <motion.header
-      className="mb-16 md:mb-20"
-      initial="hidden"
-      animate="visible"
-      variants={staggerContainerWithTiming(0.12, 0.1)}
+    <CinematicPageHeader
+      eyebrow={t("projects_page_eyebrow")}
+      title={t("projects_page_title")}
+      watermark="Work"
+      stats={[
+        [String(projects.length).padStart(2, "0"), t("projects_stat_total")],
+        [String(shipped).padStart(2, "0"), t("projects_stat_measured")],
+        [
+          `${Math.min(...years)}–${String(Math.max(...years)).slice(2)}`,
+          t("projects_stat_span"),
+        ],
+      ]}
     >
-      <motion.h1
-        className="font-heading text-4xl font-semibold tracking-tight text-foreground md:text-5xl lg:text-6xl"
-        style={{ letterSpacing: "-0.03em", lineHeight: "1.05" }}
-        variants={fadeIn}
-      >
-        {t("projects_page_title")}
-      </motion.h1>
-
-      <motion.p
-        className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted-foreground"
-        variants={fadeIn}
-      >
-        {/* Counted from the array, not spelled out in the copy — the number was
-            hardcoded as "Nine" in three locales and went stale the first time a
-            project was removed. */}
-        {t("projects_page_intro", { count: projects.length })}
-      </motion.p>
-
-      <motion.p
-        className="mt-5 max-w-[52ch] border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground"
-        variants={fadeIn}
-      >
+      <p>{t("projects_page_intro", { count: projects.length })}</p>
+      <p className="mt-5 border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground">
         {t("projects_page_legend")}
-      </motion.p>
-    </motion.header>
+      </p>
+    </CinematicPageHeader>
   );
 }

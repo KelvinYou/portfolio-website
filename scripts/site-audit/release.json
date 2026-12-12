@@ -1,0 +1,43 @@
+{
+  "minimum": {
+    "seo": 100,
+    "performance": 90,
+    "accessibility": 95,
+    "best-practices": 95,
+    "agentic-browsing": 95
+  },
+  "pages": [
+    {
+      "path": "/",
+      "question": "Who is Kelvin You?",
+      "terms": [
+        "Kelvin You",
+        "Kuala Lumpur",
+        "React",
+        "Kotlin"
+      ]
+    },
+    {
+      "path": "/projects",
+      "question": "What has Kelvin You built?",
+      "terms": [
+        "agent"
+      ]
+    },
+    {
+      "path": "/blog",
+      "question": "What does Kelvin You write about?",
+      "terms": [
+        "payments"
+      ]
+    },
+    {
+      "path": "/blog/an-agent-that-audits-my-other-agents",
+      "question": "How does Kelvin You use an agent to audit his other agents?",
+      "terms": [
+        "agent",
+        "audit"
+      ]
+    }
+  ]
+}

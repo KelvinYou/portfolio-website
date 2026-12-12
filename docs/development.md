@@ -51,11 +51,20 @@ Edit `src/constants/data.ts`. The types in `src/types/index.ts` enforce the sche
 npm run build          # Production build (catches type errors, unused imports)
 npm run lint           # ESLint check
 npm run build:analytics # Build with bundle size analysis
+npm run audit:site      # SEO + AEO/GEO scores over the whole site (needs a running server)
 ```
+
+`audit:site` ([`scripts/site-audit/`](../scripts/site-audit/README.md)) has its
+own dependencies: run `cd scripts/site-audit && npm ci` once. It writes
+`scripts/site-audit/out/report.md` (gitignored). Add `--lighthouse all` for
+Lighthouse on every sitemap page; run that against a production server —
+`npm run build && npm start` — never `next dev`. What the checks mean, and a
+known local false positive: [seo.md](seo.md). If a build
+misses a `globals.css` change, delete `.next/` and rebuild (stale Turbopack cache).
 
 ## What NOT To Do
 
-- **Don't install new animation libraries.** Framer Motion handles everything.
+- **Don't install new animation libraries.** GSAP (imported from `@/lib/gsap`) owns homepage motion (hero, reveals, reel, drawn rules); Framer Motion owns disclosure. Pick one of those two.
 - **Don't add a CSS-in-JS library.** Tailwind CSS is the only styling solution.
 - **Don't create global state management.** No Redux/Zustand needed — data is static.
 - **Don't modify Shadcn/ui components** in `src/components/ui/` directly (they get overwritten on update).
@@ -72,10 +81,11 @@ npm run build:analytics # Build with bundle size analysis
 |----------|----------|
 | Framework | next@16, react@19, typescript@5 |
 | Styling | tailwindcss@4, tailwind-merge, clsx, class-variance-authority |
-| Animation | framer-motion@12, react-type-animation |
+| Animation | gsap@3 + @gsap/react, framer-motion@12, react-type-animation |
 | UI Primitives | @radix-ui/* (via shadcn/ui), lucide-react |
 | Blog/MDX | next-mdx-remote, gray-matter, remark-gfm, rehype-slug |
 | Theme | next-themes |
 | PDF | @react-pdf/renderer |
 | Date | dayjs |
+| Audit (dev) | lighthouse, chrome-launcher |
 | Notifications | sonner |

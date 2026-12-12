@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { UnifiedSectionHeader } from "@/components/base/unified-section-header";
 import { quietlyWrongCases } from "@/constants";
 import { Paths } from "@/enums";
+import { moveSpotlight } from "@/components/cinematic/atmosphere";
 
 /**
  * "How I Work", shown rather than claimed.
@@ -36,11 +37,12 @@ export function AboutSection({
   const cases = quietlyWrongCases.filter((c) => postTitles[c.slug]);
 
   return (
-    <section id="about">
+    <section id="about" className="py-32 md:py-40">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid max-w-6xl gap-x-16 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="md:sticky md:top-28 md:self-start">
             <UnifiedSectionHeader
+              index="02"
               title={t("about_heading")}
               subtitle={t("about_hook")}
             />
@@ -56,12 +58,16 @@ export function AboutSection({
             </Link>
           </div>
 
-          <ul className="border-b border-border">
+          <ul data-reveal="stagger" className="space-y-4">
             {cases.map((c) => (
-              <li key={c.id} className="border-t border-border">
+              <li
+                key={c.id}
+                onPointerMove={moveSpotlight}
+                className="cine-glass cine-spotlight transition-transform duration-500 hover:-translate-y-1"
+              >
                 <Link
                   href={`${Paths.Blog}/${c.slug}`}
-                  className="group block py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:py-9"
+                  className="group block rounded-[inherit] p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:p-9"
                 >
                   {/* The system's own report — the part that was wrong. */}
                   <span className="flex items-center gap-2 font-mono text-xs text-subtle">

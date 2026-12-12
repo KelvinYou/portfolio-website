@@ -5,8 +5,15 @@ Paths in this document are relative to the repository root.
 ## Personal mascot
 
 The homepage uses the cartoon technology human as a decorative companion. Export
-only finished transparent WebP assets to `public/images/tech-human/`; preserve
-intrinsic proportions, responsive sizes and empty decorative alt text.
+only finished transparent WebP assets to `public/images/tech-human/v2/`; preserve
+intrinsic proportions, responsive sizes and empty decorative alt text. Each pose
+sits in a 768 px square with the feet at y = 720. A new art set goes in a new
+version folder (`v3/`, …) so cached optimizer and CDN copies cannot serve the
+old poses.
+
+The v2 set (2026-12) is a young-adult restyle: matte black techwear with cyan and
+violet emissive piping and a HUD visor. It was generated with Codex image
+generation from the v1 poses, using `work` as the style reference for the rest.
 
 - **Page pattern:** existing two-column introduction and single-column contact.
 - **Reused components/assets:** hero terminal, buttons, MailComposer, theme tokens,
@@ -33,6 +40,89 @@ The design references the repository's installed `frontend-design` skill and the
 The source photograph and generation records stay private. These are animated
 compositions of static images, not rigged or independently moving facial features.
 
+## Cinematic direction (site-wide)
+
+The homepage is a dark, cinematic reel (adopted 2026-12, replacing the hairline
+ledger); since 2026-12-10 every public route shares it (see "Other routes" below). Both themes stay supported; light is a bright studio version of the same
+layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
+`globals.css`.
+
+- **Atmosphere:** `Atmosphere` wraps the homepage: two slow light pools
+  (`--glow-a` cyan, `--glow-b` violet) and film grain, fixed behind the content.
+- **Type:** poster-scale display headings in `.cine-title` (ink falling to slate);
+  the surname and other single highlights in `.cine-accent-text` (cyan → violet).
+  Apply gradient text per glyph when the glyphs are transformed.
+- **Surfaces:** `.cine-glass` panels (blur, 1px top highlight, gradient hairline);
+  pointer-lit with `.cine-spotlight` + `moveSpotlight`.
+- **Chapters:** `UnifiedSectionHeader` takes `index` — it must match the header's
+  section index (Home is 01).
+- **Key art:** generated images live in `public/images/cinematic/` as compressed
+  JPEG; project covers map by project `id` in `project-card.tsx`. The hero backdrop
+  is a dark-theme-only CSS background so light readers never download it.
+- **Experience chapters:** on `lg` a sticky `ChapterRail` rolls a poster-size
+  start year to the role at the reading line and scrubs an accent spine down the
+  career; each chapter jumps to its card. Roles are `.cine-glass` cards
+  (`experience-entry.tsx`): clip-path opening, title rising a word at a time,
+  measured numbers rolling up from zero, a tenure bar whose length is time served
+  (internships dashed). Only the latest role's detail is open by default; every
+  card has its own disclosure. Motion lives in `use-experience-motion.ts`; the
+  active-chapter tracking runs under reduced motion too (it is information).
+- **Projects reel:** on `lg` with motion allowed, the card viewport pins and scroll
+  drives the cards sideways; otherwise a native snap scroller (desktop) or a stack.
+
+### Other routes
+
+- **Page opening:** `CinematicPageHeader` (`src/components/cinematic/page-header.tsx`)
+  — pulsing eyebrow, per-letter masked title (first glyph in the accent), a giant
+  hollow `.cine-outline` watermark word, a light rule, intro and mono stats; scroll
+  pulls the title back. Used by `/projects` and `/blog`.
+- **Atmosphere:** every route wraps its content in `Atmosphere` (light pools,
+  grain, `data-reveal` choreography); the 404 view draws `.cine-backdrop` itself.
+- **/projects archive** (`src/components/projects/`): systems and products are
+  exhibits — key art (or a generated grid cover with the headline number) on a
+  sticky side, sides alternating; the cover opens by clip-path from its own side,
+  the art drifts inside it, the title rises a word at a time and outcomes roll up
+  (`src/lib/count-up.ts`). Coursework is a bento grid of lit tiles that tip up in
+  batches. Each group note lights a word at a time on scroll (below the fold only)
+  over a hollow parallax numeral. Motion lives in `use-projects-motion.ts`.
+- **Lists:** writing rows are `.cine-row` + `.cine-spotlight` — lit
+  glass and a gradient edge under the pointer, a small lean-in on fine pointers.
+  `/blog` sets each year as a sticky hollow numeral beside its posts on `lg`, and
+  "Start here" as lit glass cards.
+- **Articles:** a reading-progress light (`.cine-progress`, runs under reduced
+  motion too — it is information), title rising a word at a time, a clip-path
+  cover reveal with scroll parallax. The body animates too (owner decision,
+  2026-12-10, replacing "the body never animates"): each top-level MDX block
+  enters once as it scrolls in — paragraphs rise, list items and table rows
+  stagger, headings wipe in, blockquotes slide in with a lit rule, figures open
+  from a clipped frame while diagram strokes draw (solid strokes only; dashed
+  ones fade, so their dash pattern survives), code blocks wipe open. Below the
+  fold and `MOTION_OK` only; print CSS forces everything visible. Owned by
+  `blog/[slug]/article-body-motion.ts`; DrawSVG is registered in `src/lib/gsap.ts`.
+- **404:** the three digits drop in and then drift; the middle one is hollow.
+- **Assistant ("Signal Core", 2026-12-11):** `ChatCore` is the assistant's
+  state as light: an orb in two counter-rotating rings that breathes when idle,
+  spins while it reads and pulses while words stream. Borders carry a `.chat-beam`
+  comet that speeds up while an answer is in flight; the dialog has an aurora,
+  a fading grid and a header scan line. GSAP choreography lives in
+  `chat/chat-motion.ts`: the panel irises open, the greeting rises a word at a
+  time, user turns fly in from the right, answer cards deal in with a tilt and
+  their outcomes roll up (`count-up.ts`). Each message enters once per page
+  session, not again on reopen (or after a reload restores it).
+- **Assistant dock (2026-12-11):** the hero field and the corner launcher are one
+  dock. While the hero slot is on screen the dock is the field; when it leaves,
+  the core orb flies on an arc to the corner and the pill unfurls around it, and
+  back on return (`dock-flight.ts`). A fresh visitor gets starters and a
+  placeholder that types example questions; once a conversation exists the hero
+  shows "Continue · last question · N replies" plus the latest follow-ups, and
+  the pill reads "Continue chat" with a count. Loops are CSS in `chat/chat.css`, which is unlayered:
+  it must not set `position` (it would beat Tailwind utilities). Reduced motion
+  stops every loop and skips the choreography.
+- **LCP rule:** the largest above-the-fold text (lead paragraphs, watermarks)
+  starts at full opacity and animates by transform only. An `opacity: 0` start
+  waits for hydration and held mobile LCP at ~7 s. Keep stable LCP nodes outside
+  a `Suspense` boundary that swaps its fallback on the client (`/blog`).
+
 ## Blog reading treatment
 
 Blog routes use a restrained editorial treatment within the existing theme:
@@ -44,9 +134,9 @@ use the shared `ArticleFigure` frame rather than their own borders or
 backgrounds, so bright illustrations and dark diagrams read as one visual
 language. Article galleries expose labeled thumbnails and a “View all” overview
 so visual minimalism does not hide available content; image controls stay outside
-the artwork. Blog content does not use page-entry opacity animations. This
-treatment is scoped to the blog; homepage section layouts retain their existing
-visual direction. [Blog system](blog.md) owns the interaction details.
+the artwork. The article body uses the scroll entrances described under
+Cinematic direction → Articles; the blog index and article header follow the
+cinematic direction above. [Blog system](blog.md) owns the interaction details.
 
 ### Styling
 - **Framework:** Tailwind CSS v4 with CSS variables.
@@ -61,11 +151,10 @@ visual direction. [Blog system](blog.md) owns the interaction details.
 
 ### Fonts
 - **Body:** Open Sans (`--font-body`), weights 400 / 600 / 700.
-- **Display (h1–h6, `font-heading`):** Quicksand (`--font-display`), weights 300 / 400 / 600.
+- **Display (h1–h6, `font-heading`):** Space Grotesk (`--font-display`), weights 400–700, via `next/font/google`.
 - **Chrome / data:** system monospace (`--font-mono`), for numbers, dates and code only.
-- Both faces are self-hosted from `public/assets/fonts/` via `next/font/local` in `src/app/fonts.ts`.
-- Display type tops out at `font-semibold`. Quicksand ships no heavier file here, so
-  `font-bold` and above are synthesised by the browser and render smeared.
+- The body face is self-hosted from `public/assets/fonts/` via `next/font/local`; both
+  are declared in `src/app/fonts.ts`.
 
 ### Colors (CSS Variables)
 - Tokens live in `src/app/globals.css` (`:root` light, `.dark` dark). Reference them via
@@ -81,21 +170,26 @@ visual direction. [Blog system](blog.md) owns the interaction details.
   - **Live state and data** — the section index fill, the current-role and
     availability dots, the "shipped to paying users" marker, selected chips — plus
     hover/focus rules. Text in the accent uses `--primary-ink`.
-- **Not accent:** the name, headings and decoration. The chat launcher is a `popover`
-  surface. No ambient glows, gradient washes or accent rules under headings.
+- **Cinematic exception:** the cinematic layer spends cyan and violet on light —
+  glows, halos, gradient display type, eyebrow rules (see Cinematic direction).
 
 ### Animations
-- **Library:** Framer Motion v12. `MotionPreferences` (`src/components/layout/motion-preferences.tsx`)
-  wraps the whole (main) layout with `MotionConfig reducedMotion="user"`; do not branch
-  rendered output on `useReducedMotion()` (it mismatches on hydration).
-- **One orchestrated moment.** The hero entrance on first load is the page's only
-  unprompted motion. Sections do not fade in on scroll: content renders visible, so
-  print, full-page capture, link previews and section-index jumps never meet a blank band.
-- **Allowed:** motion that answers the reader — disclosure (earlier roles, menus,
-  sheets), the mascot's pose change on hover/focus, and the section index filling as
-  the page scrolls.
-- **Not allowed:** `whileInView` entrances, magnetic/cursor-following buttons, infinite
-  ambient loops (pulses, floats, glows).
+- **Libraries:** GSAP 3 owns homepage motion; register plugins
+  only in `src/lib/gsap.ts` and gate motion with `gsap.matchMedia()` (`MOTION_OK` /
+  `MOTION_REDUCED`). Framer Motion v12 owns disclosure; `MotionPreferences`
+  (`src/components/layout/motion-preferences.tsx`) wraps the whole (main) layout with
+  `MotionConfig reducedMotion="user"`. Do not branch rendered output on
+  `useReducedMotion()` (it mismatches on hydration).
+- **Homepage motion:** the hero entrance (per-letter name, halo, backdrop) and a
+  scrubbed pull-back as the hero leaves; `data-reveal` / `data-reveal="stagger"`
+  entrances and `data-parallax` drift, all driven by `Atmosphere`; the pinned
+  projects reel; the experience chapter rail and card entrances; tenure bars drawn by `useScrollDrawnRules`; slow ambient drift of
+  the light pools and the halo ring.
+- **Visibility guard:** reveals start hidden only on the client, only below the fold,
+  and only under `MOTION_OK`; print CSS forces `[data-reveal]` visible. Reduced
+  motion gets the finished page with no movement and no ambient loops.
+- **Not allowed:** cursor-following elements that move content, and reveals on
+  anything above the fold.
 
 ### Header chrome
 - **Order (desktop):** logo · section index · Resume · Blog · Projects | language · theme.
