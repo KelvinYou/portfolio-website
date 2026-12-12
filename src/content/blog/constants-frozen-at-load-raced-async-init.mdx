@@ -2,8 +2,11 @@
 title: "Computed Once, Wrong Forever"
 date: "2026-08-21"
 description: "Shared i18n label constants were built once at module load, before the translation library had finished initializing — permanently baking in blank labels that never recomputed once the library actually became ready."
+seoDescription: "i18n label constants were built once at module load, before the translation library finished initializing — baking in blank labels that never recomputed."
 tags: ["JavaScript", "TypeScript", "Correctness", "System Design"]
 author: "Kelvin You"
+topic: "Frontend architecture"
+format: "note"
 ---
 
 **TL;DR**

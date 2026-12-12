@@ -2,12 +2,14 @@
 title: "The Code Under Test Found the Bug in Its Own Golden Set"
 date: "2026-12-06"
 description: "I wrote 15 golden cases for a reconciliation matcher before writing the matcher. The first run failed two of them, and the matcher was right: the cases contradicted each other, and a validator built to catch wrong answers could not see it."
+seoDescription: "I wrote 15 golden cases for a reconciliation matcher before the matcher. It failed two — and the matcher was right: the cases contradicted each other."
 tags: ["Evals", "LLM", "Testing", "Fintech"]
 author: "Kelvin You"
 tldr:
   - "Two independent derivations of the same answer are what make a golden set trustworthy, and one of them can be the code under test."
   - "When a case changes to match the code, the commit has to name the rule from another case that justifies it."
   - "A boundary the cases only imply needs a stated number, and the post should say how much of it is your choice."
+topic: "AI agents & evals"
 ---
 
 **TL;DR**

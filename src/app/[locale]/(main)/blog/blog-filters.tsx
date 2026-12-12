@@ -38,7 +38,7 @@ export function BlogFilters({
   const id = useId();
   return (
     <div className="mb-10 sm:mb-12">
-      <div className="flex flex-wrap items-center gap-x-5 border-b border-border pb-2">
+      <div className="cine-glass flex flex-wrap items-center gap-x-5 gap-y-1 !rounded-2xl px-5 py-1.5 transition-shadow focus-within:shadow-[0_0_0_1px_var(--primary),0_0_40px_-8px_var(--glow-a)] sm:!rounded-full">
         <div className="relative min-w-0 flex-1 basis-44">
           <label htmlFor={id} className="sr-only">
             {t("search_label")}

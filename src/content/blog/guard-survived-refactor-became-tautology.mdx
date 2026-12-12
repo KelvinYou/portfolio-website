@@ -2,8 +2,11 @@
 title: "The Guard Kept Running, It Just Stopped Being Able to Fail"
 date: "2026-08-21"
 description: "A 'not already claimed' safety check survived a service migration with its code intact. What changed underneath it was its input — rewired to a list defined to only ever contain unclaimed records, making the check tautologically always-true."
+seoDescription: "A 'not already claimed' check survived a service migration intact. Its input was rewired to a list of only unclaimed records — so it could no longer fail."
 tags: ["System Design", "Testing", "Fintech"]
 author: "Kelvin You"
+topic: "Payments & data correctness"
+format: "note"
 ---
 
 **TL;DR**

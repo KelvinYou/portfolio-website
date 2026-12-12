@@ -5,11 +5,25 @@ Paths in this document are relative to the repository root.
 ### Blog System
 - **Content:** MDX files in `src/content/blog/`.
 - **Frontmatter:** `title`, `date`, `description`, `tags[]`, `image?`, `author`,
-  plus optional `draft?`, `featured?`, `topic?` and `tldr?` (below). Every loader
-  normalises frontmatter through `toFrontmatter()` in `src/lib/mdx.ts`.
+  plus `topic`, and optional `draft?`, `featured?`, `format?`, `tldr?` and
+  `seoTitle?` / `seoDescription?` (below).
+  Every loader normalises frontmatter through `toFrontmatter()` in `src/lib/mdx.ts`.
+  - `seoTitle` / `seoDescription` replace `title` / `description` in `<title>`,
+    the meta description and social cards only, when the on-page text runs past
+    what a result snippet shows (60 and 160 characters; `npm run audit:site`
+    lists offenders). Shorten the original wording; add no claim the post does
+    not make. The page keeps `title` and `description`.
+  - `topic` is the post's one topic and drives the index filter, the row label
+    and the "Start here" label. Use exactly one of: `AI agents & evals`,
+    `Trading research`, `Payments & data correctness`, `Security & access`,
+    `Testing & verification`, `Frontend architecture`. Add a new topic only when
+    at least three posts need it. A post without one falls back to its first tag.
+  - `tags[]` are keywords for search, SEO, the chat and the MCP server; they are
+    not a filter.
   - `featured: true` lists the post in the index's "Start here" block.
-  - `topic: "Agent systems"` is the short label shown on a featured entry; it
-    falls back to the first tag.
+  - `format: "note"` marks a short incident write-up (one bug, its mechanism,
+    the fix). Notes are collapsed into the index's "Incident notes" block while
+    browsing, and listed inline with a "Note" badge in search or topic results.
   - `tldr: [..]` is up to three "Key points" shown under the description. Take
     them verbatim or trimmed from the post's own closing takeaway section; never
     add a claim, number or opinion the body does not make. More than three are
@@ -22,7 +36,8 @@ Paths in this document are relative to the repository root.
 ## Reading interface
 
 The index uses a centered, single-column archive with date, reading time, title
-and summary. Search and a single topic selector retain their state in the URL.
+and summary. Search and a single topic selector retain their state in the URL; a legacy
+`?topic=<tag>` link still narrows by that tag.
 The topic filter uses the shared Shadcn/Radix `Select` primitive, including its
 label, focus ring, themed popup and selected indicator; do not substitute an
 unstyled native select. Its trigger and options have a minimum 44px target.

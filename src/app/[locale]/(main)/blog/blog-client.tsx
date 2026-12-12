@@ -3,9 +3,11 @@
 import { useTranslations } from "next-intl";
 import { Suspense, useMemo } from "react";
 import { WritingRow } from "@/components/blog/writing-row";
+import { isNote, topicOf } from "@/lib/blog-topic";
 import type { PostIndexEntry } from "@/lib/mdx";
 import { BlogFilters, type Topic } from "./blog-filters";
 import { BlogPageHeader } from "./blog-page-header";
+import { IncidentNotes } from "./incident-notes";
 import { StartHere } from "./start-here";
 import { useBlogFilters } from "./use-blog-filters";
 
@@ -22,21 +24,27 @@ export interface BlogIndexProps extends BlogClientProps {
 function noop() {}
 
 export function BlogClient({ posts }: BlogClientProps) {
+  // The header sits outside the Suspense boundary: the filtered index replaces
+  // the server-rendered fallback after hydration, and a header inside it was
+  // re-created then too, which re-fired LCP at ~5 s on mobile.
   return (
-    <Suspense
-      fallback={
-        <BlogIndex
-          posts={posts}
-          query=""
-          topic={null}
-          onQueryChange={noop}
-          onTopicChange={noop}
-          onClear={noop}
-        />
-      }
-    >
-      <FilteredBlogIndex posts={posts} />
-    </Suspense>
+    <div className="mx-auto max-w-5xl">
+      <BlogPageHeader posts={posts} />
+      <Suspense
+        fallback={
+          <BlogIndex
+            posts={posts}
+            query=""
+            topic={null}
+            onQueryChange={noop}
+            onTopicChange={noop}
+            onClear={noop}
+          />
+        }
+      >
+        <FilteredBlogIndex posts={posts} />
+      </Suspense>
+    </div>
   );
 }
 
@@ -63,22 +71,26 @@ function BlogIndex({
   onClear,
 }: BlogIndexProps) {
   const t = useTranslations("blog");
+  // One topic per post (frontmatter `topic`), not the tag cloud: 57 tags on
+  // 33 posts made a filter that narrowed nothing.
   const topics = useMemo<Topic[]>(() => {
     const counts = new Map<string, number>();
-    for (const post of posts)
-      for (const tag of post.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    for (const post of posts) {
+      const label = topicOf(post);
+      counts.set(label, (counts.get(label) ?? 0) + 1);
+    }
     return [...counts]
-      .filter(([, count]) => count >= 2)
-      .sort(([a], [b]) => a.localeCompare(b))
+      .sort(([, a], [, b]) => b - a)
       .map(([tag, count]) => ({ tag, count }));
   }, [posts]);
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return posts.filter(
       (post) =>
-        (!topic || post.tags.includes(topic)) &&
+        // An old `?topic=<tag>` link still narrows by that tag.
+        (!topic || topicOf(post) === topic || post.tags.includes(topic)) &&
         (!q ||
-          [post.title, post.description, ...post.tags]
+          [post.title, post.description, topicOf(post), ...post.tags]
             .join(" ")
             .toLowerCase()
             .includes(q)),
@@ -91,18 +103,27 @@ function BlogIndex({
   // A search or topic is a request for specific results; the curated block
   // would only push them down.
   const browsing = !query.trim() && !topic;
+  // Browsing shows essays by year and collapses the short notes beneath them;
+  // a search or topic lists every match inline.
+  const listed = useMemo(
+    () => (browsing ? filtered.filter((post) => !isNote(post)) : filtered),
+    [browsing, filtered],
+  );
+  const notes = useMemo(
+    () => (browsing ? filtered.filter(isNote) : []),
+    [browsing, filtered],
+  );
   const years = useMemo(() => {
     const groups = new Map<number, PostIndexEntry[]>();
-    for (const post of filtered) {
+    for (const post of listed) {
       const year = new Date(post.date).getFullYear();
       groups.set(year, [...(groups.get(year) ?? []), post]);
     }
     return [...groups].sort(([a], [b]) => b - a);
-  }, [filtered]);
+  }, [listed]);
 
   return (
-    <div className="mx-auto max-w-[46rem]">
-      <BlogPageHeader />
+    <div>
       <BlogFilters
         query={query}
         onQueryChange={onQueryChange}
@@ -131,11 +152,29 @@ function BlogIndex({
         </div>
       ) : (
         years.map(([year, entries]) => (
-          <div key={year} className="mb-12 sm:mb-16">
-            <h2 className="mb-1 font-sans text-sm font-medium text-muted-foreground">
-              {year}
+          // The year rides beside its posts as a giant hollow numeral on wide
+          // screens; the list keeps the narrow reading measure.
+          <div
+            key={year}
+            className="mb-12 grid gap-x-12 sm:mb-16 lg:grid-cols-[12rem_minmax(0,46rem)]"
+          >
+            <h2 className="mb-1 lg:mb-0">
+              <span className="font-mono text-sm text-muted-foreground lg:hidden">
+                {year}
+              </span>
+              <span className="hidden lg:sticky lg:top-28 lg:block">
+                <span
+                  aria-hidden="true"
+                  className="cine-title block font-heading text-8xl font-bold leading-none tracking-[-0.06em]"
+                >
+                  {String(year).slice(2)}
+                </span>
+                <span className="mt-3 block font-mono text-xs uppercase tracking-[0.2em] text-subtle">
+                  {year} · {entries.length}
+                </span>
+              </span>
             </h2>
-            <ul>
+            <ul data-reveal="stagger">
               {entries.map((post) => (
                 <WritingRow key={post.slug} post={post} />
               ))}
@@ -143,6 +182,7 @@ function BlogIndex({
           </div>
         ))
       )}
+      {notes.length > 0 && <IncidentNotes notes={notes} />}
     </div>
   );
 }

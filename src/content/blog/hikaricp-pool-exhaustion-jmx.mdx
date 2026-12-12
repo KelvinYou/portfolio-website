@@ -2,8 +2,12 @@
 title: "The Pool Wasn't Out of Connections, It Was Out of the Right Ones"
 date: "2026-08-21"
 description: "Peak-hour database errors read as an undersized connection pool by default. HikariCP's JMX metrics separate three different failures — real saturation, a leak, and dead connections — and only one of them is fixed by a bigger pool."
+seoTitle: "HikariCP: Not Out of Connections, Out of the Right Ones"
+seoDescription: "Peak-hour DB errors read as an undersized pool. HikariCP's JMX metrics separate saturation, a leak and dead connections — a bigger pool fixes only one."
 tags: ["Java", "HikariCP", "Databases", "System Design"]
 author: "Kelvin You"
+topic: "Payments & data correctness"
+format: "note"
 ---
 
 *A technique note, not a post-mortem: there is no specific incident behind it, and no numbers from one.*

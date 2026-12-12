@@ -11,7 +11,15 @@ import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Atmosphere } from "@/components/cinematic/atmosphere";
+import {
+  ARTICLE_FADE,
+  ARTICLE_LEAD,
+  ArticleTitle,
+  useArticleMotion,
+} from "./article-motion";
+import { useArticleBodyMotion } from "./article-body-motion";
 import { KeyPoints } from "./key-points";
 import { ArticleOutline, ArticleRail } from "./toc";
 
@@ -38,66 +46,91 @@ export function BlogPostClient({
 }: BlogPostClientProps) {
   const t = useTranslations("blog");
   const activeId = useActiveHeading(toc);
+  const root = useRef<HTMLDivElement>(null);
+  useArticleMotion(root);
+  useArticleBodyMotion(root);
   return (
-    <main className="mx-auto max-w-[46rem] px-5 pb-20 pt-24 text-foreground sm:px-8 sm:pb-28 sm:pt-28">
-      <Link
-        href="/blog"
-        className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+    <Atmosphere>
+      {/* A div: the layout's <main> already wraps every page. */}
+      <div
+        ref={root}
+        className="mx-auto max-w-[46rem] px-5 pb-20 pt-24 text-foreground sm:px-8 sm:pb-28 sm:pt-28"
       >
-        <ArrowLeft className="size-3.5" aria-hidden="true" />
-        {t("back")}
-      </Link>
-      {/* The rail is positioned against this wrapper, so it stays beside the
+        <div data-ap-progress="" aria-hidden="true" className="cine-progress" />
+        <Link
+          href="/blog"
+          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary-ink"
+        >
+          <ArrowLeft
+            className="size-3.5 transition-transform duration-300 group-hover:-translate-x-1"
+            aria-hidden="true"
+          />
+          {t("back")}
+        </Link>
+        {/* The rail is positioned against this wrapper, so it stays beside the
           title and article and stops before sharing and comments. */}
-      <div className="relative">
-        <ArticleRail
-          toc={toc}
-          activeId={activeId}
-          onItemClick={scrollToHeading}
-        />
-        <header className="mt-7 sm:mt-10">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
-            <time dateTime={frontmatter.date}>
-              {formatDate(frontmatter.date)}
-            </time>
-            <span aria-hidden="true">·</span>
-            <span>{t("minutes", { count: readingMinutes })}</span>
-            <ViewCounter slug={slug} />
-          </p>
-          <h1 className="mt-4 text-balance font-sans text-[2rem] font-semibold leading-[1.17] tracking-[-0.035em] sm:text-[2.75rem]">
-            {frontmatter.title}
-          </h1>
-          {frontmatter.description && (
-            <p className="mt-5 text-[17px] leading-[1.7] text-muted-foreground sm:text-lg">
-              {frontmatter.description}
-            </p>
-          )}
-          <KeyPoints items={frontmatter.tldr} />
-          <ArticleOutline
+        <div className="relative">
+          <ArticleRail
             toc={toc}
             activeId={activeId}
             onItemClick={scrollToHeading}
           />
-        </header>
-        {frontmatter.image && (
-          <div className="mt-8 overflow-hidden rounded-sm sm:mt-10">
-            <Image
-              src={frontmatter.image}
-              alt={frontmatter.title}
-              width={1600}
-              height={900}
-              className="h-auto w-full"
-              sizes="(min-width: 768px) 42rem, 100vw"
-              priority
+          <header className="mt-7 sm:mt-10">
+            <p
+              {...ARTICLE_FADE}
+              className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground"
+            >
+              <span className="relative mr-1 flex h-1.5 w-1.5">
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
+              </span>
+              <time dateTime={frontmatter.date}>
+                {formatDate(frontmatter.date)}
+              </time>
+              <span aria-hidden="true">·</span>
+              <span>{t("minutes", { count: readingMinutes })}</span>
+              <ViewCounter slug={slug} />
+            </p>
+            <ArticleTitle title={frontmatter.title} />
+            {frontmatter.description && (
+              <p
+                {...ARTICLE_LEAD}
+                className="mt-6 text-[17px] leading-[1.7] text-muted-foreground sm:text-lg"
+              >
+                {frontmatter.description}
+              </p>
+            )}
+            <KeyPoints items={frontmatter.tldr} />
+            <ArticleOutline
+              toc={toc}
+              activeId={activeId}
+              onItemClick={scrollToHeading}
             />
-          </div>
-        )}
-        <article className="mdx-body mt-9 sm:mt-12">{children}</article>
+          </header>
+          {frontmatter.image && (
+            <div
+              data-ap-cover=""
+              className="cine-glass mt-8 overflow-hidden !rounded-2xl p-0 sm:mt-10"
+            >
+              <Image
+                src={frontmatter.image}
+                alt={frontmatter.title}
+                width={1600}
+                height={900}
+                className="h-auto w-full"
+                sizes="(min-width: 768px) 42rem, 100vw"
+                priority
+              />
+            </div>
+          )}
+          <article data-ap-body="" className="mdx-body mt-9 sm:mt-12">
+            {children}
+          </article>
+        </div>
+        <ShareRow title={frontmatter.title} />
+        <AdjacentPosts previous={previous} next={next} />
+        <Comments slug={slug} />
       </div>
-      <ShareRow title={frontmatter.title} />
-      <AdjacentPosts previous={previous} next={next} />
-      <Comments slug={slug} />
-    </main>
+    </Atmosphere>
   );
 }
 

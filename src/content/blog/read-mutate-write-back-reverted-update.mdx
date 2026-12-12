@@ -2,8 +2,11 @@
 title: "The Update That Reverted Someone Else's Update"
 date: "2026-08-21"
 description: "A status table stored many independent flags on one wide row. A handler that read the whole row, changed one field, and wrote the whole row back silently reverted a concurrent, unrelated column update — permanently stranding an account mid-process."
+seoDescription: "A handler read a wide status row, changed one flag and wrote the whole row back — silently reverting a concurrent update and stranding an account mid-process."
 tags: ["System Design", "Concurrency", "Databases", "Fintech"]
 author: "Kelvin You"
+topic: "Payments & data correctness"
+format: "note"
 ---
 
 **TL;DR**
