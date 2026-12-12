@@ -6,23 +6,85 @@ import { ProjectsSection } from "@/components/sections/projects-section";
 import { SkillsSection } from "@/components/sections/skills-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { getPostTitles } from "@/lib/mdx";
+import { Atmosphere } from "@/components/cinematic/atmosphere";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { personalInfo } from "@/constants";
+import { siteOgImage } from "@/lib/og";
+import {
+  JsonLd,
+  PERSON_ID,
+  alternatesFor,
+  localizedUrl,
+  personJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 
-export default function Home() {
+type PageProps = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const { locale } = await props.params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const tHero = await getTranslations({ locale, namespace: "hero" });
+  // Name and role, not "Name | Portfolio": a brand-only title says nothing a
+  // search result can match. The description is the hero's lead in the
+  // reader's language; the layout's English one served /zh and /ms too.
+  const title = t("home_title");
+  const description = `${t("home_place", { name: personalInfo.name })} ${tHero("lead", { lead: personalInfo.lead })}`;
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: localizedUrl("", locale),
+      siteName: `${personalInfo.name}'s Portfolio`,
+      images: [siteOgImage],
+      type: "website",
+    },
+    twitter: {
+      title,
+      description,
+      images: [siteOgImage.url],
+      card: "summary_large_image",
+      creator: personalInfo.name,
+    },
+    alternates: alternatesFor("", locale),
+  };
+}
+
+export default async function Home(props: PageProps) {
+  const { locale } = await props.params;
   // Read here rather than in the section: the section is a client component,
   // and the frontmatter only exists on the server.
   const postTitles = getPostTitles();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <HeroSection />
-      <AboutSection postTitles={postTitles} />
-      {/* Agent projects lead: the site pitches an AI-native engineer, and
+      {/* Who this site is about, for search and answer engines. */}
+      <JsonLd
+        graph={[
+          personJsonLd(),
+          websiteJsonLd(),
+          {
+            "@type": "ProfilePage",
+            url: localizedUrl("", locale),
+            inLanguage: locale,
+            mainEntity: { "@id": PERSON_ID },
+          },
+        ]}
+      />
+      <Atmosphere>
+        <HeroSection />
+        <AboutSection postTitles={postTitles} />
+        {/* Agent projects lead: the site pitches an AI-native engineer, and
           they are the proof. Paid work follows, then the skills index. */}
-      <ProjectsSection />
-      <ExperiencesSection postTitles={postTitles} />
-      <SkillsSection />
-      <EducationsSection />
-      <ContactSection />
+        <ProjectsSection />
+        <ExperiencesSection postTitles={postTitles} />
+        <SkillsSection />
+        <EducationsSection />
+        <ContactSection />
+      </Atmosphere>
     </div>
   );
 }

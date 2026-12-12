@@ -1,272 +1,77 @@
-import {
-  KY_MARK_PATHS,
-  KY_MARK_STROKE_WIDTH,
-  KY_MARK_VIEWBOX,
-} from "@/components/brand/ky-mark";
-import { domainPath, personalInfo } from "@/constants";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { PostCard, SectionCard, SiteCard, type Assets } from "./cards";
 
 export const runtime = "nodejs";
 
-/* The card is drawn from the site's own tokens, not ad-hoc hexes. The previous
-   version faded the accent into #6366F1, an indigo that appears nowhere in
-   globals.css — the card and the site had quietly drifted apart. */
-const INK = "#000000"; // --background (dark)
-const PAPER = "#E8E8E8"; // --foreground (dark)
-const MUTED = "#A1A1AA"; // --muted-foreground (dark)
-const ACCENT = "#00F0FF"; // --primary
+/* Fonts and art are read once per server instance, not per request. The
+   display face is the site's Space Grotesk as static TTFs: satori ignores
+   weights it has no file for, so without them every card rendered in one thin
+   fallback weight. The art is the hero backdrop and the mascot, pre-sized to
+   the card (see assets/README.md). */
+const dir = join(process.cwd(), "src/app/api/og/assets");
+const load = (file: string) => readFile(join(dir, file));
+const dataUri = async (file: string, type: string) =>
+  `data:${type};base64,${(await load(file)).toString("base64")}`;
+
+const ready = Promise.all([
+  load("space-grotesk-500.ttf"),
+  load("space-grotesk-700.ttf"),
+  dataUri("backdrop.jpg", "image/jpeg"),
+  dataUri("mascot-wave.png", "image/png"),
+  dataUri("mascot-think.png", "image/png"),
+]);
 
 /**
- * The navbar mark, rendered through satori. The path data is imported rather
- * than copied, so the logo in the header and the logo on every shared link can
- * never fall out of step.
+ * Social cards. `?title=` with `date` or `tags` draws a post card; `title`
+ * alone (plus `caption`) a section card; no title the site card.
  */
-function KyMark({ size, color }: { size: number; color: string }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox={KY_MARK_VIEWBOX}
-      fill="none"
-      stroke={color}
-      strokeWidth={KY_MARK_STROKE_WIDTH}
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-    >
-      {KY_MARK_PATHS.map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </svg>
-  );
-}
-
-/** The header lockup: mark + wordmark, at the navbar's proportions. */
-function Lockup({ size }: { size: number }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: size * 0.42 }}>
-      <KyMark size={size} color={PAPER} />
-      <span
-        style={{
-          fontSize: size * 0.68,
-          fontWeight: 600,
-          color: PAPER,
-          textTransform: "uppercase",
-          letterSpacing: `${size * 0.062}px`,
-        }}
-      >
-        {personalInfo.name}
-      </span>
-    </div>
-  );
-}
-
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const title = searchParams.get("title");
-  const date = searchParams.get("date") ?? "";
-  const tags = searchParams.get("tags") ?? "";
+  const [medium, bold, backdrop, wave, think] = await ready;
+  const assets: Assets = { backdrop, wave, think };
 
-  const formattedDate = date
-    ? new Date(date).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "";
+  const params = new URL(request.url).searchParams;
+  const title = params.get("title");
+  const date = params.get("date") ?? "";
+  const tags = (params.get("tags") ?? "")
+    .split(",")
+    .map((t) => t.trim())
+    .filter(Boolean);
 
-  const host = domainPath.replace(/^https?:\/\//, "");
-
-  /* Satori collapses a React fragment into a single row-direction flex item, so
-     each branch returns one explicit column instead of a fragment. */
-  const content = title ? (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        width: "100%",
-        height: "100%",
-        padding: 60,
-      }}
-    >
-      {/* Headline block takes the free height and centres in it, so the
-          signature can stay pinned to the baseline of the card. */}
-      <div
-        style={{
-          display: "flex",
-          flex: 1,
-          flexDirection: "column",
-          justifyContent: "center",
-          alignItems: "flex-start",
-        }}
-      >
-        <div
-          style={{
-            fontSize: title.length > 60 ? 42 : 52,
-            fontWeight: 700,
-            color: PAPER,
-            lineHeight: 1.2,
-            letterSpacing: "-0.03em",
-          }}
-        >
-          {title}
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            gap: 16,
-            alignItems: "center",
-            fontSize: 22,
-            marginTop: 24,
-          }}
-        >
-          {formattedDate ? (
-            <span style={{ color: MUTED }}>{formattedDate}</span>
-          ) : null}
-          {tags ? (
-            <span style={{ color: ACCENT }}>
-              {tags
-                .split(",")
-                .slice(0, 3)
-                .map((t) => t.trim())
-                .join(" · ")}
-            </span>
-          ) : null}
-        </div>
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          width: "100%",
-          paddingTop: 44,
-        }}
-      >
-        <Lockup size={26} />
-        <span style={{ fontSize: 18, color: ACCENT }}>{host}</span>
-      </div>
-    </div>
+  const card = !title ? (
+    <SiteCard assets={assets} />
+  ) : date || tags.length ? (
+    <PostCard
+      assets={assets}
+      title={title}
+      topic={params.get("topic") ?? ""}
+      tags={tags}
+      date={
+        date
+          ? new Date(date).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            })
+          : ""
+      }
+    />
   ) : (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        justifyContent: "center",
-        width: "100%",
-        height: "100%",
-        padding: 60,
-      }}
-    >
-      {/* Site card: the mark leads, solid, at a size that still reads once a
-          feed has shrunk this to a thumbnail. */}
-      <div style={{ display: "flex" }}>
-        <KyMark size={104} color={PAPER} />
-      </div>
-      <div
-        style={{
-          fontSize: 72,
-          fontWeight: 700,
-          color: PAPER,
-          letterSpacing: "-0.035em",
-          lineHeight: 1,
-          marginTop: 34,
-        }}
-      >
-        {personalInfo.name}
-      </div>
-      <div
-        style={{
-          fontSize: 28,
-          color: MUTED,
-          letterSpacing: "-0.01em",
-          marginTop: 20,
-          maxWidth: 820,
-        }}
-      >
-        {personalInfo.title}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 14,
-          marginTop: 38,
-          fontSize: 20,
-          color: ACCENT,
-        }}
-      >
-        <div
-          style={{ display: "flex", width: 30, height: 2, background: ACCENT }}
-        />
-        {host}
-      </div>
-    </div>
+    <SectionCard
+      assets={assets}
+      title={title}
+      caption={params.get("caption") ?? ""}
+      kicker={params.get("kicker") ?? ""}
+    />
   );
 
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          background: INK,
-          fontFamily: "sans-serif",
-        }}
-      >
-        {/* Hard cyan rule, not a gradient — the accent is one colour here. */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 4,
-            background: ACCENT,
-          }}
-        />
-
-        {/* Grid texture, same 40px cell as the site's spatial background. */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            opacity: 0.03,
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)",
-            backgroundSize: "40px 40px",
-          }}
-        />
-
-        {/* The mark again, oversized and bleeding off the top-right corner.
-            It fills the dead half of a 1200×630 canvas without competing with
-            the copy, and it is the one piece of furniture both card variants
-            share — the same glyph as the navbar, just used as texture. */}
-        <div
-          style={{
-            position: "absolute",
-            top: -130,
-            right: -110,
-            display: "flex",
-            opacity: 0.09,
-          }}
-        >
-          <KyMark size={500} color={PAPER} />
-        </div>
-
-        {content}
-      </div>
-    ),
-    {
-      width: 1200,
-      height: 630,
-    },
-  );
+  return new ImageResponse(card, {
+    width: 1200,
+    height: 630,
+    fonts: [
+      { name: "Space Grotesk", data: medium, weight: 500, style: "normal" },
+      { name: "Space Grotesk", data: bold, weight: 700, style: "normal" },
+    ],
+  });
 }

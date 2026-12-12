@@ -75,7 +75,9 @@ export function InteractiveMascot({
       {poses.map((item, index) => (
         <Image
           key={item}
-          src={`/images/tech-human/${item}.webp`}
+          // Versioned folder: a new art set needs a new URL, or the image
+          // optimizer and CDN keep serving the cached previous poses.
+          src={`/images/tech-human/v2/${item}.webp`}
           alt=""
           fill
           sizes={sizes}

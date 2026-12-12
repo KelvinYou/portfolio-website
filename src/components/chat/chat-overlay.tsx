@@ -3,18 +3,21 @@
 import { useChat } from "@ai-sdk/react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useReducedMotion } from "framer-motion";
-import { MessageCircle, RotateCcw, Sparkles, X } from "lucide-react";
+import { MessageCircle, RotateCcw, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 import { ChatComposer } from "@/components/chat/chat-composer";
+import { ChatCore, type CoreState } from "@/components/chat/chat-core";
 import { ChatEmptyState } from "@/components/chat/chat-empty-state";
 import {
   ChatMessage,
+  ChatThinking,
   FollowUps,
   answerOf,
   messageText,
 } from "@/components/chat/chat-message";
+import { resetEntered, usePanelIntro } from "@/components/chat/chat-motion";
 import { useChatControls } from "@/components/chat/chat-provider";
 import { personalInfo } from "@/constants/data";
 import { cn } from "@/lib/utils";
@@ -23,12 +26,13 @@ import { cn } from "@/lib/utils";
 const WHATSAPP_URL = `https://wa.me/${personalInfo.contact.phone.replace(/\D/g, "")}`;
 
 const iconButton =
-  "flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
+  "flex size-9 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-300 hover:bg-[var(--glass)] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
 
 /**
  * The assistant as a centered full-screen dialog: wide enough for answer
- * cards, which the old 400px corner panel was not. Radix provides the focus
- * trap, Esc, scroll lock and focus return. Loaded lazily by `AskKelvin`.
+ * cards. Radix provides the focus trap, Esc, scroll lock and focus return.
+ * Loaded lazily by `AskKelvin`. The "Signal Core" look (beam border, aurora,
+ * the state orb) is chat.css; the choreography is chat-motion.ts.
  */
 export default function ChatOverlay() {
   const t = useTranslations("chat");
@@ -42,6 +46,12 @@ export default function ChatOverlay() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   const busy = status === "submitted" || status === "streaming";
+  const core: CoreState =
+    status === "submitted"
+      ? "thinking"
+      : status === "streaming"
+        ? "speaking"
+        : "idle";
   const last = messages[messages.length - 1];
   const lastAnswer =
     last?.role === "assistant" && status === "ready" ? answerOf(last) : null;
@@ -68,6 +78,7 @@ export default function ChatOverlay() {
   function reset() {
     stop();
     clearError();
+    resetEntered();
     setMessages([]);
     setInput("");
     inputRef.current?.focus();
@@ -76,121 +87,143 @@ export default function ChatOverlay() {
   return (
     <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-background/70 backdrop-blur-md" />
+        <DialogPrimitive.Overlay className="data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-background/60 backdrop-blur-xl duration-500" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
           onOpenAutoFocus={(e) => {
             e.preventDefault();
             inputRef.current?.focus();
           }}
+          data-live={busy}
           className={cn(
-            "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98] data-[state=closed]:zoom-out-[0.98] duration-200 motion-reduce:animate-none",
-            "fixed z-50 flex flex-col overflow-hidden bg-background pb-[env(safe-area-inset-bottom)] outline-none",
+            "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.96] duration-200 motion-reduce:animate-none",
+            "chat-beam chat-beam--inset fixed z-50 flex flex-col overflow-hidden bg-background/80 pb-[env(safe-area-inset-bottom)] outline-none backdrop-blur-2xl",
             "inset-0",
-            "sm:inset-x-auto sm:top-[4dvh] sm:bottom-[4dvh] sm:left-1/2 sm:w-[min(760px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:rounded-3xl sm:border sm:border-border sm:shadow-2xl",
+            "sm:inset-x-auto sm:top-[4dvh] sm:bottom-[4dvh] sm:left-1/2 sm:w-[min(780px,calc(100vw-2rem))] sm:-translate-x-1/2 sm:rounded-3xl sm:border sm:border-[var(--glass-border)] sm:shadow-[0_40px_120px_-40px_rgba(0,240,255,0.35),0_0_0_1px_rgba(255,255,255,0.02)]",
           )}
         >
-          <header className="flex items-center gap-3 border-b border-border px-4 py-3 sm:px-6">
-            <span
-              aria-hidden
-              className={cn(
-                "flex size-8 items-center justify-center rounded-full border border-border",
-                busy && "energetic-pulse border-primary/60 text-primary",
-              )}
-            >
-              <Sparkles className="size-4" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <DialogPrimitive.Title className="font-heading text-sm leading-tight font-semibold">
-                {t("title")}
-              </DialogPrimitive.Title>
-              <p className="truncate text-xs text-muted-foreground">
-                {t("subtitle")}
-              </p>
-            </div>
-            {messages.length > 0 && (
-              <button
-                type="button"
-                onClick={reset}
-                aria-label={t("new_chat")}
-                title={t("new_chat")}
-                className={iconButton}
-              >
-                <RotateCcw className="size-4" />
-              </button>
-            )}
-            <DialogPrimitive.Close
-              aria-label={t("close")}
-              className={iconButton}
-            >
-              <X className="size-4" />
-            </DialogPrimitive.Close>
-          </header>
+          <PanelStage>
+            <div aria-hidden className="chat-aurora" data-live={busy} />
+            <div aria-hidden className="chat-grid" />
 
-          <div
-            ref={scrollRef}
-            className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6"
-          >
-            <div className="mx-auto flex min-h-full max-w-2xl flex-col justify-end gap-6">
-              {messages.length === 0 ? (
-                <ChatEmptyState corpus={corpus} onAsk={submit} />
-              ) : (
-                messages.map((message, i) => (
-                  <ChatMessage
-                    key={message.id}
-                    message={message}
-                    pending={busy && i === messages.length - 1}
-                  />
-                ))
-              )}
-              {status === "submitted" && (
-                <div className="flex items-center gap-3">
+            <header
+              data-intro="head"
+              className="relative z-10 flex items-center gap-3 border-b border-[var(--glass-border)] px-4 py-3 sm:px-6"
+            >
+              <ChatCore state={core} size={36} />
+              <div className="min-w-0 flex-1">
+                <DialogPrimitive.Title className="font-heading text-sm leading-tight font-semibold tracking-tight">
+                  {t("title")}
+                </DialogPrimitive.Title>
+                <p className="flex items-center gap-1.5 truncate font-mono text-[11px] tracking-wide text-muted-foreground">
                   <span
                     aria-hidden
-                    className="flex size-6 items-center justify-center rounded-full border border-primary/60 text-primary"
-                  >
-                    <Sparkles className="size-3" />
-                  </span>
-                  <p className="text-shimmer text-sm">{t("reading", corpus)}</p>
-                </div>
+                    className={cn(
+                      "size-1.5 shrink-0 rounded-full",
+                      busy
+                        ? "animate-pulse bg-[#00f0ff] shadow-[0_0_8px_#00f0ff]"
+                        : "bg-emerald-400 shadow-[0_0_6px_rgb(52,211,153)]",
+                    )}
+                  />
+                  <span className="truncate">{t("subtitle")}</span>
+                </p>
+              </div>
+              {messages.length > 0 && (
+                <button
+                  type="button"
+                  onClick={reset}
+                  aria-label={t("new_chat")}
+                  title={t("new_chat")}
+                  className={cn(iconButton, "hover:-rotate-180")}
+                >
+                  <RotateCcw className="size-4" />
+                </button>
               )}
-              {lastAnswer && lastAnswer.followUps.length > 0 && (
-                <FollowUps questions={lastAnswer.followUps} onAsk={submit} />
-              )}
-              {error && (
-                <div className="rounded-2xl border border-border p-3 text-sm">
-                  <p className="text-muted-foreground">{t("unavailable")}</p>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-foreground px-3 py-1.5 text-xs font-medium text-background transition-shadow hover:shadow-[0_0_16px_rgba(0,240,255,0.35)]"
-                  >
-                    <MessageCircle className="size-3.5" />
-                    {t("whatsapp_cta")}
-                  </a>
-                </div>
-              )}
+              <DialogPrimitive.Close
+                aria-label={t("close")}
+                className={cn(iconButton, "hover:rotate-90")}
+              >
+                <X className="size-4" />
+              </DialogPrimitive.Close>
+              <span aria-hidden className="chat-scan" data-live={busy} />
+            </header>
+
+            <div
+              ref={scrollRef}
+              data-intro="body"
+              className="relative z-10 flex-1 overflow-y-auto overscroll-contain px-4 py-6 sm:px-6"
+            >
+              <div className="mx-auto flex min-h-full max-w-2xl flex-col justify-end gap-7">
+                {messages.length === 0 ? (
+                  <ChatEmptyState corpus={corpus} onAsk={submit} />
+                ) : (
+                  messages.map((message, i) => (
+                    <ChatMessage
+                      key={message.id}
+                      message={message}
+                      pending={busy && i === messages.length - 1}
+                    />
+                  ))
+                )}
+                {status === "submitted" && (
+                  <ChatThinking label={t("reading", corpus)} />
+                )}
+                {lastAnswer && lastAnswer.followUps.length > 0 && (
+                  <FollowUps
+                    key={last.id}
+                    questions={lastAnswer.followUps}
+                    onAsk={submit}
+                  />
+                )}
+                {error && (
+                  <div className="cine-glass p-4 text-sm">
+                    <p className="text-muted-foreground">{t("unavailable")}</p>
+                    <a
+                      href={whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00c8dc] to-[#7c5cff] px-3.5 py-1.5 text-xs font-medium text-white shadow-[0_8px_24px_-8px_rgba(0,240,255,0.6)] transition-transform hover:-translate-y-0.5"
+                    >
+                      <MessageCircle className="size-3.5" />
+                      {t("whatsapp_cta")}
+                    </a>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
 
-          {/* Announce finished answers only — not every streamed token. */}
-          <p className="sr-only" aria-live="polite">
-            {lastAnswer?.text ?? ""}
-          </p>
+            {/* Announce finished answers only — not every streamed token. */}
+            <p className="sr-only" aria-live="polite">
+              {lastAnswer?.text ?? ""}
+            </p>
 
-          <div className="mx-auto w-full max-w-2xl sm:px-3">
-            <ChatComposer
-              ref={inputRef}
-              value={input}
-              busy={busy}
-              onChange={setInput}
-              onSubmit={() => submit(input)}
-              onStop={stop}
-            />
-          </div>
+            <div
+              data-intro="foot"
+              className="relative z-10 mx-auto w-full max-w-2xl sm:px-3"
+            >
+              <ChatComposer
+                ref={inputRef}
+                value={input}
+                busy={busy}
+                onChange={setInput}
+                onSubmit={() => submit(input)}
+                onStop={stop}
+              />
+            </div>
+          </PanelStage>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
+  );
+}
+
+/** Mounts with the dialog content, so each open replays the intro. */
+function PanelStage({ children }: { children: React.ReactNode }) {
+  const stage = useRef<HTMLDivElement>(null);
+  usePanelIntro(stage);
+  return (
+    <div ref={stage} className="relative flex min-h-0 flex-1 flex-col">
+      {children}
+    </div>
   );
 }

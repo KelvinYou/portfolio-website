@@ -36,6 +36,7 @@ export function SkillsSection() {
     <section id="skills" className="py-32 md:py-40">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <UnifiedSectionHeader
+          index="05"
           title={t("skills_title")}
           subtitle={t("skills_subtitle")}
         />
@@ -54,7 +55,10 @@ export function SkillsSection() {
             </span>
           </p>
 
-          <div className="mt-6 grid border-t border-border md:grid-cols-3">
+          <div
+            data-reveal="stagger"
+            className="cine-glass mt-6 grid px-6 md:grid-cols-3 md:px-8"
+          >
             {columns.map(({ layer, proven, coursework }, index) => (
               <div
                 key={layer}

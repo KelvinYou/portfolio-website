@@ -4,6 +4,7 @@ import { ArrowUpRight, BookOpen } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { useChatControls } from "@/components/chat/chat-provider";
+import { moveSpotlight } from "@/components/cinematic/atmosphere";
 import { ArtifactLink } from "@/components/project-row";
 import { Link } from "@/i18n/navigation";
 import type {
@@ -13,9 +14,11 @@ import type {
 } from "@/lib/chat/card-types";
 import { cn } from "@/lib/utils";
 
-export const cardShell = "rounded-2xl border border-border bg-card p-4 sm:p-5";
+/** Lit glass, pointer spotlight; pair with `onPointerMove={moveSpotlight}`. */
+export const cardShell =
+  "cine-glass cine-spotlight rounded-2xl p-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 sm:p-5";
 export const eyebrow =
-  "font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground";
+  "flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground before:size-1 before:rounded-full before:bg-gradient-to-br before:from-[#00f0ff] before:to-[#7c5cff] before:shadow-[0_0_6px_#00f0ff]";
 
 /** An in-site link that also closes the overlay, so the page is visible. */
 export function ChatLink({
@@ -69,7 +72,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
   const { links, access, title } = project;
 
   return (
-    <article className={cardShell}>
+    <article className={cardShell} onPointerMove={moveSpotlight}>
       <p className={eyebrow}>
         {ts(`projects_kind_${project.kind}`)} / {project.year}
       </p>
@@ -81,11 +84,16 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
       </p>
 
       {project.outcome.length > 0 ? (
-        <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+        <dl className="mt-5 grid gap-3 sm:grid-cols-2">
           {project.outcome.map((item) => (
-            <div key={item.label}>
-              <dt className="font-mono text-2xl leading-none font-semibold tracking-tight tabular-nums">
-                {item.value}
+            <div
+              key={item.label}
+              className="rounded-xl border border-[var(--glass-border)] bg-[var(--glass)] p-3"
+            >
+              <dt className="font-mono text-3xl leading-none font-semibold tracking-tight tabular-nums">
+                <span data-count="" className="cine-accent-text">
+                  {item.value}
+                </span>
               </dt>
               <dd className="mt-1.5 text-xs leading-snug text-muted-foreground">
                 {item.label}
@@ -129,7 +137,7 @@ export function RoleCard({ role }: { role: RoleCardData }) {
   const end = role.endDate ? monthYear(role.endDate, locale) : tc("present");
 
   return (
-    <article className={cardShell}>
+    <article className={cardShell} onPointerMove={moveSpotlight}>
       <p className={eyebrow}>
         {role.type} / {monthYear(role.startDate, locale)} – {end}
       </p>

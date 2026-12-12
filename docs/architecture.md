@@ -18,14 +18,15 @@ src/
 │   │   ├── (main)/               # Main layout group (navbar + footer)
 │   │   │   ├── page.tsx          # Homepage — renders all sections
 │   │   │   ├── projects/         # /projects listing page
-│   │   │   ├── blog/             # Blog listing + [slug] (force-static, build-time)
-│   │   │   └── products-services/# /products-services page
+│   │   │   └── blog/             # Blog listing + [slug] (force-static, build-time)
 │   │   └── (admin)/mdx-editor/   # Admin route (MDX editor)
 │   ├── resume/route.tsx          # /resume — serves the PDF directly (unprefixed, English only)
 │   ├── api/                      # API routes (mdx-files, og, chat — see ai-chat.md)
 │   ├── globals.css               # Global styles + CSS variables + design tokens
 │   ├── layout.tsx                # Root layout (fonts, metadata, ThemeProvider)
 │   ├── robots.ts                 # SEO: robots.txt
+│   ├── llms.txt/route.ts         # /llms.txt for language models (docs/seo.md)
+│   ├── .well-known/ard.json/     # ARD manifest advertising /api/mcp
 │   └── sitemap.ts                # SEO: sitemap.xml
 ├── components/
 │   ├── sections/                 # Homepage section components
@@ -42,7 +43,6 @@ src/
 │   ├── blog/                     # Blog-specific (post-card, related-links)
 │   ├── gallery/                  # Gallery grid, lightbox
 │   ├── experience/               # Experience card
-│   ├── products-services/        # Products/services feature
 │   ├── mdx/                      # MDX rendering components
 │   ├── project-card.tsx          # Project card with dialog
 │   ├── theme-provider.tsx        # next-themes wrapper

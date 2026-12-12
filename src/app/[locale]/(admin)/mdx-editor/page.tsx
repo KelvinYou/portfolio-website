@@ -4,6 +4,9 @@ import MDXEditorClient from "./mdx-editor-client";
 export const metadata: Metadata = {
   title: "MDX Editor | Portfolio",
   description: "Edit and manage MDX blog files",
+  // Dev-only (the layout redirects it away in production), but a local or
+  // preview crawl still reached it as an indexable page.
+  robots: { index: false, follow: false },
 };
 
 export default function MDXEditorPage() {

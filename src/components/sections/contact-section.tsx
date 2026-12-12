@@ -26,8 +26,13 @@ export function ContactSection() {
       id="contact"
       className="relative overflow-hidden pt-32 pb-16 md:pt-40 md:pb-20"
     >
+      {/* A pool of light the page ends in. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--glow-b),transparent_65%)] blur-3xl"
+      />
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl">
+        <div data-reveal="stagger" className="mx-auto max-w-3xl">
           {/* Status strip — verifiable facts, not an icon restating the heading */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-5 text-[13px] text-muted-foreground">
             <span>{tc("status_location")}</span>
@@ -40,8 +45,8 @@ export function ContactSection() {
 
           <div className="mt-8 flex items-center gap-4 sm:gap-6">
             <h2
-              className="min-w-0 flex-1 font-heading text-4xl font-semibold md:text-5xl lg:text-6xl"
-              style={{ letterSpacing: "-0.03em", lineHeight: "1.05" }}
+              className="cine-title min-w-0 flex-1 font-heading text-5xl font-semibold md:text-7xl lg:text-8xl"
+              style={{ letterSpacing: "-0.05em", lineHeight: "0.92" }}
             >
               {t("contact_title")}
             </h2>
@@ -58,6 +63,7 @@ export function ContactSection() {
           </p>
 
           <div
+            className="cine-glass p-5 md:p-8"
             onPointerEnter={(event) => {
               if (event.pointerType === "mouse") setFormHovered(true);
             }}

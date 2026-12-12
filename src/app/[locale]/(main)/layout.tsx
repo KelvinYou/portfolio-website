@@ -25,7 +25,11 @@ export default function MainLayout({
     <MotionPreferences>
       <ChatProvider corpus={corpus}>
         <Navbar />
-        <PageTransition>{children}</PageTransition>
+        {/* One <main> for every page: assistive tech jumps to it, and answer
+          engines read it as the content, apart from navigation and footer. */}
+        <main id="main">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
         <AskKelvin />
       </ChatProvider>

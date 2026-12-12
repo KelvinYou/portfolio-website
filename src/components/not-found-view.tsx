@@ -1,8 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { usePathname } from "next/navigation";
-import { fadeIn, staggerContainer } from "@/lib/animations";
+import { MOTION_OK, MOTION_REDUCED, gsap, useGSAP } from "@/lib/gsap";
 import { locales } from "@/i18n/routing";
 
 export interface NotFoundCopy {
@@ -27,6 +27,10 @@ interface NotFoundViewProps {
   suggestions: NotFoundLink[];
 }
 
+const DIGIT_START = { transform: "translateY(-120%) rotate(-12deg)" } as const;
+const FADE_START = { opacity: 0, transform: "translateY(16px)" } as const;
+const fade = { "data-nf-in": "", style: FADE_START } as const;
+
 const PRIMARY_CLASS =
   "btn-bold-hover inline-flex h-11 items-center justify-center rounded-full border border-foreground/15 bg-foreground px-6 font-heading text-sm font-semibold tracking-tight text-background";
 
@@ -39,6 +43,61 @@ export function NotFoundView({
   suggestions,
 }: NotFoundViewProps) {
   const pathname = usePathname();
+  const root = useRef<HTMLElement>(null);
+
+  // The three digits drop in out of order and then hang in the room, drifting;
+  // the copy settles after them. Reduced motion gets the still frame.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const digits = gsap.utils.toArray<HTMLElement>("[data-nf-digit]");
+        gsap
+          .timeline({ delay: 0.1 })
+          .to(digits, {
+            y: 0,
+            yPercent: 0,
+            rotate: 0,
+            duration: 1.4,
+            ease: "bounce.out",
+            stagger: { each: 0.12, from: "center" },
+          })
+          .to(
+            "[data-nf-in]",
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              ease: "expo.out",
+              stagger: 0.07,
+            },
+            0.5,
+          )
+          .add(() => {
+            digits.forEach((digit, i) => {
+              gsap.to(digit, {
+                y: i % 2 ? 18 : -18,
+                rotate: i % 2 ? -3 : 3,
+                duration: 3 + i * 0.6,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: -1,
+              });
+            });
+          });
+      });
+      mm.add(MOTION_REDUCED, () => {
+        gsap.set("[data-nf-digit], [data-nf-in]", {
+          y: 0,
+          yPercent: 0,
+          rotate: 0,
+        });
+        gsap.to("[data-nf-in]", { opacity: 1, duration: 0.3 });
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
 
   // Plain anchors, not `Link`. A soft navigation out of a 404 has no matching
   // router tree to patch — the address bar changes and the 404 stays on
@@ -56,50 +115,62 @@ export function NotFoundView({
     href === "/" ? prefix || "/" : `${prefix}${href}`;
 
   return (
-    <main className="relative flex min-h-[100svh] items-center overflow-hidden bg-background px-4 py-24 sm:px-6 lg:px-8">
-      {/* Depth, not decoration: one soft cyan bloom plus an oversized 404 set
-          in the page's own heading face, held at low contrast so it reads as
-          the room the content sits in rather than as a second headline. */}
+    <main
+      ref={root}
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-background px-4 py-24 sm:px-6 lg:px-8"
+    >
+      {/* The cinematic room (light pools + grain) and an oversized 404 held at
+          low contrast — the middle digit hollow — so it reads as the space the
+          content sits in rather than as a second headline. */}
+      <div className="cine-backdrop" aria-hidden="true" />
+      <div className="cine-grain" aria-hidden="true" />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
       >
-        <div className="absolute h-[38rem] w-[38rem] rounded-full bg-primary/[0.07] blur-[120px]" />
-        <span className="select-none font-heading text-[38vw] font-semibold leading-none text-foreground/[0.035] sm:text-[26rem]">
-          404
+        <span className="flex select-none font-heading text-[38vw] font-bold leading-none tracking-[-0.06em] sm:text-[26rem]">
+          {"404".split("").map((digit, i) => (
+            <span
+              key={i}
+              data-nf-digit=""
+              className={
+                i === 1
+                  ? "cine-outline inline-block"
+                  : "inline-block text-foreground/[0.045]"
+              }
+              style={DIGIT_START}
+            >
+              {digit}
+            </span>
+          ))}
         </span>
       </div>
 
-      <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-        className="container relative mx-auto max-w-2xl"
-      >
-        <motion.p
-          variants={fadeIn}
+      <div className="container relative z-[2] mx-auto max-w-2xl">
+        <p
+          {...fade}
           className="font-heading text-xs font-semibold uppercase tracking-[0.28em] text-primary-ink"
         >
           {copy.eyebrow}
-        </motion.p>
+        </p>
 
-        <motion.h1
-          variants={fadeIn}
-          className="mt-5 font-heading text-4xl font-semibold tracking-tight text-foreground sm:text-5xl"
+        <h1
+          {...fade}
+          className="cine-title mt-5 font-heading text-5xl font-semibold tracking-[-0.045em] sm:text-7xl"
         >
           {copy.heading}
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          variants={fadeIn}
+        <p
+          {...fade}
           className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground"
         >
           {copy.description}
-        </motion.p>
+        </p>
 
-        <motion.div
-          variants={fadeIn}
-          className="glass-card mt-8 flex flex-col gap-1 rounded-xl px-4 py-3"
+        <div
+          {...fade}
+          className="cine-glass mt-8 flex flex-col gap-1 !rounded-xl px-4 py-3"
         >
           <span className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted-foreground">
             {copy.attempted}
@@ -107,18 +178,15 @@ export function NotFoundView({
           <code className="break-all font-mono text-sm text-foreground">
             {pathname}
           </code>
-        </motion.div>
+        </div>
 
-        <motion.div variants={fadeIn} className="mt-10">
+        <div {...fade} className="mt-10">
           <a href={localized(primaryAction.href)} className={PRIMARY_CLASS}>
             {primaryAction.label}
           </a>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={fadeIn}
-          className="mt-12 border-t border-border pt-6"
-        >
+        <div {...fade} className="mt-12 border-t border-border pt-6">
           <p className="text-[0.7rem] font-medium uppercase tracking-[0.2em] text-muted-foreground">
             {copy.suggestionsLabel}
           </p>
@@ -134,8 +202,8 @@ export function NotFoundView({
               </li>
             ))}
           </ul>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </main>
   );
 }

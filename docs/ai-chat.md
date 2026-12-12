@@ -9,9 +9,9 @@ Gemini API free tier, which needs no card.
 
 | Part | Owner |
 |---|---|
-| One shared conversation + open state (wraps the main layout) | `src/components/chat/chat-provider.tsx` |
-| Hero input + two starter questions (opens the overlay with the question sent) | `src/components/sections/hero-ask.tsx` |
-| Floating launcher, ⌘K / Ctrl+K, lazy overlay mount | `src/components/chat/ask-kelvin.tsx` |
+| One shared conversation + open state (wraps the main layout); kept in `sessionStorage` (`ask-kelvin:v1`), so it survives reloads in the tab | `src/components/chat/chat-provider.tsx` |
+| The dock — the one entry point: a full field in the hero, the corner pill elsewhere or once the hero scrolls away (the core orb flies between them); ⌘K / Ctrl+K; lazy overlay mount | `src/components/chat/ask-kelvin.tsx`, `dock-hero.tsx`, `dock-flight.ts` |
+| Hero slot the dock docks into (renders nothing itself) | `src/components/sections/hero-ask.tsx` |
 | Full-screen overlay (Radix dialog: focus trap, Esc, scroll lock) | `src/components/chat/chat-overlay.tsx` |
 | Messages, follow-up chips | `src/components/chat/chat-message.tsx` |
 | Answer cards: project, role, reading list, skill depth, contact action | `chat-cards.tsx`, `chat-record-cards.tsx` in `src/components/chat/` |

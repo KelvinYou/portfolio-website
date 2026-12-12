@@ -16,13 +16,11 @@ export function EducationsSection() {
   const t = useTranslations("sections");
 
   return (
-    <section id="education">
+    <section id="education" className="pb-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl">
-          <h2 className="text-sm font-semibold text-foreground">
-            {t("education_title")}
-          </h2>
-          <ul className="mt-4 divide-y divide-border border-y border-border">
+        <div data-reveal="" className="cine-glass max-w-5xl p-6 md:p-8">
+          <h2 className="cine-eyebrow">{t("education_title")}</h2>
+          <ul className="mt-4 divide-y divide-border">
             {educations.map((edu) => (
               <li
                 key={`${edu.institution}-${edu.degree}`}

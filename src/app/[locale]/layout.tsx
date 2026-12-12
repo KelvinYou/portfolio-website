@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { bodyClassName } from "@/app/fonts";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
-import { domainPath, experiences, personalInfo } from "@/constants";
+import { domainPath, personalInfo } from "@/constants";
 import { routing } from "@/i18n/routing";
 import { siteOgImage } from "@/lib/og";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -13,7 +13,9 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const basicInfo = {
   title: `${personalInfo.name} | Portfolio`,
-  description: `${personalInfo.summary}`,
+  // The hero's one sentence, not the 378-char summary: snippets and answer
+  // engines cut descriptions at ~160 characters, mid-claim.
+  description: `${personalInfo.name}, Kuala Lumpur. ${personalInfo.lead}`,
 };
 
 export const viewport: Viewport = {
@@ -66,26 +68,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     creator: personalInfo.name,
   },
+  // No canonical here: a layout-level canonical is inherited by every page
+  // that forgets its own. Pages set theirs through `alternatesFor()`.
   alternates: {
-    canonical: domainPath,
-    types: {
-      "application/rss+xml": `${domainPath}/feed.xml`,
-    },
-  },
-  other: {
-    "application/ld+json": JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      name: personalInfo.name,
-      url: domainPath,
-      sameAs: [personalInfo.contact.linkedin, personalInfo.contact.github],
-      jobTitle: personalInfo.title,
-      worksFor: {
-        "@type": "Organization",
-        name: experiences[0].company,
-        url: experiences[0].companyUrl,
-      },
-    }),
+    types: { "application/rss+xml": `${domainPath}/feed.xml` },
   },
 };
 

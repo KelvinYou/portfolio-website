@@ -1,0 +1,84 @@
+{
+  "_comment": "Site facts the audit cannot infer. Every exception must say why; an exception without a reason is a hidden failure. routesDir is scanned for static App Router pages so the sitemap can be reconciled against the real route set.",
+  "locales": [
+    "en",
+    "zh",
+    "ms"
+  ],
+  "defaultLocale": "en",
+  "routesDir": "src/app/[locale]",
+  "brand": "Kelvin You|Kelvin You \\| Portfolio",
+  "homeJsonLd": [
+    "Person",
+    "WebSite"
+  ],
+  "genericLinkText": [
+    "了解更多",
+    "点击这里",
+    "更多",
+    "查看更多",
+    "baca lagi",
+    "ketahui lebih lanjut",
+    "di sini",
+    "lagi"
+  ],
+  "_lengthComment": "Search snippets are cut by pixel width; a CJK character is about twice as wide as a Latin one, so zh limits are half of en.",
+  "title": {
+    "en": {
+      "max": 60
+    },
+    "zh": {
+      "max": 30
+    },
+    "ms": {
+      "max": 60
+    }
+  },
+  "description": {
+    "en": {
+      "min": 50,
+      "max": 160
+    },
+    "zh": {
+      "min": 25,
+      "max": 80
+    },
+    "ms": {
+      "min": 50,
+      "max": 160
+    }
+  },
+  "canonicalElsewhere": {
+    "/blog/*": {
+      "target": "/blog/*",
+      "reason": "Posts are written in English only; /zh and /ms render the same article in translated chrome, so they canonicalize to the English URL."
+    }
+  },
+  "notInSitemap": {},
+  "aiBots": [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "PerplexityBot",
+    "Google-Extended",
+    "Applebot-Extended",
+    "CCBot"
+  ],
+  "routeJsonLd": {
+    "/": [
+      "Person",
+      "WebSite",
+      "ProfilePage"
+    ],
+    "/projects": [
+      "CollectionPage",
+      "ItemList"
+    ],
+    "/blog": [
+      "Blog"
+    ]
+  },
+  "postPrefix": "/blog/"
+}

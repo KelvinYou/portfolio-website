@@ -19,7 +19,7 @@ const accessLabel: Record<Project["access"], string> = {
   building: "building — nothing to show yet",
 };
 
-function Evidence({
+export function Evidence({
   outcome,
   size,
 }: {
@@ -118,7 +118,7 @@ export function ArtifactLink({
   );
 }
 
-function Artifact({ project }: { project: Project }) {
+export function Artifact({ project }: { project: Project }) {
   const { links, access, title } = project;
 
   if (access === "public" && (links?.demo || links?.repo)) {
