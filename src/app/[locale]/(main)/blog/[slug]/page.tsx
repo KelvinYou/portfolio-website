@@ -10,6 +10,7 @@ import {
   type Post,
 } from "@/lib/mdx";
 import { ogImageFor, siteOgImage } from "@/lib/og";
+import { PERSON_ID, englishOnlyAlternatesFor, localizedUrl } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { BlogPostClient } from "./client";
 
@@ -30,7 +31,11 @@ export async function generateStaticParams() {
   }
 }
 
-type PageProps = { params: Promise<{ slug: string }> };
+function withSuffix(title: string, suffix: string, max: number) {
+  return title.length + suffix.length > max ? title : `${title}${suffix}`;
+}
+
+type PageProps = { params: Promise<{ slug: string; locale: string }> };
 
 export async function generateMetadata(props: PageProps) {
   const params = await props.params;
@@ -43,11 +48,19 @@ export async function generateMetadata(props: PageProps) {
       title: post.frontmatter.title,
       date: post.frontmatter.date,
       tags: post.frontmatter.tags,
+      topic: post.frontmatter.topic,
     });
 
     const basicInfo = {
-      title: `${post.frontmatter.title} | Blog`,
-      description: post.frontmatter.description,
+      // Snippets cut titles at ~60 characters; drop the suffix before the
+      // post's own words get cut.
+      title: withSuffix(
+        post.frontmatter.seoTitle ?? post.frontmatter.title,
+        " | Blog",
+        60,
+      ),
+      description:
+        post.frontmatter.seoDescription ?? post.frontmatter.description,
       keywords: `blog, ${post.frontmatter.tags?.join(", ")}`,
       images: [post.frontmatter?.image ?? ogImageUrl],
     };
@@ -61,7 +74,6 @@ export async function generateMetadata(props: PageProps) {
       openGraph: {
         title: basicInfo.title,
         description: basicInfo.description,
-        url: `${domainPath}/blog/${params.slug}`,
         siteName: `${personalInfo.name}'s Blog`,
         images: basicInfo.images.map((image) => ({
           url: image,
@@ -70,6 +82,7 @@ export async function generateMetadata(props: PageProps) {
           alt: basicInfo.title,
         })),
         type: "article",
+        url: localizedUrl(`/blog/${params.slug}`),
         article: {
           publishedTime: post.frontmatter.date,
           authors: [domainPath],
@@ -83,6 +96,9 @@ export async function generateMetadata(props: PageProps) {
         images: basicInfo.images,
         creator: personalInfo.name,
       },
+      // Its own canonical. Without one, every post inherited the home page's.
+      // Always the English URL: posts are written in English only.
+      alternates: englishOnlyAlternatesFor(`/blog/${params.slug}`),
     };
   } catch (error) {
     console.error("Error generating metadata:", error);
@@ -137,6 +153,8 @@ export default async function BlogPostPage(props: PageProps) {
   // Outline and reading length are derived here rather than in the client:
   // the client used to re-scan the raw markdown with a regex that could not
   // tell a heading from a `#` comment inside a fenced code sample.
+  // The English URL in every locale: it is the canonical one.
+  const postUrl = localizedUrl(`/blog/${params.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -146,12 +164,22 @@ export default async function BlogPostPage(props: PageProps) {
     dateModified: post.frontmatter.date,
     keywords: post.frontmatter.tags,
     wordCount: units,
-    author: { "@type": "Person", name: personalInfo.name, url: domainPath },
-    publisher: { "@type": "Person", name: personalInfo.name, url: domainPath },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": `${domainPath}/blog/${params.slug}`,
+    url: postUrl,
+    inLanguage: "en",
+    author: {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: personalInfo.name,
+      url: domainPath,
     },
+    publisher: {
+      "@type": "Person",
+      "@id": PERSON_ID,
+      name: personalInfo.name,
+      url: domainPath,
+    },
+    isPartOf: { "@type": "Blog", "@id": `${localizedUrl("/blog")}#blog` },
+    mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
     ...(post.frontmatter.image && {
       image: `${domainPath}${post.frontmatter.image}`,
     }),

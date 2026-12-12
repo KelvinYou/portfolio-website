@@ -56,6 +56,8 @@ title: "Exact Post Title"
 date: "YYYY-MM-DD"
 description: "Concise 1-2 sentence SEO description (100-150 chars)"
 tags: ["Tag1", "Tag2", "Tag3"]
+topic: "One of the six topics in docs/blog.md"
+# format: "note"   # only for a short incident write-up
 image: "/images/blogs/{slug}/hero.png"
 author: "Kelvin You"
 ---
@@ -262,6 +264,8 @@ Order for explanations: observation (code, trace, metric, example) â†’ pattern â
 - 3-6 tags per post
 - Mix specific tech (`"React"`, `"GraphQL"`) with topics (`"Performance"`, `"System Design"`)
 - Check existing posts for consistent tag naming
+- `topic` is required and comes from the fixed set in `docs/blog.md` (it drives the index filter); tags are keywords only
+- Set `format: "note"` for a short one-bug incident write-up; it collapses into the index's Incident notes block
 
 ### Reading Time Targets
 | Post Type | Word Count | Reading Time |

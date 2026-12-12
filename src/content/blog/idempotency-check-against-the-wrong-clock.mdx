@@ -2,8 +2,11 @@
 title: "Checking Idempotency Against the Wrong Clock"
 date: "2026-08-21"
 description: "A duplicate-transfer guard was redesigned to key off immutable inputs, evaluated before any resolution of current state — because checking a retry against current balance and eligibility could wrongly reject a transfer that had already succeeded."
+seoDescription: "A duplicate-transfer guard was redesigned to key off immutable inputs: checking a retry against current balance could reject a transfer that had succeeded."
 tags: ["System Design", "Concurrency", "Fintech"]
 author: "Kelvin You"
+topic: "Payments & data correctness"
+format: "note"
 ---
 
 **TL;DR**

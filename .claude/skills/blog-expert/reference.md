@@ -22,6 +22,7 @@ title: "Descriptive, keyword-rich title (under 60 chars ideal)"
 date: "YYYY-MM-DD"
 description: "Compelling 1-2 sentence summary, 100-150 chars, includes primary keyword"
 tags: ["Capitalized", "Tag Names", "3-6 Tags"]
+topic: "AI agents & evals"   # one of the six in docs/blog.md
 image: "/images/blogs/{slug}/hero.png"
 author: "Kelvin You"
 ---
@@ -32,6 +33,8 @@ author: "Kelvin You"
 - **date:** ISO format `YYYY-MM-DD`. Use today's date for new posts
 - **description:** 100-150 chars. Action verb + what reader learns + key tech
 - **tags:** 3-6 tags, capitalize first letter (`"React"` not `"react"`)
+- **topic:** required, exactly one of the six topics listed in `docs/blog.md`
+- **format:** optional, `"note"` for a short incident write-up
 - **image:** Path to `public/images/blogs/{slug}/hero.png` (1200x630 for OG)
 - **author:** Always `"Kelvin You"`
 

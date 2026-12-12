@@ -10,14 +10,26 @@ export type Post = {
     title: string;
     date: string;
     description: string;
+    /**
+     * Search-only overrides for `<title>` and the meta description, for when
+     * the on-page title or summary runs past what a result snippet shows
+     * (~60 and 160 characters). The page itself keeps `title`/`description`.
+     */
+    seoTitle?: string;
+    seoDescription?: string;
     tags: string[];
     image?: string;
     author: string;
     draft?: boolean;
     /** Listed in the index's "Start here" block. */
     featured?: boolean;
-    /** Short topic label shown on featured entries, e.g. "Agent systems". */
+    /**
+     * The post's one topic, from the fixed set in `docs/blog.md`. It drives the
+     * index filter; `tags` stay as search and SEO keywords.
+     */
     topic?: string;
+    /** `"note"`: a short incident write-up, collapsed on the index by default. */
+    format?: "note";
     /**
      * Up to three "Key points" shown under the description. Taken from the
      * post's own closing takeaways — never a claim the body does not make.
@@ -73,12 +85,16 @@ function toFrontmatter(
     title: (data.title as string) || "Untitled",
     date: (data.date as string) || new Date().toISOString(),
     description: (data.description as string) || "",
+    seoTitle: typeof data.seoTitle === "string" ? data.seoTitle : undefined,
+    seoDescription:
+      typeof data.seoDescription === "string" ? data.seoDescription : undefined,
     tags: (data.tags as string[]) || [],
     image: data.image as string | undefined,
     author: (data.author as string) || "Anonymous",
     draft: data.draft === true,
     featured: data.featured === true,
     topic: topic || undefined,
+    format: data.format === "note" ? "note" : undefined,
     tldr: readTldr(data.tldr, slug),
   };
 }
@@ -142,6 +158,7 @@ export type PostIndexEntry = {
   tags: string[];
   featured: boolean;
   topic?: string;
+  format?: "note";
   readingMinutes: number;
   /** Length in Latin-word equivalents, for sizing one post against another. */
   readingUnits: number;
@@ -161,6 +178,7 @@ export function getPostIndex(): PostIndexEntry[] {
       tags: frontmatter.tags,
       featured: frontmatter.featured === true,
       ...(frontmatter.topic && { topic: frontmatter.topic }),
+      ...(frontmatter.format && { format: frontmatter.format }),
       readingMinutes: minutes,
       readingUnits: units,
     };

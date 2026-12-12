@@ -1,17 +1,28 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { CinematicPageHeader } from "@/components/cinematic/page-header";
+import { topicOf } from "@/lib/blog-topic";
+import type { PostIndexEntry } from "@/lib/mdx";
 
-export function BlogPageHeader() {
+export function BlogPageHeader({ posts }: { posts: PostIndexEntry[] }) {
   const t = useTranslations("blog");
+  const topics = new Set(posts.map(topicOf)).size;
+  const minutes = posts.reduce((sum, post) => sum + post.readingMinutes, 0);
+
   return (
-    <header className="mb-10 sm:mb-12">
-      <h1 className="font-sans text-4xl font-semibold leading-tight tracking-[-0.04em] text-foreground sm:text-5xl">
-        {t("title")}
-      </h1>
-      <p className="mt-5 max-w-[46ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
-        {t("intro")}
-      </p>
-    </header>
+    <CinematicPageHeader
+      eyebrow={t("eyebrow")}
+      title={t("title")}
+      watermark="Notes"
+      className="md:mb-16"
+      stats={[
+        [String(posts.length), t("stat_posts")],
+        [String(topics), t("stat_topics")],
+        [minutes.toLocaleString("en"), t("stat_minutes")],
+      ]}
+    >
+      <p>{t("intro")}</p>
+    </CinematicPageHeader>
   );
 }
