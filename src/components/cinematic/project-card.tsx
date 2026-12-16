@@ -2,6 +2,10 @@
 
 import Image from "next/image";
 import { Artifact, Evidence } from "@/components/project-row";
+import {
+  DEVICE_COVERS,
+  DeviceCover,
+} from "@/components/cinematic/device-cover";
 import { moveSpotlight } from "@/components/cinematic/atmosphere";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
@@ -31,6 +35,8 @@ export function ProjectCard({
   className?: string;
 }) {
   const cover = COVERS[project.id];
+  const device = DEVICE_COVERS[project.id];
+  const real = !!device;
   const number = String(index + 1).padStart(2, "0");
 
   return (
@@ -42,20 +48,35 @@ export function ProjectCard({
       )}
     >
       <div className="relative aspect-[16/9] overflow-hidden rounded-t-[1.45rem] bg-[#07090d]">
-        {cover && (
-          <Image
-            src={cover}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 60vw, 100vw"
-            className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
-          />
+        {device ? (
+          <DeviceCover source={device} lift />
+        ) : (
+          cover && (
+            <Image
+              src={cover}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 60vw, 100vw"
+              className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105"
+            />
+          )
         )}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-[#07090d]/20 to-transparent"
+          className={cn(
+            "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#07090d]",
+            real
+              ? "h-[38%] via-[#07090d]/50 to-transparent"
+              : "inset-y-0 via-[#07090d]/20 to-transparent",
+          )}
         />
-        <p className="absolute left-6 top-6 font-mono text-xs tracking-[0.2em] text-white/70">
+        <p
+          className={cn(
+            "absolute left-6 top-6 font-mono text-xs tracking-[0.2em] text-white/70",
+            real &&
+              "rounded-full bg-black/55 px-3 py-1 text-white backdrop-blur",
+          )}
+        >
           {number} / {String(total).padStart(2, "0")}
         </p>
         <h3 className="absolute bottom-6 left-6 right-6 font-heading text-3xl font-semibold leading-[1] tracking-[-0.04em] text-white md:text-5xl">

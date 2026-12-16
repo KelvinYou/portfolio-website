@@ -3,6 +3,7 @@ import { getPostTitles } from "@/lib/mdx";
 import { ogImageFor } from "@/lib/og";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { ProjectReel } from "@/components/projects/project-reel";
 import { ProjectsLedger } from "./projects-ledger";
 import { ProjectsPageHeader } from "./projects-page-header";
 import { Atmosphere } from "@/components/cinematic/atmosphere";
@@ -101,10 +102,11 @@ function projectsJsonLd(locale: string) {
 export default async function ProjectsPage(props: PageProps) {
   const { locale } = await props.params;
   return (
-    <div className="min-h-screen overflow-x-clip bg-background pb-24 pt-28 text-foreground">
+    <div className="min-h-screen overflow-x-clip bg-background pb-24 pt-14 text-foreground">
       <JsonLd graph={projectsJsonLd(locale)} />
       <Atmosphere>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <ProjectReel />
+        <div className="container mx-auto px-4 pt-16 sm:px-6 lg:px-8 lg:pt-24">
           <div className="mx-auto max-w-6xl">
             <ProjectsPageHeader />
             <ProjectsLedger projects={projects} postTitles={getPostTitles()} />

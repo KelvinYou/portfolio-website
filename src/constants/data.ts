@@ -472,12 +472,13 @@ export const projects: Project[] = [
     title: "Personal-OS",
     kind: "system",
     featured: true,
-    pitch: "Twelve health agents, and one rule none of them may override.",
+    pitch:
+      "Agents that plan from my evidence, and a board that shows what each one cost.",
     claim:
-      "Guardrail design over raw model output. Only an acute bad-sleep night is non-overridable; on the noisier 7-day trend, live HRV overrides the automated deload — so it catches real risk without crying wolf every week on a lagging metric.",
+      "Code keeps the record; agents do the judging. Daily notes and COROS sleep and training data land in plain CSVs, and threshold crossings are passed to the agent as context instead of firing automatic rules. A local Agent board shows which Codex and Claude Code sessions are waiting on me, and gives each finished one a cost and a 1–10 value score.",
     outcome: [
-      { value: "12", label: "agent skills running on a weekly cadence" },
-      { value: "1", label: "non-overridable rule; the rest defer to live HRV" },
+      { value: "20+", label: "agent skills maintained in the repo" },
+      { value: "1–10", label: "AI value score per finished agent session" },
     ],
     links: { repo: "https://github.com/KelvinYou/personal-os" },
     access: "public",
@@ -497,12 +498,36 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "ptib",
+    title: "PTIB",
+    kind: "product",
+    featured: true,
+    pitch:
+      "A tuition centre's site and back office, shipped and run by me alone.",
+    claim:
+      "Shipped solo for a tuition centre in Rawang: a public site with timetable, tutors and branches, and a multi-tenant back office behind it — role-based portals, Stripe billing, QR attendance, and row-level security in Supabase so one centre never sees another's students.",
+    // No outcome on purpose: the earlier "$500 MRR from 3 pilot centres" and
+    // "5 hrs admin saved" figures no longer hold (owner, 2026-11-20) and have
+    // not been re-confirmed. Add one here only with a source.
+    links: { demo: "https://ptib.vercel.app/" },
+    access: "public",
+    year: 2025,
+    techStacks: [
+      "Next.js",
+      "TailwindCSS",
+      "Supabase",
+      "PostgreSQL",
+      "Stripe",
+      "Shadcn",
+      "React",
+    ],
+  },
+  {
     id: "personal-website",
     // The title stays "Personal Website": the frontend resume selects it by
     // title (resume-profile.ts throws on an unknown one).
     title: "Personal Website",
     kind: "product",
-    featured: true,
     pitch: "The model never writes a number or a link a visitor sees.",
     claim:
       "This site, with a grounded assistant: every answer is one forced tool call that may only pick record ids, and the server fills each card from the site's data — so the model never writes a number or a link a visitor sees. Next.js App Router, MDX blog, three languages.",
@@ -658,7 +683,7 @@ export const certifications = [
  */
 export const skillList: Skill[] = [
   // Production — dtcpay (20,000+ users), Simpletruss, and PTIB (paid pilot in
-  // 2025; no longer listed on the site).
+  // 2025; listed again as a shipped product, without revenue figures).
   { name: "TypeScript", domain: "core", layer: "interface", depth: "shipped" },
   { name: "React", domain: "core", layer: "interface", depth: "shipped" },
   {
