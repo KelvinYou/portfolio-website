@@ -75,16 +75,22 @@ layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
 - **Page opening:** `CinematicPageHeader` (`src/components/cinematic/page-header.tsx`)
   — pulsing eyebrow, per-letter masked title (first glyph in the accent), a giant
   hollow `.cine-outline` watermark word, a light rule, intro and mono stats; scroll
-  pulls the title back. Used by `/projects` and `/blog`.
+  pulls the title back. Used by `/blog`.
 - **Atmosphere:** every route wraps its content in `Atmosphere` (light pools,
   grain, `data-reveal` choreography); the 404 view draws `.cine-backdrop` itself.
-- **/projects archive** (`src/components/projects/`): systems and products are
-  exhibits — key art (or a generated grid cover with the headline number) on a
-  sticky side, sides alternating; the cover opens by clip-path from its own side,
-  the art drifts inside it, the title rises a word at a time and outcomes roll up
-  (`src/lib/count-up.ts`). Coursework is a bento grid of lit tiles that tip up in
-  batches. Each group note lights a word at a time on scroll (below the fold only)
-  over a hollow parallax numeral. Motion lives in `use-projects-motion.ts`.
+- **/projects** (`src/components/projects/`): `ProjectReel` opens with the
+  projects that have key art in `COVERS`. Thumbnails, arrows, keyboard and
+  horizontal swipes select a project. The reel holds until the reader acts.
+  `use-reel-motion.ts` handles the opening pullback, scroll drift and cuts.
+  Project details jump to stable IDs in the complete, grouped archive. Its
+  systems and products alternate sticky captures or illustrations with outcomes,
+  links and write-ups. Coursework stays in a grid. `use-projects-motion.ts`
+  owns archive entrances. `CapturePreview` shares one dialog implementation
+  between the reel and archive, with device switching, zoom and demo playback.
+  Reduced motion keeps manual selection and skips animation and autoplay.
+  In light mode, the reel continues the page background. The light treatment
+  in `screening.module.css` applies to illustrations and their thumbnails only.
+  Keep recorded screenshots and video in their original colors in both themes.
 - **Lists:** writing rows are `.cine-row` + `.cine-spotlight` — lit
   glass and a gradient edge under the pointer, a small lean-in on fine pointers.
   `/blog` sets each year as a sticky hollow numeral beside its posts on `lg`, and

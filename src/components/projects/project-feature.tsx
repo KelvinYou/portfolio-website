@@ -3,10 +3,12 @@
 import Image from "next/image";
 import { WroteAbout } from "@/components/blog/wrote-about";
 import { COVERS } from "@/components/cinematic/project-card";
-import { moveSpotlight } from "@/components/cinematic/atmosphere";
+import { DEVICE_COVERS } from "@/components/cinematic/device-cover";
 import { Artifact } from "@/components/project-row";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types";
+import { CapturePreview } from "./capture-preview";
+import styles from "./screening.module.css";
 
 /**
  * A system or product on /projects as an exhibit: key art on one side, the
@@ -21,7 +23,10 @@ function GeneratedCover({ project }: { project: Project }) {
   return (
     <div
       data-cover-img=""
-      className="absolute -inset-y-[10%] inset-x-0 bg-[#07090d]"
+      className={cn(
+        styles.keyArt,
+        "absolute -inset-y-[10%] inset-x-0 bg-[#07090d]",
+      )}
       aria-hidden="true"
     >
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
@@ -38,7 +43,7 @@ function RisingTitle({ text }: { text: string }) {
   return (
     <h3
       aria-label={text}
-      className="font-heading text-4xl font-semibold leading-[1] tracking-[-0.04em] text-foreground md:text-5xl"
+      className="font-heading text-[clamp(1.8rem,8.5vw,3rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-foreground lg:text-4xl xl:text-5xl"
     >
       {text.split(" ").map((word, i) => (
         <span
@@ -57,38 +62,41 @@ function RisingTitle({ text }: { text: string }) {
 
 export function ProjectFeature({
   project,
-  number,
-  eyebrow,
   flip,
   postTitles,
 }: {
   project: Project;
-  /** Two-digit position in the whole archive, e.g. "03". */
-  number: string;
-  eyebrow: string;
   /** Art on the right instead of the left. */
   flip: boolean;
   postTitles?: Record<string, string>;
 }) {
   const cover = COVERS[project.id];
+  const device = DEVICE_COVERS[project.id];
 
   return (
     <article
       data-feature={flip ? "right" : "left"}
-      className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12"
+      id={project.id}
+      className="grid scroll-mt-20 grid-cols-1 items-start gap-7 lg:grid-cols-12 lg:gap-12"
     >
       <div
         className={cn(
-          "md:sticky md:top-28 md:col-span-7",
-          flip && "md:order-2",
+          "lg:sticky lg:top-28 lg:col-span-7",
+          flip && "lg:order-2",
         )}
       >
         <div
           data-cover=""
-          onPointerMove={moveSpotlight}
-          className="cine-spotlight group relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-[var(--glass-border)] bg-[#07090d] shadow-[0_50px_120px_-60px_var(--glow-a)]"
+          className="relative flex aspect-[8/5] items-center justify-center overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-card shadow-xl shadow-foreground/10 dark:bg-[var(--code-surface)] dark:shadow-black/10"
         >
-          {cover ? (
+          {device ? (
+            <CapturePreview
+              source={device}
+              project={project}
+              art={cover}
+              poster
+            />
+          ) : cover ? (
             <div
               data-cover-img=""
               className="absolute -inset-y-[10%] inset-x-0"
@@ -97,41 +105,25 @@ export function ProjectFeature({
                 src={cover}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 58vw, 100vw"
-                className="object-cover transition-transform duration-[1.6s] ease-out group-hover:scale-105"
+                sizes="(min-width: 1024px) 650px, 100vw"
+                className={cn(styles.keyArt, "object-cover")}
               />
             </div>
           ) : (
             <GeneratedCover project={project} />
           )}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#07090d]/90 via-transparent to-[#07090d]/30"
-          />
-          <p className="absolute left-6 top-6 font-mono text-xs tracking-[0.2em] text-white/75">
-            {number}
-          </p>
-          <p className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.22em] text-white/75">
-            {eyebrow} · {project.year}
-          </p>
         </div>
       </div>
-
-      <div
-        className={cn("min-w-0 md:col-span-5 md:pt-6", flip && "md:order-1")}
-      >
-        <p
-          data-rise=""
-          className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary-ink"
-        >
-          {number} — {eyebrow}
+      <div className={cn("min-w-0 lg:col-span-5", flip && "lg:order-1")}>
+        <p data-rise="" className="font-mono text-sm text-primary-ink">
+          {project.year}
         </p>
-        <div className="mt-5">
+        <div className="mt-3">
           <RisingTitle text={project.title} />
         </div>
         <p
           data-rise=""
-          className="mt-6 text-[15px] leading-relaxed text-foreground/85 md:text-base"
+          className="mt-5 text-[15px] leading-relaxed text-foreground/85 md:text-base"
         >
           {project.claim}
         </p>
@@ -139,11 +131,14 @@ export function ProjectFeature({
         {project.outcome && project.outcome.length > 0 ? (
           <dl
             data-rise=""
-            className="mt-8 grid grid-cols-2 gap-6 border-t border-[var(--glass-border)] pt-6"
+            className={cn(
+              "mt-8 grid gap-6 border-t border-[var(--glass-border)] pt-6",
+              project.outcome.length > 1 && "grid-cols-2",
+            )}
           >
             {project.outcome.map((item) => (
               <div key={item.label}>
-                <dt className="font-mono text-4xl font-semibold leading-none tracking-[-0.04em] tabular-nums md:text-5xl">
+                <dt className="font-mono text-4xl font-semibold leading-none tracking-[-0.04em] tabular-nums md:text-4xl xl:text-5xl">
                   {/* Gradient on the span itself: the count-up makes it an
                       inline-block, which a parent's text clip won't reach. */}
                   <span data-count="" className="cine-accent-text">
