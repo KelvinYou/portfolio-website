@@ -119,7 +119,7 @@ const variants: Record<ResumeVariant, VariantConfig> = {
     projectTitles: ["Personal Website", "Multi-Agent Stock Analysis"],
     dtcpayBullets: [
       "Owned the bulk-payment front end: maker/checker approvals, and a refactor that merged duplicated phase components (net 327 fewer lines); no batch total mismatch since release.",
-      "Cut the frontend CI build from 6 to 2.5 minutes by dropping unneeded bundles and parallelising steps.",
+      "Cut the median frontend CI build from about 7.5 to about 3 minutes by dropping unneeded builds, parallelising steps and adding a verified build cache.",
       "Hardened a festival lucky-draw booth screen (React 19) for weak venue Wi-Fi: scan deadline, timed-out result recovery, cached media; ~1,400 live scans.",
       "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",
       "Built fail-closed PII masking across 7 payment surfaces: names stay masked unless the backend marks them corporate.",
