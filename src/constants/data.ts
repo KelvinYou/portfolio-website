@@ -28,7 +28,7 @@ export const experiences: Experience[] = [
       "Built most of the bulk-payment flow — React maker/checker UI and Kotlin cent-exact cross-currency splits; no batch total mismatch since release.",
       "Fail-closed PII masking across 7 payment surfaces.",
       "Cross-system E2E acceptance suite (Playwright, Maestro) that caught duplicate-submit bugs.",
-      "Cut the frontend CI build from 6 to 2.5 minutes.",
+      "Cut the frontend CI build from about 7.5 to about 3 minutes (median).",
     ],
     skills: [
       "Kotlin",
