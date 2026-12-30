@@ -11,7 +11,7 @@ import {
  * and "frontend" read as a weak fit for both, so each variant owns its title,
  * summary, project picks, skill order and the dtcpay bullets it leads with.
  * Every dtcpay bullet is a fact checked against the commit history or confirmed
- * by the owner (the CI build time, no total mismatch, the cent-exact split and
+ * by the owner (the CI build time, the cent-exact split and
  * the lucky draw's live numbers); a variant only picks which facts lead, it
  * never adds a claim of its own.
  *
@@ -97,7 +97,7 @@ const variants: Record<ResumeVariant, VariantConfig> = {
     dtcpayBullets: [
       "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",
       "Built booth credentials and a row-locked, retrying prize-delivery queue (Kotlin + Spring Boot) for a festival lucky draw: 3 days live, ~1,400 scans, 628 prize bundles.",
-      "Built most of the bulk-payment flow in React, plus Kotlin cent-exact cross-currency splits; no batch total mismatch since release. Submits reuse an idempotency key only when no response came back, so timeout retries are safe.",
+      "Built most of the bulk-payment flow in React, plus Kotlin cent-exact cross-currency splits. Submits reuse an idempotency key only when no response came back, so timeout retries are safe.",
       "Built the compliance team's KYT/AML alert and case screens: maker-checker decisions gated by role and review phase, with a notes-and-files timeline.",
       "Built fail-closed PII masking across 7 payment surfaces: names stay masked unless the backend marks them corporate.",
       "Made agent-written code reviewable: in-repo ADRs and rules Claude Code loads every session, plus checks that block a change until tests pass.",
@@ -118,7 +118,7 @@ const variants: Record<ResumeVariant, VariantConfig> = {
       "Frontend engineer on dtcpay's production payments platform (20,000+ users). I built most of the bulk-payment front end, fail-closed PII masking across 7 payment surfaces, and the team's E2E acceptance suite. Before that: a shared TypeScript component library and Apollo GraphQL layer at Simpletruss, and 100K-row analytics dashboards for Tencent's Level Infinite.",
     projectTitles: ["Personal Website", "Multi-Agent Stock Analysis"],
     dtcpayBullets: [
-      "Owned the bulk-payment front end: maker/checker approvals, and a refactor that merged duplicated phase components (net 327 fewer lines); no batch total mismatch since release.",
+      "Owned the bulk-payment front end: maker/checker approvals, and a refactor that merged duplicated phase components (net 327 fewer lines).",
       "Cut the median frontend CI build from about 7.5 to about 3 minutes by dropping unneeded builds, parallelising steps and adding a verified build cache.",
       "Hardened a festival lucky-draw booth screen (React 19) for weak venue Wi-Fi: scan deadline, timed-out result recovery, cached media; ~1,400 live scans.",
       "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",

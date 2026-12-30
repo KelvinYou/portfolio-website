@@ -25,7 +25,7 @@ export const experiences: Experience[] = [
       // Four, value first: the core system, the compliance control, the
       // safety net, the measured speed-up. The refactor, the AML review UI and
       // the lucky draw stay in the resume variants' bullet pools.
-      "Built most of the bulk-payment flow — React maker/checker UI and Kotlin cent-exact cross-currency splits; no batch total mismatch since release.",
+      "Built most of the bulk-payment flow — React maker/checker UI and Kotlin cent-exact cross-currency splits.",
       "Fail-closed PII masking across 7 payment surfaces.",
       "Cross-system E2E acceptance suite (Playwright, Maestro) that caught duplicate-submit bugs.",
       "Cut the frontend CI build from about 7.5 to about 3 minutes (median).",
