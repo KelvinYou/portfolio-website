@@ -335,7 +335,6 @@ All portfolio data lives in `src/constants/data.ts`. No external database or CMS
 | title | string | Yes | Professional title |
 | fullname | string | Yes | Legal full name |
 | contact.email | string | Yes | Email address |
-| contact.phone | string | Yes | Phone number |
 | contact.linkedin | string | Yes | LinkedIn URL |
 | contact.github | string | Yes | GitHub URL |
 | contact.personalWebsite | string | Yes | Portfolio URL |
@@ -390,8 +389,6 @@ All portfolio data lives in `src/constants/data.ts`. No external database or CMS
 | logo | string | Yes | Institution logo path |
 | cgpa | string | Yes | GPA value |
 | institutionUrl | string | Yes | Institution website |
-| certificateUrl | string | No | Certificate PDF path |
-| transcriptUrl | string | No | Transcript PDF path |
 | techStacks | string[] | Yes | Technologies learned |
 
 #### Skills

@@ -27,8 +27,8 @@ Hiring market: `market_summary`, `top_skills`, `skill_demand`, `skill_fit`.
 
 ## Rules that keep it honest
 
-- Every fact comes from `src/constants/data.ts` or blog frontmatter. The phone
-  number is never returned.
+- Every fact comes from `src/constants/data.ts` or blog frontmatter. No
+  phone number is published anywhere on the site.
 - Skills keep their depth (`shipped` / `built` / `coursework` / `gap`) and gaps
   are listed. Do not add a tool that rounds a depth up.
 - Market numbers are posting counts from a dated snapshot. The source file's

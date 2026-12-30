@@ -13,7 +13,6 @@ import type { SkillLayer } from "@/types";
 /**
  * Read-only views of the portfolio's own data for the MCP server. Every field
  * comes from `constants/data.ts` or blog frontmatter — nothing is written here.
- * The phone number is deliberately never returned.
  */
 
 const MAX_RESULTS = 20;

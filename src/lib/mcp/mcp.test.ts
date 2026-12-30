@@ -19,9 +19,10 @@ import { takeMcpToken } from "@/lib/mcp/rate-limit";
 import { registerTools } from "@/lib/mcp/server";
 
 describe("profile tools read from data.ts", () => {
-  it("never exposes the phone number", () => {
-    const json = JSON.stringify(getProfile());
-    expect(json).not.toContain(personalInfo.contact.phone);
+  it("never exposes a phone number", () => {
+    // The site publishes no phone number, so neither the source nor the tool may.
+    const json = JSON.stringify([personalInfo, getProfile()]);
+    expect(json).not.toMatch(/"phone"|\+?60\d{8,10}/);
     expect(getProfile().name).toBe(personalInfo.name);
   });
 

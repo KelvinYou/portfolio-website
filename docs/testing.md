@@ -28,7 +28,7 @@ report lands in `playwright-report/`, and traces and screenshots in
 | Spec | Covers |
 |---|---|
 | `home.spec.ts` | Hero offers each action once; header Resume and launcher stay hidden and inert until the hero scrolls away; section order; `/resume` serves a PDF |
-| `chat.spec.ts` | Hero question opens the overlay; card values equal `data.ts`; follow-up sends history; contact action → composer; card links navigate and close; 3-card cap; duplicate-post drop; Esc / ⌘K keep the conversation; 429 → WhatsApp fallback |
+| `chat.spec.ts` | Hero question opens the overlay; card values equal `data.ts`; follow-up sends history; contact action → composer; card links navigate and close; 3-card cap; duplicate-post drop; Esc / ⌘K keep the conversation; 429 → email fallback |
 | `site.spec.ts` | Theme toggle persists across reload; language menu (endonyms, `/zh`, `lang`); projects page lists every project; blog Start here, search, Key points, sticky contents rail, figure frames |
 | `projects.spec.ts` | Reel keyboard navigation, archive jumps, reduced-motion demo, device preview, zoom and focus return |
 | `mobile.spec.ts` | Pixel 7: hero input above the fold, full-screen chat, menu-sheet language switch, collapsible contents |

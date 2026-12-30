@@ -218,8 +218,6 @@ export interface Education {
   /** Claims about the work. The CGPA never appears here — it has its own column. */
   achievements: string[];
   coursework: { core: string[]; electives?: string[] };
-  /** Documents on file. A credential nobody can check is a claim, not a record. */
-  documents: { certificate?: string; transcript?: string };
   logo?: string;
   techStacks: string[];
   /** Photos on file for this credential — campus, graduation. Rendered as an opt-in lightbox. */

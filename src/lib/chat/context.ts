@@ -21,9 +21,6 @@ import { getAllPostsMeta } from "@/lib/mdx";
 let cached: string | null = null;
 
 function buildFacts(): string {
-  // Phone stays out of the model's facts so it never volunteers the number.
-  // (It is public on the resume PDF; the unavailable fallback links WhatsApp
-  // deliberately, as a human channel when the model can't answer.)
   const profile = {
     name: personalInfo.name,
     title: personalInfo.title,

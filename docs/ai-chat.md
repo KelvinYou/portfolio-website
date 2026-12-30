@@ -40,7 +40,7 @@ questions show up as card choices to turn into eval cases.
 
 ## Grounding
 
-The model sees only `src/constants/data.ts` (profile without phone, roles,
+The model sees only `src/constants/data.ts` (profile, roles,
 projects, education, certifications, skills with their depth) and blog
 **frontmatter** (title, description, tags, URL). That is about 9k tokens per
 request. Post bodies are excluded: all of them together are about 75k tokens,
@@ -123,8 +123,8 @@ The first 15-question version scored 15/15 on cards. That set had no adversarial
    changes them, and they apply per project.
 
 When the free quota runs out, Gemini returns `429` and nothing is billed. The
-widget then shows "assistant unavailable" with a WhatsApp link
-(`wa.me/` + `personalInfo.contact.phone`) until the quota resets. The link
+widget then shows "assistant unavailable" with an email link
+(`mailto:` + `personalInfo.contact.email`) until the quota resets. The link
 pre-fills a short greeting plus the visitor's last question.
 
 Free-tier prompts may be used by Google to improve its products. The grounding

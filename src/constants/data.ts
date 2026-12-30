@@ -94,15 +94,6 @@ export const experiences: Experience[] = [
     ],
     logo: "/images/companies/simpletruss.jpeg",
     blogSlugs: ["apollo-cache-and-the-list-you-forgot"],
-    photos: [
-      {
-        id: "simpletruss-farewell",
-        type: "image",
-        src: "/images/gallery/simpletruss/farewell.jpg",
-        alt: "Team photo on the last day at Simpletruss",
-        title: "Last day at Simpletruss",
-      },
-    ],
     projects: [
       {
         title: "LessenPro",
@@ -149,40 +140,6 @@ export const experiences: Experience[] = [
     ],
     logo: "/images/companies/beyondsoft.jpeg",
     blogSlugs: ["micro-frontend-boundaries-that-leaked"],
-    photos: [
-      {
-        id: "beyondsoft-databrain-team",
-        type: "image",
-        src: "/images/blogs/beyondsoft/databrain-team.jpg",
-        alt: "The Databrain team at Beyondsoft",
-        title: "The Databrain team",
-        description:
-          "The group behind the visualization module — the dashboards, the 100K-row tables, and the CSS bug in the opening paragraph.",
-        width: 1000,
-        height: 750,
-        metadata: {
-          dateCreated: "May 2024",
-          location: "Beyondsoft, Kuala Lumpur",
-          dimensions: "1000 × 750 px",
-        },
-      },
-      {
-        id: "beyondsoft-big-group",
-        type: "image",
-        src: "/images/blogs/beyondsoft/big-group.png",
-        alt: "Group photo with the wider Beyondsoft team",
-        title: "The wider team",
-        description:
-          "Quarterly team building. Half the people in this photo have explained a Chinese spec term to me at some point.",
-        width: 1200,
-        height: 800,
-        metadata: {
-          dateCreated: "June 2024",
-          location: "Beyondsoft, Kuala Lumpur",
-          dimensions: "1200 × 800 px",
-        },
-      },
-    ],
     projects: [
       {
         title: "Databrain Global",
@@ -266,7 +223,6 @@ export const personalInfo = {
   fullname: "Kelvin You Kok Eng",
   contact: {
     email: "ykekelvin0220@gmail.com",
-    phone: "+60183732752",
     linkedin: "https://www.linkedin.com/in/kelvinyou2001",
     github: "https://github.com/KelvinYou",
     personalWebsite: domainPath,
@@ -362,10 +318,6 @@ export const educations: Education[] = [
         "Data Science (Python)",
       ],
     },
-    documents: {
-      certificate: "/pdf/educations/degree-cert.pdf",
-      transcript: "/pdf/educations/degree-transcript.pdf",
-    },
     logo: "/images/institutions/tarumt.png",
     techStacks: [
       "Java",
@@ -400,7 +352,6 @@ export const educations: Education[] = [
         "Discrete Mathematics",
       ],
     },
-    documents: { transcript: "/pdf/educations/diploma-transcript.pdf" },
     logo: "/images/institutions/tarumt.png",
     techStacks: [
       "C lang",

@@ -50,12 +50,6 @@ const formatCredential = (level: string, degree: string) => {
     : `${level} — ${degree}`;
 };
 
-/** "+60183732752" → "+60 18-373 2752"; any other shape passes through. */
-const formatMalaysianMobile = (phone: string) => {
-  const match = /^\+60(1\d)(\d{3,4})(\d{4})$/.exec(phone);
-  return match ? `+60 ${match[1]}-${match[2]} ${match[3]}` : phone;
-};
-
 const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
   const resumeProfile = getResumeProfile(variant);
   const { personalInfo } = resumeProfile;
@@ -69,14 +63,6 @@ const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
       node: (
         <Link src={`mailto:${contact.email}`} style={styles.contactLink}>
           {contact.email}
-        </Link>
-      ),
-    },
-    {
-      id: "phone",
-      node: (
-        <Link src={`tel:${contact.phone}`} style={styles.contactLink}>
-          {formatMalaysianMobile(contact.phone)}
         </Link>
       ),
     },

@@ -3,7 +3,7 @@
 import { useChat } from "@ai-sdk/react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useReducedMotion } from "framer-motion";
-import { MessageCircle, RotateCcw, X } from "lucide-react";
+import { Mail, RotateCcw, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
@@ -22,8 +22,7 @@ import { useChatControls } from "@/components/chat/chat-provider";
 import { personalInfo } from "@/constants/data";
 import { cn } from "@/lib/utils";
 
-// wa.me wants the number as digits only, country code first.
-const WHATSAPP_URL = `https://wa.me/${personalInfo.contact.phone.replace(/\D/g, "")}`;
+const MAILTO_URL = `mailto:${personalInfo.contact.email}`;
 
 const iconButton =
   "flex size-9 items-center justify-center rounded-full text-muted-foreground transition-[color,background-color,transform] duration-300 hover:bg-[var(--glass)] hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none";
@@ -56,11 +55,11 @@ export default function ChatOverlay() {
   const lastAnswer =
     last?.role === "assistant" && status === "ready" ? answerOf(last) : null;
   const lastQuestion = messages.findLast((m) => m.role === "user");
-  const whatsappHref = lastQuestion
-    ? `${WHATSAPP_URL}?text=${encodeURIComponent(
-        `${t("whatsapp_greeting")}\n\n${messageText(lastQuestion)}`,
+  const emailHref = lastQuestion
+    ? `${MAILTO_URL}?body=${encodeURIComponent(
+        `${t("email_greeting")}\n\n${messageText(lastQuestion)}`,
       )}`
-    : WHATSAPP_URL;
+    : MAILTO_URL;
 
   useEffect(() => {
     scrollRef.current?.scrollTo({
@@ -179,13 +178,11 @@ export default function ChatOverlay() {
                   <div className="cine-glass p-4 text-sm">
                     <p className="text-muted-foreground">{t("unavailable")}</p>
                     <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={emailHref}
                       className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#00c8dc] to-[#7c5cff] px-3.5 py-1.5 text-xs font-medium text-white shadow-[0_8px_24px_-8px_rgba(0,240,255,0.6)] transition-transform hover:-translate-y-0.5"
                     >
-                      <MessageCircle className="size-3.5" />
-                      {t("whatsapp_cta")}
+                      <Mail className="size-3.5" />
+                      {t("email_cta")}
                     </a>
                   </div>
                 )}

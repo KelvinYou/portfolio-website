@@ -51,7 +51,7 @@ NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=
 
 Firestore access rules for blog views and comments live in `firestore.rules`.
 
-To enable **Ask about Kelvin**, set `GOOGLE_GENERATIVE_AI_API_KEY`. The chat offers a WhatsApp link if the assistant is unavailable. [Chat configuration](docs/ai-chat.md).
+To enable **Ask about Kelvin**, set `GOOGLE_GENERATIVE_AI_API_KEY`. The chat offers an email link if the assistant is unavailable. [Chat configuration](docs/ai-chat.md).
 
 ## Scripts
 

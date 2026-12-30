@@ -170,16 +170,16 @@ test.describe("assistant", () => {
     await expect(dialog(page).getByText("Kept answer.").first()).toBeVisible();
   });
 
-  test("quota exhausted falls back to WhatsApp with the question filled in", async ({
+  test("quota exhausted falls back to email with the question filled in", async ({
     page,
   }) => {
     await mockChat(page, [{ status: 429 }]);
     await askFromHero(page, "Is he available?");
-    const link = dialog(page).getByRole("link", { name: "Ask on WhatsApp" });
+    const link = dialog(page).getByRole("link", { name: "Ask by email" });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute(
       "href",
-      /wa\.me\/\d+\?text=.*Is%20he%20available/,
+      /^mailto:.+\?body=.*Is%20he%20available/,
     );
   });
 });

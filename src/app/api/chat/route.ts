@@ -134,7 +134,7 @@ export async function POST(req: Request) {
         };
       },
       // Free quota exhausted (429), missing key, provider outage — the visitor sees
-      // one generic line and the widget offers WhatsApp instead.
+      // one generic line and the widget offers email instead.
       onError: () => "unavailable",
     }),
   });

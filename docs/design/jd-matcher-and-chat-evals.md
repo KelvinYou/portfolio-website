@@ -207,7 +207,7 @@ Step 4 depends on skill names matching exactly between `skillList`, `Experience.
 - Every phase-1 chat path.
 - The first follow-up after a JD match (the history marker).
 - The 400 `too_long` path in chat mode.
-- The 429/unavailable WhatsApp fallback in JD mode.
+- The 429/unavailable email fallback in JD mode.
 - The `/projects` ledger.
 
 ### Error handling
@@ -219,7 +219,7 @@ Step 4 depends on skill names matching exactly between `skillList`, `Experience.
 | Every row dropped by the quote check | Same as zero requirements, plus a "try pasting the requirements section only" hint |
 | The stream ends during `input-streaming` | Quote rows already received stay, marked "not checked". No verdicts are shown without `output-available` |
 | Tool `output-error` (schema rejection) | One line: "Couldn't read that JD — try the requirements section only." No partial verdicts |
-| Quota or provider error | Existing behaviour: the "unavailable" line plus WhatsApp |
+| Quota or provider error | Existing behaviour: the "unavailable" line plus the email link |
 
 ### JD matcher eval set
 

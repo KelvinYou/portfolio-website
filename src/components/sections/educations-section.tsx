@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { educations } from "@/constants";
 
@@ -43,17 +42,6 @@ export function EducationsSection() {
                     {Number(edu.cgpa).toFixed(2)} CGPA
                   </span>
                   {edu.honor && <span>{edu.honor.label}</span>}
-                  {edu.documents.transcript && (
-                    <a
-                      href={edu.documents.transcript}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 underline decoration-border underline-offset-4 hover:text-primary hover:decoration-primary"
-                    >
-                      {t("education_transcript")}
-                      <ArrowUpRight className="size-3" aria-hidden />
-                    </a>
-                  )}
                 </p>
               </li>
             ))}
