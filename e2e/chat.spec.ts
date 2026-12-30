@@ -146,12 +146,12 @@ test.describe("assistant", () => {
   }) => {
     await mockChat(page, [
       answer({
-        text: "Tencent.",
-        roles: ["beyondsoft"],
-        posts: ["beyondsoft"],
+        text: "The agents.",
+        projects: ["multi-agent-stock-analysis"],
+        posts: ["why-my-analysts-argue-before-answering"],
       }),
     ]);
-    await askFromHome(page, "What did he do at Beyondsoft?");
+    await askFromHome(page, "How do the stock agents work?");
     await expect(dialog(page).getByRole("article")).toHaveCount(1);
     await expect(dialog(page).getByText("Reading list")).toHaveCount(0);
   });

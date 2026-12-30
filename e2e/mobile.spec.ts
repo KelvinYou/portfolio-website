@@ -24,6 +24,13 @@ test.describe("mobile", () => {
     );
   });
 
+  test("the launcher is a 48px circle", async ({ page }) => {
+    await page.goto("/");
+    const box = (await page.locator("[data-ask-pill]").boundingBox())!;
+    expect(box.width).toBe(48);
+    expect(box.height).toBe(48);
+  });
+
   test("menu sheet switches language; theme toggle lives in the bar", async ({
     page,
   }) => {

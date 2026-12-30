@@ -27,6 +27,19 @@ test.describe("homepage", () => {
     expect(errors).toEqual([]);
   });
 
+  for (const [platform, shortcut] of [
+    ["MacIntel", "⌘K"],
+    ["Win32", "Ctrl K"],
+  ]) {
+    test(`launcher shows ${shortcut} on ${platform}`, async ({ page }) => {
+      await page.addInitScript((value) => {
+        Object.defineProperty(navigator, "platform", { get: () => value });
+      }, platform);
+      await page.goto("/");
+      await expect(page.locator("[data-ask-pill] kbd")).toHaveText(shortcut);
+    });
+  }
+
   test("hero positioning is the same text the resume reads", async ({
     page,
   }) => {
@@ -82,6 +95,44 @@ test.describe("homepage", () => {
       expect((await request.get(href)).status(), href).toBe(200);
     }
     await expect(page.locator('#notes a[href="/blog"]')).toBeVisible();
+  });
+
+  test("the last block is current at the end of a tall page", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.goto("/");
+    await page.evaluate(() =>
+      window.scrollTo(0, document.documentElement.scrollHeight),
+    );
+    await expect(page.locator('#home a[href="#notes"]')).toHaveAttribute(
+      "aria-current",
+      "location",
+    );
+  });
+
+  test("internships are one line that opens", async ({ page }) => {
+    await page.goto("/");
+    const row = page.locator("#experience details", { hasText: "Finexus" });
+    const more = row.getByText("Extended legacy Java applications");
+    await expect(more).toBeHidden();
+    await row.locator("summary").click();
+    await expect(more).toBeVisible();
+  });
+
+  test("every featured project shows its figure", async ({ page }) => {
+    await page.goto("/");
+    const rows = page.locator("#projects article");
+    await expect(rows).toHaveCount(3);
+    for (const row of await rows.all()) {
+      await expect(row.locator("img, figure")).toHaveCount(1);
+    }
+    await expect(page.locator("#experience figure li")).toHaveCount(5);
+  });
+
+  test("roles never link blog posts", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('#experience a[href*="/blog/"]')).toHaveCount(0);
   });
 
   test("resume route serves the PDF", async ({ request }) => {

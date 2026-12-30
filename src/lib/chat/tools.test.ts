@@ -124,10 +124,8 @@ describe("data contracts the chat relies on", () => {
     }
   });
 
-  it("every blog slug a project or role links to exists", () => {
-    const linked = [...projects, ...experiences].flatMap(
-      (x) => x.blogSlugs ?? [],
-    );
+  it("every blog slug a project links to exists", () => {
+    const linked = projects.flatMap((x) => x.blogSlugs ?? []);
     for (const slug of linked) expect(POST_SLUGS).toContain(slug);
   });
 });

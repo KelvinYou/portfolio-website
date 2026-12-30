@@ -63,7 +63,7 @@ const projectDescriptions: Record<string, string> = {
   "Multi-Agent Stock Analysis":
     "Hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff: 93% hit@5 on 10 questions × 3 companies. Feeds four agents on the Claude Agent SDK, each with its own MCP server, and a debate stage. Backtested walk-forward: it has not beaten buy-and-hold after costs.",
   "Personal-OS":
-    "Personal agent system with 20+ agent skills. Each session becomes an eval record with scripted signals; the judgement fields stay empty until a human or a separate audit agent fills them, so no model grades itself.",
+    "Personal agent system with 20+ agent skills. Scripts turn each session into an eval record; a human or a separate audit agent grades it, never the agent that did the work.",
   // Frontend variant only. The old "95+ Lighthouse" figure had no recorded
   // source, so it is gone rather than restated.
   "Personal Website":
@@ -100,10 +100,11 @@ const variants: Record<ResumeVariant, VariantConfig> = {
     summary: personalInfo.summary,
     projectTitles: ["Multi-Agent Stock Analysis", "Personal-OS"],
     dtcpayBullets: [
-      "Built most of the front end for the compliance team's live KYT case-review system: alert list, case screen, audit timeline and maker-checker approval.",
+      "Built most of the front end for the compliance team's live KYT (transaction monitoring) case-review system: alert list, case screen, audit timeline and maker-checker approval.",
       "Delivered most of the React front end for cross-currency batch payments: five steps cut to three, idempotent retries, and a cent-exact split I helped design.",
       "Created the team's E2E test platform from scratch (Playwright, Maestro) with AI-assisted test authoring; it caught a duplicate top-up bug, and its report is now the QA default.",
       "Added row-locked, retrying prize delivery (Kotlin + Spring Boot) for a lucky draw run live at a fintech festival.",
+      "Cut the median frontend CI build from about 7.5 to about 3 minutes: fewer builds, parallel steps, cache.",
       "Made agent-written code reviewable: in-repo ADRs and rules, plus checks that block a change until tests pass.",
     ],
     skillGroupOrder: [
@@ -111,7 +112,7 @@ const variants: Record<ResumeVariant, VariantConfig> = {
       "Tech Stack",
       "Data",
       "Cloud & Delivery",
-      "Tools",
+      "Testing",
     ],
     fileName: "KelvinYou-Resume.pdf",
   },
@@ -121,7 +122,7 @@ const variants: Record<ResumeVariant, VariantConfig> = {
       "Frontend engineer on dtcpay's production payments platform. I built most of the front end for its case-review system and cross-currency batch payments, and the team's E2E test platform from scratch. Before that: a shared TypeScript component library and Apollo GraphQL layer at Simpletruss, and 100K-row analytics dashboards for Tencent's Level Infinite.",
     projectTitles: ["Personal Website", "Multi-Agent Stock Analysis"],
     dtcpayBullets: [
-      "Delivered most of the front end for the compliance team's live KYT case-review system, with actions gated by role and review phase.",
+      "Delivered most of the front end for the compliance team's live KYT (transaction monitoring) case-review system, with actions gated by role and review phase.",
       "Built most of the front end for cross-currency batch payments: upload checks, row editing with autosave, FX display and approvals. Cut the flow from five steps to three.",
       "Created the team's E2E test platform from scratch (Playwright, Maestro) with AI-assisted test authoring; it caught a duplicate top-up bug, and its report is now the QA default.",
       "Cut the median frontend CI build from about 7.5 to about 3 minutes: fewer builds, parallel steps, cache.",
@@ -132,7 +133,7 @@ const variants: Record<ResumeVariant, VariantConfig> = {
       "Data",
       "AI / Agents",
       "Cloud & Delivery",
-      "Tools",
+      "Testing",
     ],
     fileName: "KelvinYou-Resume-Frontend.pdf",
   },
@@ -154,7 +155,12 @@ export const getResumeProfile = (variant: ResumeVariant) => {
           };
         }
         if (experience.company === "Beyondsoft (Tencent)") {
-          return { ...experience, responsibilities: beyondsoftBullets };
+          return {
+            ...experience,
+            // Resume-only: the bracketed form reads as Tencent employment.
+            company: "Beyondsoft · Client: Tencent",
+            responsibilities: beyondsoftBullets,
+          };
         }
         return experience;
       },
@@ -165,5 +171,6 @@ export const getResumeProfile = (variant: ResumeVariant) => {
     })),
     educations: educations.slice(0, 1),
     skillGroups: orderSkillGroups(config.skillGroupOrder),
+    spokenLanguages: ["English", "Mandarin Chinese", "Malay"],
   };
 };

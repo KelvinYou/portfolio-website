@@ -45,9 +45,7 @@ export function AnswerCards({
   const root = useRef<HTMLDivElement>(null);
   useCardsEnter(root, animate);
   const linked = new Set(
-    [...answer.projects, ...answer.roles].flatMap((x) =>
-      x.posts.map((p) => p.slug),
-    ),
+    answer.projects.flatMap((x) => x.posts.map((p) => p.slug)),
   );
   const posts = answer.posts.filter((p) => !linked.has(p.slug));
 

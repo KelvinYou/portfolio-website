@@ -171,7 +171,6 @@ export function RoleCard({ role }: { role: RoleCardData }) {
           </li>
         ))}
       </ul>
-      <RelatedPosts posts={role.posts} />
     </article>
   );
 }

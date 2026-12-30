@@ -43,29 +43,8 @@ export const experiences: Experience[] = [
       "Compliance (KYT)",
     ],
     logo: "/images/companies/dtcpay.jpeg",
-    // The two Kotlin write-ups are the only public evidence of server-side
-    // ownership — the rest of the site reads frontend-only without them, so they
-    // lead. The first five map onto the three responsibilities above; the rest
-    // fold behind a disclosure in `WroteAbout`, because sixteen links rendered
-    // flat would read as a blog index that wandered into a resume.
-    blogSlugs: [
-      "cas-instead-of-idempotency-key",
-      "conserving-money-across-rows",
-      "fail-closed-pii-masking",
-      "maker-checker-state-machine",
-      "verifying-a-migration-with-no-test-runner",
-      "shared-schema-library-across-services",
-      "idempotency-check-against-the-wrong-clock",
-      "read-mutate-write-back-reverted-update",
-      "three-copies-one-rule-disagreed-on-zero",
-      "guard-survived-refactor-became-tautology",
-      "flag-written-before-the-effect",
-      "never-configured-vs-disabled-same-fallback",
-      "permission-scope-trap-for-a-later-caller",
-      "cache-rebuild-looked-like-a-login",
-      "merge-conflict-enum-keys-runtime-break",
-      "constants-frozen-at-load-raced-async-init",
-    ],
+    // Roles link no blog posts: posts describe generic patterns and must not
+    // be tied to an employer (owner, 2026-12-30). Projects still link theirs.
   },
   {
     id: "simpletruss",
@@ -95,7 +74,6 @@ export const experiences: Experience[] = [
       "Storybook",
     ],
     logo: "/images/companies/simpletruss.jpeg",
-    blogSlugs: ["apollo-cache-and-the-list-you-forgot"],
     projects: [
       {
         title: "LessenPro",
@@ -126,8 +104,8 @@ export const experiences: Experience[] = [
     // Provenance: the owner's own 2025 write-up plus details the owner
     // confirmed. Every bullet must trace to one of those (docs/content-guide.md).
     responsibilities: [
-      "Shipped 15+ features in a qiankun micro-frontend (React, Umi, Ant Design), mostly configurable dashboards.",
       "Built JSON-configured charts with the backend team: a new chart needs a config, not a new page.",
+      "Shipped 15+ features in a qiankun micro-frontend (React, Umi, Ant Design), mostly configurable dashboards.",
       "Cut re-renders on 100K-row tables with Web Worker parsing, infinite scroll and memoized charts.",
       "Delivered from Chinese-language specs with Tencent product and engineering teams across time zones.",
     ],
@@ -142,7 +120,6 @@ export const experiences: Experience[] = [
       "Jest",
     ],
     logo: "/images/companies/beyondsoft.jpeg",
-    blogSlugs: ["micro-frontend-boundaries-that-leaked"],
     projects: [
       {
         title: "Databrain Global",
@@ -180,7 +157,7 @@ export const experiences: Experience[] = [
       "Shell Scripting",
       "SOAP",
     ],
-    logo: "/images/companies/finexus.png",
+    logo: "/images/companies/finexus-icon.png",
   },
   {
     id: "techtics",
@@ -237,6 +214,40 @@ export const personalInfo = {
   summary:
     "Software engineer on dtcpay's production payments platform: case review and batch payments in React and TypeScript, backend features in Kotlin. On my own time I build LLM agents on the Claude Agent SDK (MCP, hybrid RAG, evaluations) where code decides what gets released. 3+ years across fintech, SaaS and analytics.",
 };
+
+/**
+ * Source: recon-assistant evals/reports/2026-12-06-template.md, cases RC-03 and
+ * RC-04. Amounts and routes are copied from the report, not illustrative.
+ */
+export const reconSamples: {
+  id: string;
+  reference: string;
+  posts: boolean;
+  decision: string;
+  lines: [label: string, amount: string][];
+}[] = [
+  {
+    id: "RC-03",
+    reference: "INV-1203",
+    posts: true,
+    decision: "Matched",
+    lines: [
+      ["Expected after 2.20% fee", "MYR 97.80"],
+      ["Received", "MYR 97.80"],
+    ],
+  },
+  {
+    id: "RC-04",
+    reference: "INV-1204",
+    posts: false,
+    decision: "Sent to a person",
+    lines: [
+      ["Expected after 2.20% fee", "MYR 97.80"],
+      ["Received", "MYR 96.00"],
+      ["Short by", "MYR 1.80"],
+    ],
+  },
+];
 
 /** The two posts the homepage shows under Notes, beside a reference design. */
 export const homeNotes = [
@@ -369,9 +380,9 @@ export const projects: Project[] = [
     kind: "system",
     featured: true,
     pitch:
-      "Four analyst agents argue before answering. The backtest says the factor still lags buy-and-hold.",
+      "Four AI analysts debate a stock before a verdict. It has not beaten buy-and-hold.",
     claim:
-      "Four analyst desks — fundamentals, technical, sentiment, macro — each on its own MCP server, argued through a debate stage and merged by a synthesizer. Signals are validated walk-forward against a frozen holdout, with Wilson intervals and a deflated Sharpe on the strategy search — which is how I know the factor still lagged buy-and-hold.",
+      "An equity research tool. Four agents cover fundamentals, technicals, sentiment and macro, each on its own MCP server; a debate stage tests their views and a synthesizer writes the verdict. Signals are validated walk-forward against a frozen holdout, with Wilson intervals and a deflated Sharpe. After costs, it has not beaten buy-and-hold.",
     // Lead number from repos/ai-stock-analysis/reports/analysis/2026-11-08-filings-rag-eval
     // (hybrid mode, n=30). The earlier "1.32 Sharpe" came from a single-ticker
     // AAPL momentum rule, not this pipeline, and read as the pipeline's result.
@@ -380,10 +391,12 @@ export const projects: Project[] = [
     outcome: [
       {
         value: "93%",
-        label:
-          "hit@5 for hybrid RAG on SEC filings (10 questions × 3 companies)",
+        label: "retrieval hit@5 on SEC filings (10 questions × 3 companies)",
       },
-      { value: "10/12", label: "tickers still net-positive at 30 bps/side" },
+      {
+        value: "10/12",
+        label: "tickers net-positive after costs of 30 bps per side",
+      },
     ],
     links: {
       repo: "https://github.com/KelvinYou/ai-stock-analysis",
@@ -416,13 +429,10 @@ export const projects: Project[] = [
     title: "Personal-OS",
     kind: "system",
     pitch:
-      "Agents that plan from my evidence, and a board that shows what each one cost.",
+      "A personal agent system that plans from my own records and tracks each session's cost.",
     claim:
-      "Code keeps the record; agents do the judging. Daily notes and COROS sleep and training data land in plain CSVs, and threshold crossings are passed to the agent as context instead of firing automatic rules. A local Agent board shows which Codex and Claude Code sessions are waiting on me, and gives each finished one a cost and a 1–10 value score.",
-    outcome: [
-      { value: "20+", label: "agent skills maintained in the repo" },
-      { value: "1–10", label: "AI value score per finished agent session" },
-    ],
+      "A personal agent system for planning and review. Code keeps the record and agents do the judging: daily notes, sleep and training data land in plain CSVs, and threshold crossings reach the agent as context, not as automatic rules. A local Agent board shows which Codex and Claude Code sessions are waiting on me, and gives each finished one a cost and a 1–10 value score.",
+    outcome: [{ value: "20+", label: "agent skills maintained in the repo" }],
     links: { repo: "https://github.com/KelvinYou/personal-os" },
     access: "public",
     year: 2026,
@@ -441,14 +451,46 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "recon-assistant",
+    title: "Reconciliation Assistant",
+    kind: "system",
+    featured: true,
+    pitch:
+      "Matches bank records to a ledger. Code makes every decision; the model only explains.",
+    claim:
+      "A bank-to-ledger reconciliation tool. Code owns every money decision, including fees, splits, FX tolerance and installment rounding; a model only explains each match or exception and cites line IDs. I wrote the 15 golden cases before the matcher, and building the matcher exposed a contradiction in the cases themselves.",
+    // Source: KelvinYou/recon-assistant evals/reports/2026-12-06-template.md and
+    // its CI job. The set is self-written and the passing explainer is the
+    // template baseline; the Claude explainer has no recorded run yet, so no
+    // model number belongs here until its report exists.
+    outcome: [
+      {
+        value: "15/15",
+        label:
+          "self-written golden cases pass in CI (template baseline, no model run yet)",
+      },
+    ],
+    links: { repo: "https://github.com/KelvinYou/recon-assistant" },
+    access: "public",
+    year: 2026,
+    techStacks: [
+      "Python",
+      "Evals",
+      "Claude API",
+      "Prompt-injection Tests",
+      "GitHub Actions",
+    ],
+    blogSlugs: ["the-code-under-test-found-the-bug-in-its-golden-set"],
+  },
+  {
     id: "ptib",
     title: "PTIB",
     kind: "product",
     featured: true,
     pitch:
-      "A tuition centre's site and back office, shipped and run by me alone.",
+      "A tuition centre's public site and multi-tenant back office, built and run solo.",
     claim:
-      "Shipped solo for a tuition centre in Rawang: a public site with timetable, tutors and branches, and a multi-tenant back office behind it — role-based portals, Stripe billing, QR attendance, and row-level security in Supabase so one centre never sees another's students.",
+      "A public site and back office for a tuition centre in Rawang, built and run solo. The site covers timetable, tutors and branches. The back office is multi-tenant, with role-based portals, Stripe billing and QR attendance; row-level security in Supabase keeps each centre's students private.",
     // No outcome on purpose: the earlier "$500 MRR from 3 pilot centres" and
     // "5 hrs admin saved" figures no longer hold (owner, 2026-11-20) and have
     // not been re-confirmed. Add one here only with a source.
@@ -501,38 +543,6 @@ export const projects: Project[] = [
     blogSlugs: ["why-i-wont-put-agentic-ai-on-my-resume"],
   },
   {
-    id: "recon-assistant",
-    title: "Reconciliation Assistant",
-    kind: "system",
-    featured: true,
-    pitch:
-      "Code decides every match. The model only explains, with line citations.",
-    claim:
-      "Bank-to-ledger reconciliation where code owns every money decision — fees, splits, FX within tolerance, installment rounding — and a model only explains each match or exception, citing line IDs. Fifteen golden cases came before the matcher, and the matcher then exposed two cases contradicting a third; the fix went to the cases, not the code.",
-    // Source: KelvinYou/recon-assistant evals/reports/2026-12-06-template.md and
-    // its CI job. The set is self-written and the passing explainer is the
-    // template baseline; the Claude explainer has no recorded run yet, so no
-    // model number belongs here until its report exists.
-    outcome: [
-      {
-        value: "15/15",
-        label:
-          "self-written golden cases pass in CI: exact decisions, plus citation and forbidden-phrase checks on each explanation",
-      },
-    ],
-    links: { repo: "https://github.com/KelvinYou/recon-assistant" },
-    access: "public",
-    year: 2026,
-    techStacks: [
-      "Python",
-      "Evals",
-      "Claude API",
-      "Prompt-injection Tests",
-      "GitHub Actions",
-    ],
-    blogSlugs: ["the-code-under-test-found-the-bug-in-its-golden-set"],
-  },
-  {
     id: "travel-guide",
     title: "Travel Guide",
     kind: "coursework",
@@ -553,7 +563,6 @@ export const projects: Project[] = [
     kind: "coursework",
     claim:
       "Uniswap V2-style constant-product AMM: Solidity liquidity pools, slippage protection, gas-optimised math.",
-    outcome: [{ value: "x·y=k", label: "constant-product invariant" }],
     links: { repo: "https://github.com/KelvinYou/amm-assignment" },
     access: "public",
     year: 2023,
@@ -625,6 +634,8 @@ export const certifications = [
  * restatement of Multi-agent Systems + MCP, both of which are listed),
  * "AI-assisted Development" and "Prompt Engineering" (not falsifiable — the
  * same reason the soft-skills tab was deleted from the section).
+ * Git and Vercel are assumed of any engineer, and Apollo Client is covered by
+ * GraphQL and named in the role that used it (owner, 2026-12-30).
  */
 export const skillList: Skill[] = [
   // Production — dtcpay, Simpletruss, and PTIB (paid pilot in
@@ -640,29 +651,18 @@ export const skillList: Skill[] = [
   },
   { name: "Next.js", domain: "core", layer: "interface", depth: "shipped" },
   { name: "GraphQL", domain: "core", layer: "interface", depth: "shipped" },
-  {
-    name: "Apollo Client",
-    domain: "core",
-    layer: "interface",
-    depth: "shipped",
-  },
   { name: "Kotlin", domain: "core", layer: "server", depth: "shipped" },
   { name: "Spring Boot", domain: "core", layer: "server", depth: "shipped" },
   { name: "PostgreSQL", domain: "data", layer: "server", depth: "shipped" },
   { name: "Supabase", domain: "data", layer: "server", depth: "shipped" },
-  { name: "Vercel", domain: "delivery", layer: "ops", depth: "shipped" },
-  { name: "Git", domain: "tools", layer: "ops", depth: "shipped" },
+  { name: "Playwright", domain: "tools", layer: "ops", depth: "shipped" },
+  { name: "Maestro", domain: "tools", layer: "ops", depth: "shipped" },
 
   // My own systems — public repos, no paying users behind them.
   { name: "Python", domain: "core", layer: "server", depth: "built" },
   { name: "Node.js", domain: "core", layer: "server", depth: "built" },
   { name: "FastAPI", domain: "core", layer: "server", depth: "built" },
-  {
-    name: "LLM Integration (Claude API)",
-    domain: "ai",
-    layer: "ai",
-    depth: "built",
-  },
+  { name: "Claude API", domain: "ai", layer: "ai", depth: "built" },
   { name: "Claude Agent SDK", domain: "ai", layer: "ai", depth: "built" },
   {
     name: "MCP (Model Context Protocol)",
@@ -672,7 +672,8 @@ export const skillList: Skill[] = [
   },
   { name: "Multi-agent Systems", domain: "ai", layer: "ai", depth: "built" },
   { name: "RAG", domain: "ai", layer: "ai", depth: "built" },
-  { name: "Claude Code", domain: "tools", layer: "ai", depth: "built" },
+  { name: "LLM Evals", domain: "ai", layer: "ai", depth: "built" },
+  { name: "Claude Code", domain: "ai", layer: "ai", depth: "built" },
   { name: "Docker", domain: "delivery", layer: "ops", depth: "built" },
   {
     name: "GitHub Actions (CI/CD)",
@@ -680,7 +681,6 @@ export const skillList: Skill[] = [
     layer: "ops",
     depth: "built",
   },
-  { name: "Playwright", domain: "tools", layer: "ops", depth: "built" },
 
   // Coursework — 2022-23 capstone and assignments, nothing since.
   { name: "Flutter", domain: "core", layer: "interface", depth: "coursework" },
@@ -719,9 +719,9 @@ const domainLabels: { domain: SkillDomain; label: string }[] = [
   { domain: "ai", label: "AI / Agents" },
   { domain: "data", label: "Data" },
   // Split out of "Tools": a reader scanning for deploy/CI signal was finding it
-  // mixed in with an editor and a test runner, and reading it as absent.
+  // mixed in with a test runner, and reading it as absent.
   { domain: "delivery", label: "Cloud & Delivery" },
-  { domain: "tools", label: "Tools" },
+  { domain: "tools", label: "Testing" },
 ];
 
 export const skillGroups: { label: string; items: readonly string[] }[] =

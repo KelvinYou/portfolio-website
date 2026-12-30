@@ -9,7 +9,7 @@ import type { SkillDepth } from "@/types";
  * "backend", "fintech") stay unmapped rather than being claimed.
  */
 const ALIASES: Record<string, string[]> = {
-  llm: ["LLM Integration (Claude API)", "Claude Agent SDK"],
+  llm: ["Claude API", "Claude Agent SDK"],
   "agentic ai": ["Multi-agent Systems", "Claude Agent SDK"],
   "ai agents": ["Multi-agent Systems", "Claude Agent SDK"],
   "ci/cd": ["GitHub Actions (CI/CD)"],

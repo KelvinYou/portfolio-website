@@ -89,8 +89,11 @@ layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
   time, user turns fly in from the right, answer cards deal in with a tilt and
   their outcomes roll up (`count-up.ts`). Each message enters once per page
   session, not again on reopen (or after a reload restores it).
-- **Assistant launcher (2026-12-30):** one corner pill on every page; once a
-  conversation exists it reads "Continue chat" with a count. Loops are CSS in `chat/chat.css`, which is unlayered:
+- **Assistant launcher (2026-12-30):** one corner pill on every page (a 48px
+  circle on phones): KY mark, label, shortcut (`⌘K` or `Ctrl K` by platform).
+  No glow and no idle motion; the mark becomes a spinner only while an answer is
+  in flight. Once a conversation exists it reads "Continue chat". The orb and
+  beam belong to the dialog. Loops are CSS in `chat/chat.css`, which is unlayered:
   it must not set `position` (it would beat Tailwind utilities). Reduced motion
   stops every loop and skips the choreography.
 - **LCP rule:** the largest above-the-fold text (lead paragraphs, watermarks)
@@ -137,10 +140,10 @@ the artwork. Nothing on these pages animates (Cinematic direction → Other rout
 
 ### Fonts
 - **Body:** Open Sans (`--font-body`), weights 400 / 600 / 700.
-- **Display (h1–h6, `font-heading`):** Space Grotesk (`--font-display`), weights 400–700, via `next/font/google`.
+- **Display (h1–h6, `font-heading`):** Schibsted Grotesk (`--font-display`), variable 400–700, latin subset. It replaced Space Grotesk on 2026-12-30.
 - **Chrome / data:** system monospace (`--font-mono`), for numbers, dates and code only.
-- The body face is self-hosted from `public/assets/fonts/` via `next/font/local`; both
-  are declared in `src/app/fonts.ts`.
+- Both faces are self-hosted from `public/assets/fonts/` via `next/font/local` and
+  declared in `src/app/fonts.ts`. Social cards need their own static TTFs.
 
 ### Colors (CSS Variables)
 - Tokens live in `src/app/globals.css` (`:root` light, `.dark` dark). Reference them via
@@ -171,12 +174,22 @@ the artwork. Nothing on these pages animates (Cinematic direction → Other rout
 - **Homepage (2026-12-30):** two columns (identity and the one intro pinned on the left,
   Experience, Projects, Notes on the right; contact links live only in the left column,
   so the homepage footer drops its icons), no entrance or scroll
-  motion, no mascot. The photo is the only picture of the owner.
+  motion, no mascot. The photo is the only picture of the owner. Projects are
+  divided rows, text first, each with one figure cropped until its text is readable:
+  full width under the lead project, on the right for the others (below the text in
+  narrow columns). A project without a UI shows real output as HTML (`ReconFigure`).
+  The current role has one figure, a general case-review flow (`CaseReviewFigure`),
+  never employer screens. Internships are one line that opens.
 - **Visibility guard:** reveals start hidden only on the client, only below the fold,
   and only under `MOTION_OK`; print CSS forces `[data-reveal]` visible. Reduced
   motion gets the finished page with no movement and no ambient loops.
 - **Not allowed:** cursor-following elements that move content, and reveals on
   anything above the fold.
+
+### Social cards
+- `app/api/og` draws every link preview with the light tokens, the homepage portrait and
+  `personalInfo` (name, title, lead). No mascot, key art, glow or gradient text, so a
+  shared link looks like the page it opens.
 
 ### Header chrome
 - **Order (desktop):** logo · Resume · Notes · Projects | language · theme.

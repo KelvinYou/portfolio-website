@@ -96,7 +96,6 @@ export function resolveAnswer(input: AnswerInput): AnswerData {
         endDate: r.endDate ?? null,
         description: r.description,
         highlights: r.responsibilities.slice(0, 3),
-        posts: postRefs(r.blogSlugs),
       };
     }),
     posts: unique(input.posts)

@@ -75,11 +75,7 @@ export default async function Home(props: PageProps) {
       >
         <HomeSidebar />
         <div className="mt-10 min-w-0 pb-16 lg:mt-0 lg:pt-12">
-          <HomeExperience
-            postTitles={Object.fromEntries(
-              posts.map((post) => [post.slug, post.title]),
-            )}
-          />
+          <HomeExperience />
           <HomeProjects />
           <HomeNotes posts={posts} />
         </div>

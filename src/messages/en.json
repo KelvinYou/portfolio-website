@@ -94,11 +94,11 @@
     "preview_mobile": "Mobile",
     "preview_close": "Close",
     "projects_page_title": "Projects",
-    "projects_page_intro": "{count} projects, grouped by what kind of thing they are. Newest first inside each group.",
+    "projects_page_intro": "Agentic systems, products and coursework, with source, demos and measured results where they exist.",
     "projects_page_legend": "Right column: the measured result, and whether you can look at the thing yourself.",
     "projects_kind_product": "Products",
     "projects_group_product_note": "Built to be used, with billing attached. The live ones carry a URL in the right column.",
-    "experience_details": "Read the full role",
+    "experience_details": "More about {company}",
     "experience_details_hide": "Collapse",
     "experience_chapters": "Career chapters",
     "projects_page_eyebrow": "Selected work",
@@ -180,7 +180,6 @@
   },
   "chat": {
     "launcher": "Ask about Kelvin",
-    "open": "Open the assistant",
     "close": "Close the assistant",
     "title": "Ask about Kelvin",
     "subtitle": "AI assistant · grounded in this site",
@@ -228,6 +227,20 @@
     "all_notes": "All {count} notes",
     "kind_design": "Design",
     "kind_incident": "Incident",
-    "kind_build": "Build"
+    "kind_build": "Build",
+    "case_flow": {
+      "mine": "Steps whose front end I worked on",
+      "caption": "A general flow, not the company's system.",
+      "held_title": "Payment held",
+      "held_note": "The money waits until checks finish.",
+      "checks_title": "Risk checks",
+      "checks_note": "Clear payments go straight through.",
+      "investigate_title": "Investigate",
+      "investigate_note": "One person gathers evidence and writes the reason.",
+      "review_title": "Second review",
+      "review_note": "Another person approves, or returns it with a reason.",
+      "closed_title": "Case closed",
+      "closed_note": "The record keeps who decided, when and why."
+    }
   }
 }

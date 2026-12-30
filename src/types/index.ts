@@ -75,7 +75,6 @@ export interface Experience {
   skills: string[];
   logo: string;
   projects?: WorkProject[];
-  blogSlugs?: string[];
   /** Photos on file for this role — team offsites, farewells. Rendered as an opt-in lightbox. */
   photos?: GalleryItem[];
 }

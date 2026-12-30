@@ -94,11 +94,11 @@
     "preview_mobile": "Mudah alih",
     "preview_close": "Tutup",
     "projects_page_title": "Projek",
-    "projects_page_intro": "{count} projek, dikumpulkan mengikut jenisnya. Terbaharu dahulu dalam setiap kumpulan.",
+    "projects_page_intro": "Sistem ejen, produk dan kerja kursus, dengan kod sumber, demo dan hasil terukur jika ada.",
     "projects_page_legend": "Lajur kanan: hasil terukur, dan sama ada anda boleh melihatnya sendiri.",
     "projects_kind_product": "Produk",
     "projects_group_product_note": "Dibina untuk digunakan, lengkap dengan pengebilan. Yang sudah langsung membawa URL di lajur kanan.",
-    "experience_details": "Baca peranan penuh",
+    "experience_details": "Lagi tentang {company}",
     "experience_details_hide": "Tutup",
     "experience_chapters": "Bab kerjaya",
     "projects_page_eyebrow": "Kerja terpilih",
@@ -180,7 +180,6 @@
   },
   "chat": {
     "launcher": "Tanya tentang Kelvin",
-    "open": "Buka pembantu",
     "close": "Tutup pembantu",
     "title": "Tanya tentang Kelvin",
     "subtitle": "Pembantu AI · berdasarkan laman ini",
@@ -228,6 +227,20 @@
     "all_notes": "Semua {count} nota",
     "kind_design": "Reka bentuk",
     "kind_incident": "Insiden",
-    "kind_build": "Binaan"
+    "kind_build": "Binaan",
+    "case_flow": {
+      "mine": "Langkah yang bahagian depannya saya bina",
+      "caption": "Aliran umum, bukan sistem syarikat.",
+      "held_title": "Bayaran ditahan",
+      "held_note": "Wang menunggu sehingga semakan selesai.",
+      "checks_title": "Semakan risiko",
+      "checks_note": "Bayaran yang bersih terus diluluskan.",
+      "investigate_title": "Siasat",
+      "investigate_note": "Seorang mengumpul bukti dan menulis sebabnya.",
+      "review_title": "Semakan kedua",
+      "review_note": "Orang lain meluluskan, atau memulangkannya dengan sebab.",
+      "closed_title": "Kes ditutup",
+      "closed_note": "Rekod menyimpan siapa memutuskan, bila dan mengapa."
+    }
   }
 }

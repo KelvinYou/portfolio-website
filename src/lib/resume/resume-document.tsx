@@ -1,4 +1,5 @@
 import { Link, Document, Page, Text, View } from "@react-pdf/renderer";
+import { formatCredential } from "@/lib/credential";
 import {
   formatStartEndDate,
   getGitHubName,
@@ -43,13 +44,6 @@ const Bullet = ({ children }: { children: string }) => (
  * twice. A resume line names the credential once: "Bachelor of Software
  * Engineering (Honours)".
  */
-const formatCredential = (level: string, degree: string) => {
-  const baseLevel = level.replace(/\s*\(Hons\)$/, "");
-  return /\(Honours\)$/.test(degree)
-    ? `${baseLevel} of ${degree}`
-    : `${level} — ${degree}`;
-};
-
 const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
   const resumeProfile = getResumeProfile(variant);
   const { personalInfo } = resumeProfile;
@@ -222,6 +216,12 @@ const ResumeDocument = ({ variant }: ResumeDocumentProps) => {
               <Text style={styles.skillItems}>{items.join(", ")}</Text>
             </View>
           ))}
+          <View style={styles.skillRow}>
+            <Text style={styles.skillLabel}>Languages</Text>
+            <Text style={styles.skillItems}>
+              {resumeProfile.spokenLanguages.join(", ")}
+            </Text>
+          </View>
         </Section>
 
         <Section label="Education">

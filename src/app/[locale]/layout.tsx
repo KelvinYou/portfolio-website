@@ -32,7 +32,6 @@ export const metadata: Metadata = {
   keywords: [
     "AI Engineer",
     "AI Application Engineer",
-    "Agentic AI",
     "Multi-agent Systems",
     "LLM Integration",
     "MCP",
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
     "Claude Agent SDK",
     "Prompt Engineering",
     "LLM Evaluation",
-    "AI-native Software Engineer",
+    "Software Engineer",
     "Fintech Engineer",
     "Payment Systems",
     "Frontend Engineer",

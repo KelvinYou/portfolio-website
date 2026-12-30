@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import { projects } from "@/constants/data";
 
 export function ProjectsPageHeader() {
   const t = useTranslations("sections");
@@ -9,7 +8,7 @@ export function ProjectsPageHeader() {
         {t("projects_page_title")}
       </h1>
       <p className="mt-3 text-lg leading-relaxed text-muted-foreground">
-        {t("projects_page_intro", { count: projects.length })}
+        {t("projects_page_intro")}
       </p>
     </header>
   );

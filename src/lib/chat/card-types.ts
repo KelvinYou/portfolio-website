@@ -47,7 +47,6 @@ export interface RoleCardData {
   endDate: string | null;
   description: string;
   highlights: string[];
-  posts: PostRef[];
 }
 
 export interface PostCardData extends PostRef {

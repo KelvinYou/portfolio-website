@@ -94,11 +94,11 @@
     "preview_mobile": "手机版",
     "preview_close": "关闭",
     "projects_page_title": "项目",
-    "projects_page_intro": "{count} 个项目，按类型分组，每组内按时间倒序排列。",
+    "projects_page_intro": "Agent 系统、产品和课程作业，附源码、演示和已有的量化结果。",
     "projects_page_legend": "右栏：可量化的结果，以及你能否亲自查看。",
     "projects_kind_product": "产品",
     "projects_group_product_note": "为真实使用而建，带付费流程。已上线的会在右栏给出链接。",
-    "experience_details": "展开完整经历",
+    "experience_details": "更多 {company} 的工作",
     "experience_details_hide": "收起",
     "experience_chapters": "职业章节",
     "projects_page_eyebrow": "精选作品",
@@ -180,7 +180,6 @@
   },
   "chat": {
     "launcher": "问问 Kelvin",
-    "open": "打开助手",
     "close": "关闭助手",
     "title": "问问 Kelvin",
     "subtitle": "AI 助手 · 只根据本站内容回答",
@@ -228,6 +227,20 @@
     "all_notes": "全部 {count} 篇笔记",
     "kind_design": "设计",
     "kind_incident": "事故复盘",
-    "kind_build": "实践"
+    "kind_build": "实践",
+    "case_flow": {
+      "mine": "我做前端的步骤",
+      "caption": "通用流程，不是公司系统的现状。",
+      "held_title": "先扣住付款",
+      "held_note": "检查完成前，钱先不动。",
+      "checks_title": "风险检查",
+      "checks_note": "没有问题的直接通过。",
+      "investigate_title": "调查",
+      "investigate_note": "一个人收集证据，写下理由。",
+      "review_title": "第二人复核",
+      "review_note": "另一个人批准，或附理由退回。",
+      "closed_title": "结案",
+      "closed_note": "记录谁、何时、为什么这样决定。"
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { domainPath } from "@/constants";
+import { domainPath, personalInfo } from "@/constants";
 
 /**
  * Every social card on the site is drawn by `app/api/og`, which renders the
@@ -6,12 +6,12 @@ import { domainPath } from "@/constants";
  * JPEG so that changing the brand changes every preview at once.
  */
 
-/** The site card: mark, wordmark, role. Used by any page without its own subject. */
+/** The site card: portrait, name, role. Used by any page without its own subject. */
 export const siteOgImage = {
   url: `${domainPath}/api/og`,
   width: 1200,
   height: 630,
-  alt: "Kelvin You — AI-native Software Engineer",
+  alt: `${personalInfo.name}, ${personalInfo.title}`,
 } as const;
 
 /** A card whose subject is a specific piece of writing or work. */

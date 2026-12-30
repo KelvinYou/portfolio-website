@@ -44,7 +44,6 @@ function buildFacts(): string {
     responsibilities: role.responsibilities,
     skills: role.skills,
     projects: role.projects,
-    blogSlugs: role.blogSlugs,
   }));
 
   const skills = skillList.map(({ name, depth, layer }) => ({

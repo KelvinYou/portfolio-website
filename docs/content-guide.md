@@ -7,8 +7,8 @@ Bracketed values such as `[N]%` or `[N]-row` are placeholders, never facts. Fill
 ### Data Management
 - **All portfolio data** lives in `src/constants/data.ts`. This is the single source of truth.
 - **Structure:** `personalInfo`, `experiences[]`, `educations[]`, `projects[]`, `skills{}`.
-- **Adding a project:** Add to the `projects` array in `data.ts`. The homepage shows `projects.slice(0, 3)`.
-- **Adding an experience:** Add to the `experiences` array (newest first).
+- **Adding a project:** Add to the `projects` array in `data.ts`. The homepage shows the ones marked `featured`, in array order.
+- **Adding an experience:** Add to the `experiences` array (newest first). The homepage shows three responsibilities for the current role and the first one for earlier full-time roles; internships show one line until opened. So put the strongest first. Roles never link blog posts.
 - **Project statuses:** `"Focusing"` | `"In Progress"` | `"Maintaining"` | `"Completed"`
 
 ### Reference designs (`/architecture/[slug]`)
