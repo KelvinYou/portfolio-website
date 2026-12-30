@@ -1,0 +1,7 @@
+<svg class="article-illustration" viewBox="0 0 1024 540" role="img" xmlns="http://www.w3.org/2000/svg">
+<path fill="#edf4fb" d="M0 0h1024v540H0z"/>
+<g fill="#fff" stroke="#0a1f48" stroke-width="8"><rect x="112" y="80" width="352" height="380" rx="26"/><rect x="546" y="80" width="352" height="380" rx="26"/></g>
+<path d="M166 150l18 18 34-38" fill="none" stroke="#157a55" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 158h150" stroke="#8ba0bd" stroke-width="18" stroke-linecap="round"/><path d="M166 245l18 18 34-38" fill="none" stroke="#157a55" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 253h150" stroke="#8ba0bd" stroke-width="18" stroke-linecap="round"/><path d="M166 340l18 18 34-38" fill="none" stroke="#157a55" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 348h150" stroke="#8ba0bd" stroke-width="18" stroke-linecap="round"/>
+<path d="M600 150l18 18 34-38" fill="none" stroke="#157a55" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M680 158h150" stroke="#8ba0bd" stroke-width="18" stroke-linecap="round"/><path d="M600 245l18 18 34-38" fill="none" stroke="#157a55" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M680 253h150" stroke="#8ba0bd" stroke-width="18" stroke-linecap="round"/>
+<rect x="592" y="312" width="262" height="72" rx="16" fill="none" stroke="#b9251f" stroke-width="7" stroke-dasharray="14 9" stroke-linecap="round"/>
+</svg>

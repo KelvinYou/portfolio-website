@@ -1,0 +1,129 @@
+This is a design, using a wallet top-up as the example. It describes no production system, and the examples are made up.
+
+## The problem: a test can pass and prove too little
+
+![Two reports: the left one has three checks ticked, the right one looks similar but its third check is missing](/images/architecture/e2e-automation/why.svg "Both can show green. Only one checked everything that mattered.")
+
+| Who | Responsible for | Never does |
+|---|---|---|
+| **AI** | Lists checks and writes the script | Decides that a release is safe |
+| **Script** | Reruns the same steps and collects proof | Changes its own expected result |
+| **People** | Define what is right, watch the video, decide on release | Retype the same steps every release |
+
+<Fold title="Why not test by hand, or let AI run it every time">
+
+| Option | Good | Problem |
+|---|---|---|
+| Test by hand every time | Can start now, and people notice unexpected problems | Every rerun costs the same effort |
+| Let AI run it every time | AI can find its way when a screen changes | Uses tokens every time, and the steps can change |
+| **AI writes, scripts run (my choice)** | Reruns use no tokens and repeat the same steps | Must be written once, and fixed when screens change |
+
+</Fold>
+
+## The whole flow
+
+<Demo part="flow" />
+
+### What to automate first
+
+<Diagram name="automate" />
+
+## Judge a failing case (try it)
+
+<Demo part="case" />
+
+<Demo part="money" />
+
+### Three ways to test the same thing
+
+<Demo part="mocks" />
+
+| Method | How, and what it proves |
+|---|---|
+| By hand | Cut the network at the right moment and press again; repeat every release |
+| Script with a mock API | Lost replies and timeouts on demand. Proves only that the screen retries with the same key |
+| Real test backend and database | Proves the money moved only once |
+
+<Fold title="Concurrency, changed data, time limits and permissions">
+
+| Type | Test | Expected |
+|---|---|---|
+| Concurrency | Send the same request five times at once | Only one order |
+| Changed data | Send the same key with a new amount | Rejected |
+| Time limits | Enter a code just before and just after it expires | Accepted, then rejected |
+| Permissions | Another user looks up my request ID | Finds nothing |
+
+</Fold>
+
+## Two-person approval
+
+<Diagram name="approval" />
+
+| Check | How |
+|---|---|
+| No access without permission | Try the same action with an account that lacks it |
+| Sending twice counts once | Send the same key again and get the same result |
+| Every decision is recorded | After approval, check who, when and which version |
+| Edits need a new approval | Change one field: the old approval must stop counting |
+
+## When a test fails
+
+<Diagram name="diagnose" />
+
+<Fold title="What each clue proves">
+
+| Clue | It tells me | It does not prove |
+|---|---|---|
+| Assertion failed | How expected and actual differ | That it is a product bug |
+| 401 or 403 | Check login and permissions first | That the feature is broken |
+| 5xx | Look for a backend error at the same time | That this request caused it, until the two are matched |
+| Timeout | Which step got stuck | Whether it is the product, script or environment |
+| No log found | Nothing was recorded in that range | That the request had no effect, so never just resend a payment |
+
+</Fold>
+
+## Checking the tests AI wrote
+
+| Check | Rule |
+|---|---|
+| Expected results | Come from the requirement, never copied from the screen |
+| Required checks | One missing means **blocked**, even if the rest pass |
+| Database | When data changes, read the database too |
+| Break it on purpose | Remove the key: the test must fail |
+| Video | A person watches what happened |
+
+I review the output video rather than the test code. A video cannot show a missing check, which is why required checks and database checks are part of the design.
+
+<Demo part="blocked" />
+
+## What each layer tests
+
+| Layer | What it tests | Tool |
+|---|---|---|
+| Unit | Amounts, states, rules | Vitest |
+| Component | Buttons, error messages, permission states | React Testing Library |
+| API | Repeats, changed amounts, concurrency | Direct API calls |
+| End to end | Screen, API and database agree | Playwright, Maestro |
+| Accessibility | Keyboard, labels, contrast | axe, plus keyboard by hand |
+
+Lower layers are faster, so anything a unit test can prove stays out of end-to-end.
+
+## CI and release
+
+| When | What runs |
+|---|---|
+| Every change to the test tool | Types, lint, dependency checks, the tool's own tests |
+| Every product change | Unit and component tests, plus the affected end-to-end cases |
+| Prompt or model change | Fixed questions; a lower score blocks it |
+| Before a release | Payment and approval cases must all pass |
+
+<Fold title="Keeping it fast and cheap">
+
+| Problem | Fix |
+|---|---|
+| AI waits for a code on a phone or in email | A safe way to get codes, for test accounts only |
+| AI waits for a code to expire | Mock the countdown; only the server check really waits |
+| Every case rewrites the same code | Shared login, database checks and video |
+| One-by-one runs are slow | Read-only cases run together; money-moving cases run one at a time |
+
+</Fold>

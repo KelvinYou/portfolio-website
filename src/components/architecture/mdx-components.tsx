@@ -1,6 +1,7 @@
 import type { DesignLang } from "@/lib/designs";
 import { BreakEven } from "./break-even";
 import { CaseVerdict } from "./case-verdict";
+import { DemoFrame, type DemoPart } from "./demo-frame";
 import { Diagram, type DiagramName } from "./diagram";
 import { FlowSteps } from "./flow-steps";
 import { Fold } from "./fold";
@@ -20,6 +21,9 @@ export function designComponents(lang: DesignLang) {
     ),
     SearchIntervals: () => <SearchIntervals lang={lang} />,
     FlowSteps: () => <FlowSteps lang={lang} />,
+    Demo: ({ part }: { part: DemoPart }) => (
+      <DemoFrame part={part} lang={lang} />
+    ),
     GateDemo: () => <GateDemo lang={lang} />,
     ThresholdCurve: () => <ThresholdCurve lang={lang} />,
     RepeatRuns: () => <RepeatRuns lang={lang} />,
