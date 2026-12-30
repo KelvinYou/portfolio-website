@@ -17,7 +17,6 @@ import { db, isFirebaseConfigured } from "./firebase";
 export type BlogComment = {
   id: string;
   name: string;
-  email?: string;
   message: string;
   createdAt: Timestamp | null;
 };
@@ -68,13 +67,12 @@ export function subscribeToComments(
 
 export async function addComment(
   slug: string,
-  input: { name: string; email?: string; message: string },
+  input: { name: string; message: string },
 ): Promise<void> {
   if (!db) throw new Error("Firebase is not configured");
   const ref = collection(db, POSTS_COLLECTION, slug, COMMENTS_SUBCOLLECTION);
   await addDoc(ref, {
     name: input.name.trim().slice(0, 60),
-    email: input.email?.trim().slice(0, 120) || null,
     message: input.message.trim().slice(0, 2000),
     createdAt: serverTimestamp(),
   });

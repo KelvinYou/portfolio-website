@@ -15,11 +15,10 @@ import { cn, formatRelativeTime } from "@/lib/utils";
 
 type FormState = {
   name: string;
-  email: string;
   message: string;
 };
 
-const initialForm: FormState = { name: "", email: "", message: "" };
+const initialForm: FormState = { name: "", message: "" };
 
 export function Comments({ slug }: { slug: string }) {
   const ready = isBlogFirebaseReady();
@@ -36,7 +35,6 @@ export function Comments({ slug }: { slug: string }) {
     const message = form.message.trim();
     if (name.length < 2 || name.length > 60) return false;
     if (message.length < 2 || message.length > 2000) return false;
-    if (form.email.trim() && !isValidEmail(form.email.trim())) return false;
     return true;
   }, [form]);
 
@@ -48,7 +46,6 @@ export function Comments({ slug }: { slug: string }) {
     try {
       await addComment(slug, {
         name: form.name.trim(),
-        email: form.email.trim() || undefined,
         message: form.message.trim(),
       });
       setForm(initialForm);
@@ -88,7 +85,7 @@ export function Comments({ slug }: { slug: string }) {
         onSubmit={handleSubmit}
         className="rounded-xl border border-border/40 bg-card/40 p-5 mb-8"
       >
-        <div className="grid sm:grid-cols-2 gap-3 mb-3">
+        <div className="mb-3">
           <input
             type="text"
             value={form.name}
@@ -96,14 +93,6 @@ export function Comments({ slug }: { slug: string }) {
             placeholder="Your name *"
             maxLength={60}
             required
-            className="w-full px-3 py-2.5 rounded-lg bg-muted/40 border border-border/40 text-sm focus:outline-none focus:border-primary/40 focus:ring-1 focus:ring-primary/15 transition-all placeholder:text-subtle"
-          />
-          <input
-            type="email"
-            value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-            placeholder="Email (optional, not shown)"
-            maxLength={120}
             className="w-full px-3 py-2.5 rounded-lg bg-muted/40 border border-border/40 text-sm focus:outline-none focus:border-primary/40 focus:ring-1 focus:ring-primary/15 transition-all placeholder:text-subtle"
           />
         </div>
@@ -182,8 +171,4 @@ function CommentItem({ comment }: { comment: BlogComment }) {
       </p>
     </li>
   );
-}
-
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
