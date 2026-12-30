@@ -107,7 +107,8 @@ export function getSkills(layer?: SkillLayer) {
   return {
     depthLegend: {
       shipped: "ran in production with real users",
-      built: "runs in a personal project with a public repo, no paying users",
+      built:
+        "runs in a personal project with a public repo, or was built at work but never launched; no paying users",
       coursework: "university capstone or assignment, no production hours",
       gap: "studied, never shipped",
     },

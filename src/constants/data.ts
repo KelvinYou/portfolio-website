@@ -14,31 +14,33 @@ export const experiences: Experience[] = [
   {
     id: "dtcpay",
     title: "Frontend Engineer",
-    company: "DTCPay (FinTech)",
+    company: "dtcpay",
     companyUrl: "https://www.dtcpay.com/",
     location: "Kuala Lumpur, Malaysia",
     type: "Full-time",
     startDate: "2025-7-7",
     endDate: undefined,
-    description: "Production payments platform, 20,000+ users.",
+    description: "Payments platform: consumer wallet and business portal.",
     responsibilities: [
-      // Four, value first: the core system, the compliance control, the
-      // safety net, the measured speed-up. The refactor, the AML review UI and
-      // the lucky draw stay in the resume variants' bullet pools.
-      "Built most of the bulk-payment flow — React maker/checker UI and Kotlin cent-exact cross-currency splits.",
-      "Fail-closed PII masking across 7 payment surfaces.",
-      "Cross-system E2E acceptance suite (Playwright, Maestro) that caught duplicate-submit bugs.",
-      "Cut the frontend CI build from about 7.5 to about 3 minutes (median).",
+      // Strongest proof first; the homepage and chat cards show only the first
+      // three. Ownership wording matters: teammates built most of the case
+      // review backend, and the cross-currency split was designed together.
+      // No production volumes, vendor names or unlaunched products here.
+      "Case review (KYT): most of the front end the compliance team uses to review and decide on suspicious transactions.",
+      "Cross-currency batch payments: most of the front end. One file pays many people, in three steps instead of five.",
+      "E2E test platform: built from zero. AI writes the tests, scripts rerun them, and I check the proof.",
+      "Backend in Kotlin and Spring Boot: prize delivery with retries, approval guards and part of name masking.",
+      "Faster builds: median frontend CI time from about 7.5 to about 3 minutes.",
     ],
     skills: [
+      "React",
+      "TypeScript",
       "Kotlin",
       "Spring Boot",
-      "React",
-      "React Native",
-      "TypeScript",
+      "Playwright",
+      "Maestro",
       "Payment Systems",
-      "Concurrency",
-      "System Design",
+      "Compliance (KYT)",
     ],
     logo: "/images/companies/dtcpay.jpeg",
     // The two Kotlin write-ups are the only public evidence of server-side
@@ -124,7 +126,8 @@ export const experiences: Experience[] = [
     // Provenance: the owner's own 2025 write-up plus details the owner
     // confirmed. Every bullet must trace to one of those (docs/content-guide.md).
     responsibilities: [
-      "Shipped 15+ features in a qiankun micro-frontend (React, Umi, Ant Design) for user-configurable dashboards.",
+      "Shipped 15+ features in a qiankun micro-frontend (React, Umi, Ant Design), mostly configurable dashboards.",
+      "Built JSON-configured charts with the backend team: a new chart needs a config, not a new page.",
       "Cut re-renders on 100K-row tables with Web Worker parsing, infinite scroll and memoized charts.",
       "Delivered from Chinese-language specs with Tencent product and engineering teams across time zones.",
     ],
@@ -133,10 +136,10 @@ export const experiences: Experience[] = [
       "TypeScript",
       "Redux",
       "Ant Design",
+      "Umi",
+      "qiankun",
+      "Web Workers",
       "Jest",
-      "Docker",
-      "Webpack",
-      "Go",
     ],
     logo: "/images/companies/beyondsoft.jpeg",
     blogSlugs: ["micro-frontend-boundaries-that-leaked"],
@@ -217,9 +220,9 @@ export const personalInfo = {
   // Single source for the positioning line: the default /resume (ai-product
   // variant), the hero role line (en), OG image, manifest, JSON-LD jobTitle
   // and the chat's grounding all read these three fields.
-  title: "Full-stack Engineer · LLM Agents & AI Products · Fintech Payments",
+  title: "Software Engineer · Payments & LLM Agents",
   /** The hero's one sentence. Every clause is a claim the resume makes. */
-  lead: "I design AI systems where the model proposes and code decides what gets released. By day I ship React and Kotlin on a payments platform serving 20,000+ users.",
+  lead: "I build payment and compliance features at dtcpay, in React, TypeScript and Kotlin. On my own time I build LLM agents where code, not the model, makes the final call.",
   fullname: "Kelvin You Kok Eng",
   contact: {
     email: "ykekelvin0220@gmail.com",
@@ -388,7 +391,8 @@ export const projects: Project[] = [
     outcome: [
       {
         value: "93%",
-        label: "hit@5 for hybrid RAG on a 30-query SEC filing eval",
+        label:
+          "hit@5 for hybrid RAG on SEC filings (10 questions × 3 companies)",
       },
       { value: "10/12", label: "tickers still net-positive at 30 bps/side" },
     ],
@@ -623,7 +627,8 @@ export const certifications = [
  *
  * `depth` is not self-assessment — each value is checkable against data in this
  * same file. `shipped` means it appears in an `experiences[].skills` array or in
- * a project with paying users; `built` means a public repo of mine runs on it;
+ * a project with paying users; `built` means a public repo of mine runs on it,
+ * or it was built at work and never launched (React Native);
  * `coursework` means a 2022-23 assignment and nothing since; `gap` means
  * studied, never shipped.
  *
@@ -633,7 +638,7 @@ export const certifications = [
  * same reason the soft-skills tab was deleted from the section).
  */
 export const skillList: Skill[] = [
-  // Production — dtcpay (20,000+ users), Simpletruss, and PTIB (paid pilot in
+  // Production — dtcpay, Simpletruss, and PTIB (paid pilot in
   // 2025; listed again as a shipped product, without revenue figures).
   { name: "TypeScript", domain: "core", layer: "interface", depth: "shipped" },
   { name: "React", domain: "core", layer: "interface", depth: "shipped" },
@@ -641,7 +646,8 @@ export const skillList: Skill[] = [
     name: "React Native",
     domain: "core",
     layer: "interface",
-    depth: "shipped",
+    // Built at work as one of three main engineers; the app never launched.
+    depth: "built",
   },
   { name: "Next.js", domain: "core", layer: "interface", depth: "shipped" },
   { name: "GraphQL", domain: "core", layer: "interface", depth: "shipped" },

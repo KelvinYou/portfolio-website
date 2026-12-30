@@ -11,16 +11,16 @@ import {
  * and "frontend" read as a weak fit for both, so each variant owns its title,
  * summary, project picks, skill order and the dtcpay bullets it leads with.
  * Every dtcpay bullet is a fact checked against the commit history or confirmed
- * by the owner (the CI build time, the cent-exact split and
- * the lucky draw's live numbers); a variant only picks which facts lead, it
- * never adds a claim of its own.
+ * by the owner; a variant only picks which facts lead, it never adds a claim of
+ * its own. Keep out user counts, production volumes, vendor names and unlaunched products,
+ * and say "helped design" for work a teammate committed.
  *
  * `ai-product` is the default served at /resume; `frontend` at /resume/frontend.
  */
 export type ResumeVariant = "ai-product" | "frontend";
 
 const featuredExperienceCompanies = [
-  "DTCPay (FinTech)",
+  "dtcpay",
   "Simpletruss",
   "Beyondsoft (Tencent)",
 ] as const;
@@ -61,9 +61,9 @@ const orderSkillGroups = (labels: readonly string[]) =>
 // repos with no users behind them, so neither says "production".
 const projectDescriptions: Record<string, string> = {
   "Multi-Agent Stock Analysis":
-    "Hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff: 93% hit@5 on a 30-query eval. Feeds a four-desk multi-agent pipeline on the Claude Agent SDK with per-desk MCP tool servers, an adversarial debate stage, and walk-forward backtests against buy-and-hold, which it has not beaten after costs.",
+    "Hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff: 93% hit@5 on 10 questions × 3 companies. Feeds four agents on the Claude Agent SDK, each with its own MCP server, and a debate stage. Backtested walk-forward: it has not beaten buy-and-hold after costs.",
   "Personal-OS":
-    "Personal agent system with 12 Claude Code skills. Each session becomes an eval record with scripted signals; the judgement fields stay empty until a human or a separate audit agent fills them, so no model grades itself.",
+    "Personal agent system with 20+ agent skills. Each session becomes an eval record with scripted signals; the judgement fields stay empty until a human or a separate audit agent fills them, so no model grades itself.",
   // Frontend variant only. The old "95+ Lighthouse" figure had no recorded
   // source, so it is gone rather than restated.
   "Personal Website":
@@ -75,14 +75,19 @@ const projectDescriptions: Record<string, string> = {
 // not true. The story lives in the interview story bank as a lesson instead.
 const dtcpayContext = "Payments platform: consumer wallet and business portal.";
 
+// Resume-only: the site lists the dashboards and the JSON-configured charts as
+// two bullets; here they share one line to keep the page to three per past job.
+const beyondsoftBullets = [
+  "Shipped 15+ qiankun micro-frontend features (React, Umi, Ant Design), including config-driven charts.",
+  "Cut re-renders on 100K-row tables with Web Worker parsing, infinite scroll and memoized charts.",
+  "Delivered from Chinese-language specs with Tencent product and engineering teams across time zones.",
+];
+
 interface VariantConfig {
   title: string;
   summary: string;
   projectTitles: readonly string[];
   dtcpayBullets: readonly string[];
-  // Appended to the real dtcpay title. Only the full-stack-leaning variant
-  // uses it; the frontend variant keeps the plain title it is aiming at.
-  dtcpayTitleSuffix: string;
   skillGroupOrder: readonly string[];
   fileName: string;
 }
@@ -95,14 +100,12 @@ const variants: Record<ResumeVariant, VariantConfig> = {
     summary: personalInfo.summary,
     projectTitles: ["Multi-Agent Stock Analysis", "Personal-OS"],
     dtcpayBullets: [
-      "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",
-      "Built booth credentials and a row-locked, retrying prize-delivery queue (Kotlin + Spring Boot) for a festival lucky draw: 3 days live, ~1,400 scans, 628 prize bundles.",
-      "Built most of the bulk-payment flow in React, plus Kotlin cent-exact cross-currency splits. Submits reuse an idempotency key only when no response came back, so timeout retries are safe.",
-      "Built the compliance team's KYT/AML alert and case screens: maker-checker decisions gated by role and review phase, with a notes-and-files timeline.",
-      "Built fail-closed PII masking across 7 payment surfaces: names stay masked unless the backend marks them corporate.",
-      "Made agent-written code reviewable: in-repo ADRs and rules Claude Code loads every session, plus checks that block a change until tests pass.",
+      "Built most of the front end for the compliance team's live KYT case-review system: alert list, case screen, audit timeline and maker-checker approval.",
+      "Delivered most of the React front end for cross-currency batch payments: five steps cut to three, idempotent retries, and a cent-exact split I helped design.",
+      "Created the team's E2E test platform from scratch (Playwright, Maestro) with AI-assisted test authoring; it caught a duplicate top-up bug, and its report is now the QA default.",
+      "Added row-locked, retrying prize delivery (Kotlin + Spring Boot) for a lucky draw run live at a fintech festival.",
+      "Made agent-written code reviewable: in-repo ADRs and rules, plus checks that block a change until tests pass.",
     ],
-    dtcpayTitleSuffix: " (Full-stack scope)",
     skillGroupOrder: [
       "AI / Agents",
       "Tech Stack",
@@ -113,19 +116,17 @@ const variants: Record<ResumeVariant, VariantConfig> = {
     fileName: "KelvinYou-Resume.pdf",
   },
   frontend: {
-    title: "Frontend Engineer · React / React Native · Fintech Payments",
+    title: "Frontend Engineer · React / TypeScript · Fintech Payments",
     summary:
-      "Frontend engineer on dtcpay's production payments platform (20,000+ users). I built most of the bulk-payment front end, fail-closed PII masking across 7 payment surfaces, and the team's E2E acceptance suite. Before that: a shared TypeScript component library and Apollo GraphQL layer at Simpletruss, and 100K-row analytics dashboards for Tencent's Level Infinite.",
+      "Frontend engineer on dtcpay's production payments platform. I built most of the front end for its case-review system and cross-currency batch payments, and the team's E2E test platform from scratch. Before that: a shared TypeScript component library and Apollo GraphQL layer at Simpletruss, and 100K-row analytics dashboards for Tencent's Level Infinite.",
     projectTitles: ["Personal Website", "Multi-Agent Stock Analysis"],
     dtcpayBullets: [
-      "Owned the bulk-payment front end: maker/checker approvals, and a refactor that merged duplicated phase components (net 327 fewer lines).",
-      "Cut the median frontend CI build from about 7.5 to about 3 minutes by dropping unneeded builds, parallelising steps and adding a verified build cache.",
-      "Hardened a festival lucky-draw booth screen (React 19) for weak venue Wi-Fi: scan deadline, timed-out result recovery, cached media; ~1,400 live scans.",
-      "Built the team's E2E acceptance suite (Playwright, Maestro) for deployed apps; it caught duplicate-submit bugs and became the default QA report.",
-      "Built fail-closed PII masking across 7 payment surfaces: names stay masked unless the backend marks them corporate.",
-      "Built the AML (KYT) review UI; shipped Binance Pay, eKYC, eSIM and P2P flows; migrated to Chakra UI v3 and React 19.",
+      "Delivered most of the front end for the compliance team's live KYT case-review system, with actions gated by role and review phase.",
+      "Built most of the front end for cross-currency batch payments: upload checks, row editing with autosave, FX display and approvals. Cut the flow from five steps to three.",
+      "Created the team's E2E test platform from scratch (Playwright, Maestro) with AI-assisted test authoring; it caught a duplicate top-up bug, and its report is now the QA default.",
+      "Cut the median frontend CI build from about 7.5 to about 3 minutes: fewer builds, parallel steps, cache.",
+      "Added fail-closed name masking: names stay hidden unless the backend marks the recipient as a company.",
     ],
-    dtcpayTitleSuffix: "",
     skillGroupOrder: [
       "Tech Stack",
       "Data",
@@ -144,15 +145,19 @@ export const getResumeProfile = (variant: ResumeVariant) => {
     title: config.title,
     fileName: config.fileName,
     experiences: selectByName(experiences, featuredExperienceCompanies).map(
-      (experience) =>
-        experience.company === "DTCPay (FinTech)"
-          ? {
-              ...experience,
-              title: `${experience.title}${config.dtcpayTitleSuffix}`,
-              description: dtcpayContext,
-              responsibilities: [...config.dtcpayBullets],
-            }
-          : experience,
+      (experience) => {
+        if (experience.company === "dtcpay") {
+          return {
+            ...experience,
+            description: dtcpayContext,
+            responsibilities: [...config.dtcpayBullets],
+          };
+        }
+        if (experience.company === "Beyondsoft (Tencent)") {
+          return { ...experience, responsibilities: beyondsoftBullets };
+        }
+        return experience;
+      },
     ),
     projects: selectProjects(config.projectTitles).map((project) => ({
       ...project,
