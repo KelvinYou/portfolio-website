@@ -1,9 +1,8 @@
 ---
 title: "The Status Column Is the Lock: Duplicate-Submit Protection Without an Idempotency Key"
 date: "2026-08-17"
-description: "A double-submitted batch payment must not pay twice. There is no idempotency key anywhere in the flow — the guard is a compare-and-set on the status column, and the interesting part is what has to happen before it."
+description: "Stop a batch payment from being submitted twice with a compare-and-set on its status, and validate before the status changes."
 seoTitle: "Duplicate-Submit Protection Without an Idempotency Key"
-seoDescription: "A double-submitted batch payment must not pay twice. With no idempotency key in the flow, the guard is a compare-and-set on the status column."
 tags: ["Kotlin", "Concurrency", "Fintech", "System Design", "Databases"]
 author: "Kelvin You"
 featured: true
@@ -54,7 +53,9 @@ The failure mode: a validation error leaves the batch advanced past `DRAFT`. It 
 
 The fix is to move every read-only check ahead of the CAS:
 
-![The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.](/images/blogs/cas-instead-of-idempotency-key/cas-submit-v3.svg "The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.")
+![The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.](/images/blogs/cas-instead-of-idempotency-key/cas-submit-v4.svg "The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.")
+
+Submit also takes a row lock on the batch (`SELECT … FOR UPDATE`) before it validates, and holds it until the status update commits. Without that, an autosave could change a row after it passed validation and before the status moved. Here "the lock" in the ordering rule means the status change; the row lock comes first and changes no data.
 
 Now a rejected submit leaves the draft exactly as it was, regardless of transaction semantics. The batch stays editable, the user fixes the flagged row, they submit again.
 
@@ -72,7 +73,7 @@ The fix is a row lock on the batch, taken by every mutating path:
 val batch = repository.getOneByIdForUpdate(batchId)   // SELECT … FOR UPDATE
 ```
 
-Save takes it, cancel takes it, approve takes it explicitly so a concurrent cancel can't commit underneath a batch that's mid-approval.
+Save takes it, submit takes it before validating, cancel takes it, and approve takes it explicitly so a concurrent cancel can't commit underneath a batch that's mid-approval.
 
 Underneath, row persistence moved from delete-all-then-insert-all to a **diff-upsert keyed on row number**: rows present in the request are updated in place, unseen row numbers are inserted, and row numbers absent from the request are deleted. The client always sends the complete set, so absence is a reliable signal of deletion. Rows keep their identities across saves instead of being churned on every keystroke-debounce.
 

@@ -1,16 +1,17 @@
 ---
 title: "I Built an Agent to Audit My Other Agents' Advice"
 date: "2026-08-24"
-description: "Self-graded agents are unfalsifiable. The fix isn't a better rubric — it's a pre-registered prediction and an auditor that can't edit what it audits."
+description: "An agent that grades its own advice shares its own blind spots. Record the expected outcome first, then let a separate agent review it."
 tags: ["Multi-Agent", "System Design", "Claude Code", "Evaluation", "Personal-OS"]
 author: "Kelvin You"
-featured: true
 tldr:
   - "A prediction written after the outcome is not a prediction."
   - "Make the record immutable, not the reviewer virtuous."
   - "Give the auditor no write access to what it audits."
 topic: "AI agents & evals"
 ---
+
+> **Update, December 2026:** I retired `decision-review`, `meta-coach` and `identity-audit` in November, so they are no longer in the current repository. This post describes the system as it was in August. `decision-log` and the due-date script are still there.
 
 Personal-OS runs a dozen or so agent skills on a weekly cadence. `weekly-review` scores the week and emits P0/P1/P2 objectives. `coach-planner` turns those objectives into a schedule. `wealth-manager` looks at money. `learning-agent` looks at what to study next.
 
@@ -36,7 +37,7 @@ The instinct is to write a better rubric. More criteria, sharper prompts, a scor
 
 What makes a judgement checkable isn't the quality of the judge. It's whether there was a **claim on record before the outcome was known**. Clinical trials don't get their credibility from better statisticians; they get it from pre-registration. You state the endpoint, then you look. The order matters more than the rigour.
 
-Which means the audit infrastructure is not a smarter reviewer. It's a write-once record, timestamped before reality lands.
+Which means the audit infrastructure is not a smarter reviewer. It's a record written before the outcome and left unedited afterwards.
 
 ## decision-log: writing the expectation down first
 
@@ -144,7 +145,7 @@ Which is the same discipline as `expected_outcome` being immutable, applied to s
 
 ## The honest limits
 
-I have no numbers for any of this. No calibration score, no "the audit caught N bad recommendations." The payoff I'm claiming is structural — the loop now exists, the records are write-once, the pre-registration is enforced by a schema and a prohibition rather than by my good intentions. Whether it measurably improves the advice is not something I can demonstrate yet, and I'm not going to publish a metric I haven't got.
+I have no numbers for any of this. No calibration score, no "the audit caught N bad recommendations." The payoff I'm claiming is structural — the loop now exists, the prediction is a required field, and the skill's instructions forbid changing it at review time. Nothing in code blocks an edit; git history would only show one afterwards. Whether it measurably improves the advice is not something I can demonstrate yet, and I'm not going to publish a metric I haven't got.
 
 Some real constraints. `calibration.py` prints a delta distribution and category counts, and its own output says it needs ≥ 5 reviewed decisions before the analysis means anything — Brier scoring requires the `confidence` field, which is backfilled at review time and often left null. The monthly and quarterly cadences mean feedback arrives slowly by construction: a badly specified objective can survive three weeks before `meta-coach` sees it, and that's the design working as intended, not a bug to tune away. And an audit I don't read changes nothing; the infrastructure guarantees the record exists, not that I act on it.
 
@@ -152,10 +153,10 @@ Some real constraints. `calibration.py` prints a delta distribution and category
 
 **A prediction written after the outcome is not a prediction.** The cheapest possible upgrade to any advice-giving system is a timestamped `expected_outcome` and a `review_date`, both fixed before reality arrives. No model improvement competes with that, because it's not a capability problem — it's an ordering problem.
 
-**Make the record immutable, not the reviewer virtuous.** `expected_outcome` 不可修改 does more for honesty than any amount of "be objective" in a prompt. Prompts are suggestions to a model; schema prohibitions are properties of the system.
+**Make the record immutable, not the reviewer virtuous.** `expected_outcome` 不可修改 is a rule a reader can check: compare the field with its first commit. "Be objective" is not checkable. My version was still an instruction to the model, so the next step would be a check that fails when the field changes.
 
 **Audit the advice, not the human.** Same data, but "your P0 was missed three weeks running" is a verdict on a person and "this objective has been scheduled three times and never achieved" is a bug report against a planner. Only one of those tells you what to change.
 
 **Give the auditor no write access to what it audits.** No score, no edits, no thresholds, no plan of its own. An auditor that can fix things will fix them, and the record of what went wrong disappears into the fix.
 
-The code is at [github.com/KelvinYou/personal-os](https://github.com/KelvinYou/personal-os). The second-order loop is the part I'd build first next time — it's cheaper than the advice layer, and without it you can't tell whether the advice layer is worth anything at all.
+The decision template and due-date script are at [github.com/KelvinYou/personal-os](https://github.com/KelvinYou/personal-os). The second-order loop is the part I'd build first next time — it's cheaper than the advice layer, and without it you can't tell whether the advice layer is worth anything at all.

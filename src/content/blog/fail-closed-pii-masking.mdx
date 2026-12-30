@@ -1,9 +1,8 @@
 ---
 title: "Fail-Closed: Picking the Conspicuous Failure Over the Silent One"
 date: "2026-08-17"
-description: "A masking rule in a payments UI had to decide what to do when the field it depends on is missing. The original design said show the name. Reversing that to hide it is the whole post."
+description: "When a payments screen can't tell a person from a company, mask the name. A hidden company name gets reported; an exposed personal name may not."
 seoTitle: "Fail-Closed: The Conspicuous Failure Over the Silent One"
-seoDescription: "A payments UI masking rule had to decide what to do when the field it depends on is missing. The design said show the name. Reversing that is the whole post."
 tags: ["Privacy", "Security", "TypeScript", "System Design", "Fintech"]
 author: "Kelvin You"
 topic: "Security & access"
@@ -12,7 +11,7 @@ topic: "Security & access"
 **TL;DR**
 
 - A masking rule needs a branch for "we can't tell whether this recipient is a person or a company" — and that branch is the whole design.
-- The original ruling was to show the name. I reversed it: over-masking is loud and harmless, under-masking is silent and harmful.
+- Mask when unsure: over-masking gets noticed and reported, while under-masking exposes a name and looks normal.
 - Writing it as an allowlist (`=== CORPORATE`) rather than a denylist sends every unknown toward masked, including unknowns nobody has invented yet.
 
 A payments product shows you who you paid. That sounds like a rendering problem and it isn't.
@@ -35,15 +34,15 @@ type BeneficiaryType = typeof INDIVIDUAL | typeof CORPORATE | undefined;
 
 - the field is genuinely inapplicable — for a plain bank transfer there is no platform account behind the name at all
 - the record predates the field, so it comes back null
-- one endpoint out of a dozen hasn't been updated to populate it yet
+- an endpoint hasn't been updated to populate it yet
 
-That last one is the interesting one, and I'll come back to it.
+The last case matters most during a rollout.
 
-## The original ruling was fail-open
+## The case for showing the name
 
-The design draft resolved the unknown case toward **showing the name**. The reasoning was reasonable: masking here is a privacy convenience rather than a hard security boundary, and mangling a corporate name into `Ac******td` is a visible, annoying defect. Better to over-show than to over-hide.
+There is a reasonable argument for failing open. If masking is a privacy convenience rather than a hard security boundary, mangling a corporate name into `Ac******td` is a visible, annoying defect. Better to over-show than to over-hide.
 
-I reversed it during implementation. The reversal is worth writing down precisely because it leaves no trace — there is no diff that says "we chose the other default." It survives as one branch in one helper, and the next person to read that helper will find it obvious in whichever direction it happens to point.
+I would choose the opposite, and record the choice next to the helper. Otherwise the default survives as one branch with no explanation, and the next reader can't tell whether it was deliberate.
 
 ## The asymmetry
 
@@ -57,17 +56,13 @@ That's the whole argument. One failure mode is silent and harmful. The other is 
 
 The corollary is that fail-closed doesn't make you correct — it makes you *wrong in a direction that generates its own bug report*. Over-masking is a defect. It's a defect that fixes itself, because the system complains about it.
 
-## What made it decisive
+## What happens during a rollout
 
-The abstract argument is easy to wave away. The concrete one wasn't.
+Suppose the discriminator is added to an API one endpoint at a time. Until that work finishes, some screens receive no value at all.
 
-At the time of the decision, several surfaces had no backend support for the discriminator at all — the recipient search path, the add-recipient flow, an ID-lookup validation step. Not "sometimes null." Always null.
+Under fail-open, those screens mask *nothing*, and nobody is likely to notice. Under fail-closed, the same missing field appears as over-masking, so someone asks why a company name is hidden.
 
-Under fail-open, those surfaces would have shipped masking *nothing*. And they're precisely the surfaces most likely to stay that way: nobody is going to notice a screen that quietly declines to mask.
-
-Under fail-closed, the same backlog becomes visible over-masking. The debt gets a face. Someone will chase it because someone will complain about it.
-
-That reframes the choice. It isn't "which default is more correct in theory," it's **which default converts incomplete rollout into something a human will act on.**
+The useful question is **which default turns an incomplete rollout into something a person will act on.**
 
 ## The rule
 
@@ -135,24 +130,20 @@ And the asterisk run is **fixed at six**, not proportional to the name's length.
 
 Neither of these is handled well for non-Latin scripts — the slicing is code-unit based, so anything outside the basic plane splits incorrectly. That's a known gap, not a solved problem.
 
-## It worked, and the proof was a bug
+## A type mismatch shows the difference
 
-One of the surfaces renders names inside a table with hidden columns, and hidden column values arrive as strings. So `"2" === 2` was false, and every corporate name on that screen masked.
+Suppose a table passes hidden column values as strings. `"2" === 2` is false, so every corporate name on that screen is masked.
 
-That's a real defect and it was reported within a day. It's also the thesis demonstrated in production: a type coercion bug on the discriminator degraded into *over-masking*, not into a leak. The same bug under `!== INDIVIDUAL` would have unmasked individuals instead, and would still be there, because nothing about a correctly-rendered name looks wrong.
+That is a defect, but a visible one. With `!== INDIVIDUAL`, the same mismatch would show individuals' names instead, and nothing about a correctly rendered name looks wrong.
 
-I've stopped thinking of that as a lucky outcome. Choosing a default *is* choosing which of your future bugs are loud.
+Choosing a default also chooses which future bugs people will notice.
 
-## The part that isn't solved
+## Make the safe path the only path
 
-The invariant — every surface that renders a recipient name routes through this helper — is enforced by one shared export and the fact that people remember to use it. Eleven call sites across ten files, all correct today, none of them structurally prevented from being wrong tomorrow.
+A shared helper protects only the screens that call it. For a new build I would make the raw name unrenderable: a branded type that only the masking function can unwrap. Forgetting the helper then becomes a compile error.
 
-No lint rule forbids rendering a raw name field. No wrapper component makes the safe path the only path. A new screen that reads the name straight off the response and drops it into a cell is caught by nothing — not a test, not a type, not review unless the reviewer happens to know.
-
-The right fix is a type-level one: make the raw name unrenderable — a branded type that only the masking function can unwrap — so forgetting is a compile error instead of a privacy incident. That isn't built yet.
-
-Which is its own version of the same lesson. The default direction was the cheap decision and it bought most of the safety. The structural enforcement is the expensive one, and until it exists, "we all remember" is doing load-bearing work.
+A lint rule against rendering the raw field is a cheaper first step. The default handles unknown values; the type or lint rule handles forgotten calls. A complete design needs both.
 
 ---
 
-*This describes a design pattern from production work on a payments platform. All identifiers, rails and code shown here are generic reconstructions of the idea, not the original implementation.*
+*This is a general reference design. The scenarios, identifiers, rails and code are illustrative and do not describe a specific company's system.*

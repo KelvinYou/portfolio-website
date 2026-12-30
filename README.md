@@ -7,7 +7,7 @@ I build payment software and multi-agent systems. This portfolio brings together
 
 [Live portfolio](https://kelvinyou.vercel.app) · [Projects](https://kelvinyou.vercel.app/projects) · [Blog](https://kelvinyou.vercel.app/blog) · [Résumé](https://kelvinyou.vercel.app/resume)
 
-For an example of how I evaluate agent output, read [I Built an Agent to Audit My Other Agents' Advice](https://kelvinyou.vercel.app/blog/an-agent-that-audits-my-other-agents).
+For an example of how I evaluate agent output, read [The Code Under Test Found the Bug in Its Own Golden Set](https://kelvinyou.vercel.app/blog/the-code-under-test-found-the-bug-in-its-golden-set).
 
 ![Kelvin You’s portfolio homepage with the Ask about Kelvin chat and illustrated avatar](public/images/projects/portfolio.jpg)
 

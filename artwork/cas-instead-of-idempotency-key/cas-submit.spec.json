@@ -1,6 +1,7 @@
 {
  "alt": "The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.",
  "desc": "The first submit fails validation with no side effects; the second passes validation and moves the batch from DRAFT to PENDING_APPROVAL with a compare-and-set, which locks it.",
+ "lint": { "allowIconReuse": ["user", "gear"] },
  "bare": true,
  "crop": true,
  "canvas": {
@@ -104,7 +105,7 @@
    "labelSize": 24,
    "labelDy": 86,
    "sub": [
-    "DRAFT to PENDING_APPROVAL"
+    "Status leaves DRAFT"
    ],
    "subSize": 19,
    "step": 5,
