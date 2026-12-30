@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
-import { domainPath } from "@/constants";
-import { languageAlternates } from "@/lib/seo";
+import { architectureDesigns, domainPath } from "@/constants";
+import { languageAlternates, localizedUrl } from "@/lib/seo";
 import { getAllPostsMeta } from "@/lib/mdx";
 import dayjs from "dayjs";
 
@@ -53,5 +53,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // canonicalize to the English URL.
   }));
 
-  return [...staticPages, ...blogPages];
+  // Written in English and Chinese; /ms shows the English text.
+  const architecturePages: MetadataRoute.Sitemap = architectureDesigns.map(
+    (design) => ({
+      url: `${domainPath}/architecture/${design.slug}`,
+      lastModified: dayjs(design.updated).toISOString(),
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: localizedUrl(`/architecture/${design.slug}`, "en"),
+          zh: localizedUrl(`/architecture/${design.slug}`, "zh"),
+        },
+      },
+    }),
+  );
+
+  return [...staticPages, ...architecturePages, ...blogPages];
 }

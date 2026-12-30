@@ -219,7 +219,7 @@ export const personalInfo = {
   // and the chat's grounding all read these three fields.
   title: "Full-stack Engineer · LLM Agents & AI Products · Fintech Payments",
   /** The hero's one sentence. Every clause is a claim the resume makes. */
-  lead: "I ship React and Kotlin on a payments platform serving 20,000+ users — and build LLM agents that audit each other.",
+  lead: "I design AI systems where the model proposes and code decides what gets released. By day I ship React and Kotlin on a payments platform serving 20,000+ users.",
   fullname: "Kelvin You Kok Eng",
   contact: {
     email: "ykekelvin0220@gmail.com",

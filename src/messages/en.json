@@ -15,12 +15,40 @@
     "open_menu": "Open menu",
     "theme_dark": "Dark theme",
     "language": "Language",
-    "primary": "Primary"
+    "primary": "Primary",
+    "architecture": "Architecture"
   },
   "hero": {
     "role": "{title}",
     "lead": "{lead}",
-    "cta_primary": "See the agent system"
+    "cta_primary": "Read the design"
+  },
+  "architecture": {
+    "title": "Architecture",
+    "subtitle": "How I make technical decisions: the hard part, the trade-off, and what happens when it fails.",
+    "read": "Read the design",
+    "reference": "Reference design",
+    "flow_title": "How an answer gets released",
+    "actor": {
+      "ai": "AI",
+      "code": "Code",
+      "person": "Person"
+    },
+    "flow": {
+      "read": "Reads the sources and argues both sides",
+      "gate": "Recomputes the support and compares it with fixed thresholds",
+      "decide": "Makes the final decision"
+    },
+    "pass": "Enough support: released",
+    "fail": "Too little: neutral, with the reason",
+    "designs": {
+      "llm-release-gate": {
+        "title": "How to make LLM output reliable",
+        "problem": "A model answers in the same confident tone even when data is missing.",
+        "decision": "AI reads and makes claims. Code verifies and releases. People decide.",
+        "evidence": "A release gate you can try, and a measured search test."
+      }
+    }
   },
   "sections": {
     "about_heading": "How I Work",

@@ -97,7 +97,7 @@ export default async function BlogPage(props: PageProps) {
   return (
     <div className="min-h-screen overflow-x-clip bg-background pb-20 pt-28 text-foreground sm:pb-28 sm:pt-32">
       <JsonLd graph={blogJsonLd(posts, locale)} />
-      <Atmosphere>
+      <Atmosphere still>
         <div className="mx-auto px-5 sm:px-8">
           <BlogClient posts={posts} />
         </div>

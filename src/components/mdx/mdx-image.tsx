@@ -33,10 +33,7 @@ export function MdxImage({
             alt={alt}
             width={safeWidth}
             height={safeHeight}
-            className={cn(
-              "w-full h-auto transition-transform hover:scale-105",
-              className,
-            )}
+            className={cn("w-full h-auto", className)}
             onLoadingComplete={() => setIsLoading(false)}
             {...props}
           />

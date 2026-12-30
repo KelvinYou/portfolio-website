@@ -40,7 +40,7 @@ export function HeroActions({
     <>
       {/* Primary: a lit pill. The conic sheen sweeps on hover only. */}
       <Link
-        href="#projects"
+        href="#architecture"
         {...poseHandlers("point")}
         className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background shadow-[0_0_40px_-8px_var(--primary)] transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
       >

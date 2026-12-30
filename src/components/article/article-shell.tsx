@@ -1,0 +1,151 @@
+"use client";
+
+import { ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Atmosphere } from "@/components/cinematic/atmosphere";
+import { Link } from "@/i18n/navigation";
+import type { TocEntry } from "@/lib/blog-content";
+import { ArticleOutline, ArticleRail } from "./toc";
+
+const HEADING_OFFSET_PX = 96;
+
+export interface ArticleShellProps {
+  title: string;
+  description?: string;
+  backHref: string;
+  backLabel: string;
+  /** The line above the title: date, reading time and the like. */
+  meta: React.ReactNode;
+  toc: TocEntry[];
+  /** Between the description and the outline. */
+  summary?: React.ReactNode;
+  /** Between the header and the body. */
+  cover?: React.ReactNode;
+  /** After the article, outside the rail's range. */
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+/** The reading page shared by blog posts and architecture designs. */
+export function ArticleShell({
+  title,
+  description,
+  backHref,
+  backLabel,
+  meta,
+  toc,
+  summary,
+  cover,
+  footer,
+  children,
+}: ArticleShellProps) {
+  const activeId = useActiveHeading(toc);
+  return (
+    <Atmosphere still>
+      {/* A div: the layout's <main> already wraps every page. */}
+      <div className="mx-auto max-w-[46rem] px-5 pb-20 pt-24 text-foreground sm:px-8 sm:pb-28 sm:pt-28">
+        <Link
+          href={backHref}
+          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary-ink"
+        >
+          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          {backLabel}
+        </Link>
+        {/* The rail is positioned against this wrapper, so it stays beside the
+          title and article and stops before the footer. */}
+        <div className="relative">
+          <ArticleRail
+            toc={toc}
+            activeId={activeId}
+            onItemClick={scrollToHeading}
+          />
+          <header className="mt-7 sm:mt-10">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="relative mr-1 flex h-1.5 w-1.5">
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
+              </span>
+              {meta}
+            </p>
+            <h1 className="cine-title mt-4 text-balance font-heading text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.045em] sm:text-[3.5rem]">
+              {title}
+            </h1>
+            {description && (
+              <p className="mt-6 text-[17px] leading-[1.7] text-muted-foreground sm:text-lg">
+                {description}
+              </p>
+            )}
+            {summary}
+            <ArticleOutline
+              toc={toc}
+              activeId={activeId}
+              onItemClick={scrollToHeading}
+            />
+          </header>
+          {cover}
+          <article className="mdx-body mt-9 sm:mt-12">{children}</article>
+        </div>
+        {footer}
+      </div>
+    </Atmosphere>
+  );
+}
+
+function scrollToHeading(id: string) {
+  const element = document.getElementById(id);
+  if (!element) return;
+
+  const top =
+    element.getBoundingClientRect().top + window.scrollY - HEADING_OFFSET_PX;
+  window.scrollTo({ top, behavior: "instant" });
+  // Move focus so keyboard and screen-reader users land in the section they
+  // asked for instead of staying in the rail.
+  element.setAttribute("tabindex", "-1");
+  element.focus({ preventScroll: true });
+}
+
+/**
+ * Which outline entry the reader is currently in.
+ *
+ * The previous implementation observed every `h1`–`h6` in the document — nav,
+ * footer and comment-form headings included — kept whichever entry the browser
+ * happened to report last, and ran its query on mount, before the article had
+ * rendered at all. It only ever tracked the outline by accident.
+ */
+function useActiveHeading(toc: TocEntry[]): string | null {
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (toc.length === 0) return;
+
+    const ids = toc.map((entry) => entry.id);
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+
+    if (elements.length === 0) return;
+
+    const visible = new Set<string>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+
+        // Earliest visible heading in document order, so a section stays
+        // current until the next one actually reaches the reading band. When
+        // nothing is visible — mid-way through a long section — the previous
+        // value is deliberately kept rather than cleared.
+        const current = ids.find((id) => visible.has(id));
+        if (current) setActiveId(current);
+      },
+      { rootMargin: `-${HEADING_OFFSET_PX}px 0px -60% 0px` },
+    );
+
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [toc]);
+
+  return activeId;
+}

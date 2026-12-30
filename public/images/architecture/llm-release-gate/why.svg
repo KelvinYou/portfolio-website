@@ -1,0 +1,6 @@
+<svg class="article-illustration" viewBox="0 0 1024 540" role="img" xmlns="http://www.w3.org/2000/svg">
+<path fill="#edf4fb" d="M0 0h1024v540H0z"/>
+<g id="why-a"><ellipse cx="283" cy="472" rx="203" ry="23" fill="#cfd9e9"/><path d="M131 392V95a24 24 0 0 1 24-24h256a24 24 0 0 1 24 24v297" fill="#fff" stroke="#0a1f48" stroke-width="8"/><path d="m283 103 57 58h-31v66h-52v-66h-31z" fill="#2454d4" stroke="#2454d4" stroke-width="11" stroke-linejoin="round"/><path d="M180 263h211M180 302h211M180 341h211" stroke="#8ba0bd" stroke-width="20" stroke-linecap="round"/><rect id="why-b" x="105" y="389" width="90" height="78" rx="13" fill="#2454d4" stroke="#0a1f48" stroke-width="8"/></g>
+<use href="#why-b" x="89"/><use href="#why-b" x="178"/><use href="#why-b" x="267"/><use href="#why-a" x="458"/>
+<g fill="#f1f6fb" stroke="#b9251f" stroke-width="7" stroke-dasharray="14 9" stroke-linecap="round"><rect x="656" y="390" width="82" height="77" rx="13"/><rect x="745" y="390" width="82" height="77" rx="13"/><rect x="835" y="390" width="84" height="77" rx="13"/></g>
+</svg>

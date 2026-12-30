@@ -21,7 +21,7 @@ test.describe("homepage", () => {
       hero.getByRole("button", { name: /shipped in payments/ }),
     ).toBeVisible();
     await expect(
-      hero.getByRole("link", { name: /See the agent system/ }),
+      hero.getByRole("link", { name: /Read the design/ }),
     ).toBeVisible();
     await expect(hero.getByRole("link", { name: /Resume.*PDF/ })).toBeVisible();
 
@@ -74,13 +74,29 @@ test.describe("homepage", () => {
       .evaluateAll((els) => els.map((e) => e.id));
     expect(ids).toEqual([
       "home",
-      "about",
+      "architecture",
       "projects",
       "experience",
+      "about",
       "skills",
       "education",
       "contact",
     ]);
+  });
+
+  test("hero diagram opens the release gate design", async ({ page }) => {
+    await page.goto("/");
+    await page
+      .locator("#home")
+      .getByRole("link", { name: /How an answer gets released/ })
+      .click();
+    await expect(page).toHaveURL(/\/architecture\/llm-release-gate$/);
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "How to make LLM output reliable",
+      }),
+    ).toBeVisible();
   });
 
   test("How I Work lists each case and links to a live post", async ({

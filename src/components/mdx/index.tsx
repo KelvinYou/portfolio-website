@@ -1,4 +1,4 @@
-import { MDXRemote } from "next-mdx-remote/rsc";
+import { MDXRemote, type MDXRemoteProps } from "next-mdx-remote/rsc";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
@@ -18,12 +18,18 @@ import { mdxComponents } from "./mdx-components";
  * The RSC renderer removes both problems and the wire payload with them: the
  * compiled MDX never crosses to the client at all.
  */
-export function PostBody({ source }: { source: string }) {
+export interface PostBodyProps {
+  source: string;
+  /** Added to the shared set, for MDX that needs its own components. */
+  components?: MDXRemoteProps["components"];
+}
+
+export function PostBody({ source, components }: PostBodyProps) {
   return (
     <div className="mdx-content">
       <MDXRemote
         source={source}
-        components={mdxComponents}
+        components={{ ...mdxComponents, ...components }}
         options={{
           // next-mdx-remote v6 defaults `blockJS: true`, which runs a remark
           // plugin that strips every JavaScript expression from the MDX —

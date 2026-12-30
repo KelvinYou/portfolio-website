@@ -42,7 +42,7 @@ export function AboutSection({
         <div className="grid max-w-6xl gap-x-16 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="md:sticky md:top-28 md:self-start">
             <UnifiedSectionHeader
-              index="02"
+              index="05"
               title={t("about_heading")}
               subtitle={t("about_hook")}
             />

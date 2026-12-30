@@ -11,6 +11,15 @@ Bracketed values such as `[N]%` or `[N]-row` are placeholders, never facts. Fill
 - **Adding an experience:** Add to the `experiences` array (newest first).
 - **Project statuses:** `"Focusing"` | `"In Progress"` | `"Maintaining"` | `"Completed"`
 
+### Reference designs (`/architecture/[slug]`)
+
+- The body is MDX, one file per language: `src/content/architecture/<slug>/en.mdx` and `zh.mdx`. `/ms` shows the English text. The page uses the blog's `ArticleShell` and MDX components, so it follows the [blog reading treatment](design-system.md#blog-reading-treatment).
+- Metadata: `src/constants/architecture.ts`. Title and lead: `architecture.designs.<slug>` in every message file, shared with the homepage card.
+- Extra MDX components (demos, `<Fold>`, `<Diagram name>`) are registered in `src/components/architecture/mdx-components.tsx`. `<Diagram>` draws both languages from one layout in `diagrams.ts`, in theme colors; blog posts keep using the baked diagrams described in [Blog system](blog.md#figures-and-review).
+- Flat illustrations are hand-drawn SVG in `public/images/architecture/<slug>/`, with `class="article-illustration"` on the root and ids prefixed by file name, because MDX inlines them. Do not auto-trace a raster: redraw it with shapes and `<use>`.
+- Generic designs only: no employer names, internal details, real incidents or real figures from work.
+- Say which parts are built, which are design only and which numbers are examples.
+
 ### Experience Data Best Practices (Senior Engineer Focus)
 
 **Philosophy:** Every word must answer "Why should we hire you?" If it doesn't, cut it.

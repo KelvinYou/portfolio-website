@@ -174,7 +174,7 @@ function BlogIndex({
                 </span>
               </span>
             </h2>
-            <ul data-reveal="stagger">
+            <ul>
               {entries.map((post) => (
                 <WritingRow key={post.slug} post={post} />
               ))}

@@ -66,9 +66,7 @@ function AdjacentLink({
         <Icon
           className={cn(
             "h-3 w-3 transition-transform duration-200",
-            isNext
-              ? "group-hover:translate-x-0.5"
-              : "group-hover:-translate-x-0.5",
+            isNext ? "" : "",
           )}
           aria-hidden="true"
         />

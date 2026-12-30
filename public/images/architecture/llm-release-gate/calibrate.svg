@@ -1,0 +1,6 @@
+<svg class="article-illustration" viewBox="0 0 1024 540" role="img" xmlns="http://www.w3.org/2000/svg">
+<path fill="#ebf3fc" d="M0 0h1024v540H0z"/><ellipse cx="512" cy="516" rx="199" ry="11" fill="#c8d6e9"/>
+<g id="calibrate-c"><rect x="99" y="176" width="143" height="197" rx="17" fill="#fff" stroke="#05143c" stroke-width="8"/><path d="M171 226v95" stroke="#157a55" stroke-width="12"/><circle cx="171" cy="226" r="30" fill="#f4b62f"/><circle cx="171" cy="321" r="30" fill="#1f47d8"/></g><use href="#calibrate-c" x="171"/><use href="#calibrate-c" x="512"/><use href="#calibrate-c" x="683"/>
+<rect x="441" y="176" width="143" height="197" rx="17" fill="#fff" stroke="#ba2c20" stroke-width="8"/><path d="M512 226v70" stroke="#ba2c20" stroke-width="12"/><circle cx="512" cy="226" r="30" fill="#f4b62f"/><circle cx="512" cy="321" r="25" fill="#fff" stroke="#1f47d8" stroke-width="10"/>
+<g stroke="#05143c" stroke-width="8" stroke-linejoin="round" fill="#f4b62f"><g id="calibrate-s" ><path d="M438 125h148v9a13 13 0 0 1-13 13H451a13 13 0 0 1-13-13z" fill="#a9b8d9"/><path d="M431 125v-16a18 18 0 0 1 18-18h47c0-26-14-30-14-49a30 28 0 0 1 60 0c0 19-14 23-14 49h48a18 18 0 0 1 18 18v16z"/></g><use href="#calibrate-s" y="371" fill="#1f47d8"/></g>
+</svg>

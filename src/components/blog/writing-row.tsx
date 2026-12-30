@@ -6,7 +6,6 @@ import { Link } from "@/i18n/navigation";
 import type { PostIndexEntry } from "@/lib/mdx";
 import { isNote, topicOf } from "@/lib/blog-topic";
 import { formatMonthDay } from "@/lib/utils";
-import { moveSpotlight } from "@/components/cinematic/atmosphere";
 
 export interface WritingRowProps {
   post: PostIndexEntry;
@@ -20,8 +19,7 @@ export const WritingRow = React.memo(function WritingRow({
     <li className="border-b border-border/60 last:border-0">
       <Link
         href={`/blog/${post.slug}`}
-        onPointerMove={moveSpotlight}
-        className="cine-row cine-spotlight group -mx-4 block px-4 py-7 focus-visible:rounded-sm sm:-mx-6 sm:px-6 sm:py-8"
+        className="group -mx-4 block px-4 py-7 focus-visible:rounded-sm sm:-mx-6 sm:px-6 sm:py-8"
       >
         <p className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground sm:text-sm">
           <time dateTime={post.date}>{formatMonthDay(post.date)}</time>

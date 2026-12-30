@@ -1,12 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { topicOf } from "@/lib/blog-topic";
-import { ScrollTrigger } from "@/lib/gsap";
 import type { PostIndexEntry } from "@/lib/mdx";
 import { formatMonthDay, cn } from "@/lib/utils";
 
@@ -52,53 +50,42 @@ export function IncidentNotes({ notes }: { notes: PostIndexEntry[] }) {
           {open ? t("notes_hide") : t("notes_show")}
           <Plus
             className={cn(
-              "size-3.5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "size-3.5",
               open && "rotate-[135deg] text-primary-ink",
             )}
             aria-hidden="true"
           />
         </button>
 
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.ul
-              id={listId}
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              // Height animates from 0; later trigger positions are stale until it settles.
-              onAnimationComplete={() => ScrollTrigger.refresh()}
-              className="mt-6 overflow-hidden border-t border-border/60"
-            >
-              {notes.map((note) => (
-                <li
-                  key={note.slug}
-                  className="border-b border-border/60 last:border-0"
+        {open && (
+          <ul id={listId} className="mt-6 border-t border-border/60">
+            {notes.map((note) => (
+              <li
+                key={note.slug}
+                className="border-b border-border/60 last:border-0"
+              >
+                <Link
+                  href={`/blog/${note.slug}`}
+                  className="group grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 gap-y-1 py-4 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[3.75rem_minmax(0,1fr)_auto]"
                 >
-                  <Link
-                    href={`/blog/${note.slug}`}
-                    className="group grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-4 gap-y-1 py-4 focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[3.75rem_minmax(0,1fr)_auto]"
+                  <time
+                    dateTime={note.date}
+                    className="pt-0.5 font-mono text-xs tabular-nums text-muted-foreground"
                   >
-                    <time
-                      dateTime={note.date}
-                      className="pt-0.5 font-mono text-xs tabular-nums text-muted-foreground"
-                    >
-                      {formatMonthDay(note.date)}
-                    </time>
-                    <span className="text-[15px] font-medium leading-snug text-foreground transition-colors group-hover:text-primary-ink">
-                      {note.title}
-                    </span>
-                    <span className="col-start-2 font-mono text-[11px] text-muted-foreground sm:col-start-3 sm:row-start-1 sm:pt-0.5 sm:text-right">
-                      {topicOf(note)} ·{" "}
-                      {t("minutes", { count: note.readingMinutes })}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </motion.ul>
-          )}
-        </AnimatePresence>
+                    {formatMonthDay(note.date)}
+                  </time>
+                  <span className="text-[15px] font-medium leading-snug text-foreground transition-colors group-hover:text-primary-ink">
+                    {note.title}
+                  </span>
+                  <span className="col-start-2 font-mono text-[11px] text-muted-foreground sm:col-start-3 sm:row-start-1 sm:pt-0.5 sm:text-right">
+                    {topicOf(note)} ·{" "}
+                    {t("minutes", { count: note.readingMinutes })}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

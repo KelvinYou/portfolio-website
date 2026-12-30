@@ -3,7 +3,6 @@
 import { topicOf } from "@/lib/blog-topic";
 import { ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { moveSpotlight } from "@/components/cinematic/atmosphere";
 import { Link } from "@/i18n/navigation";
 import type { PostIndexEntry } from "@/lib/mdx";
 
@@ -26,18 +25,17 @@ export function StartHere({ posts }: { posts: PostIndexEntry[] }) {
         <span className="text-primary-ink">★</span>
         <span>{t("start_here")}</span>
       </h2>
-      <ul data-reveal="stagger" className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {posts.map((post, i) => (
           <li key={post.slug} className={i === 0 ? "sm:col-span-2" : ""}>
             <Link
               href={`/blog/${post.slug}`}
-              onPointerMove={moveSpotlight}
-              className="cine-glass cine-spotlight group flex h-full flex-col justify-between gap-8 p-6 transition-transform duration-500 ease-out hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-8"
+              className="cine-glass group flex h-full flex-col justify-between gap-8 p-6 hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-8"
             >
               <span className="flex items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.18em] text-subtle">
                 <span>{topicOf(post)}</span>
                 <ArrowUpRight
-                  className="size-5 text-muted-foreground transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary-ink"
+                  className="size-5 text-muted-foreground group-hover:text-primary-ink"
                   aria-hidden="true"
                 />
               </span>

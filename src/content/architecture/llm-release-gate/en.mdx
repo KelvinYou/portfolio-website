@@ -1,0 +1,184 @@
+This is my design, using stock research as the example. Parts of it are built in a personal project. The search test is measured; numbers marked as examples are examples.
+
+## The problem: AI answers even when it lacks data
+
+![Two reports that look the same: the left one stands on four blocks of data, the right one on only one](/images/architecture/llm-release-gate/why.svg "Left: all four kinds of data, so the answer has support. Right: one of the four, in the same format and the same confident tone.")
+
+| Who | Responsible for | Never does |
+|---|---|---|
+| **AI** | Reads text and makes claims with quotes | Decides whether it passes |
+| **Code** | Computes numbers, verifies quotes, decides on release | Guesses missing data |
+| **People** | Make the final decision and approve rule changes | Check formats by hand |
+
+<Fold title="Why not put it in the prompt, or let the model check itself">
+
+| Option | Good | Problem |
+|---|---|---|
+| Ask the model in the prompt | Fastest to write | No test can prove it obeys. Must be re-observed after a model change |
+| Let the model check itself | Can read what rules cannot express | Shares the author’s blind spots. Costs every run, and varies |
+| **Code gates, others grade (my choice)** | Rules are testable and repeatable. The grader did not write the answer | Rules and cases need upkeep, and review takes time |
+
+</Fold>
+
+## The whole flow
+
+Example: **is this fund a buy right now?** The answer can be buy, sell, or no direction (neutral).
+
+<FlowSteps />
+
+<Fold title="What each model may use, and must return">
+
+| Part | Design | Why |
+|---|---|---|
+| **Tools** | Each model gets only its own few, all read-only | Fewer wrong choices, and a hidden instruction has no tool to use |
+| **Turns** | A limit per model | It cannot loop, so cost has a ceiling |
+| **No result** | Returns “unavailable” and why, not a blank | Missing data is not read as no risk |
+| **Output** | Follows a schema; each claim carries a quote and document ID | The schema covers format, the quote check covers content |
+
+</Fold>
+
+## Data and sources
+
+![An outside document enters a glass box; only fact cards come out and the hidden command stays inside](/images/architecture/llm-release-gate/untrusted.svg "Facts come out. The hidden instruction stays inside, with nothing to control.")
+
+- Outside text is **data**, never instructions.
+- The model may return only fixed fields: claim, quote, document ID.
+- The fixed cases include documents with hidden instructions, tested on every change.
+
+### From filing to citation
+
+<Diagram name="retrieval" />
+
+Without the vector model it uses BM25 only, and the result says so.
+
+### A historical test reads only what was public then
+
+![A document slides from a future calendar page back into today’s folder](/images/architecture/llm-release-gate/future.svg "A document from the future must not reach a test of the past.")
+
+Filter by publication date, not by the quarter it covers. If it did not exist yet, report “unavailable”.
+
+### One bad row must not tilt the answer
+
+![One empty table row; only one of four gauges still works](/images/architecture/llm-release-gate/badrow.svg "One empty row, and only one of four indicators still works.")
+
+Check when fetching, storing and computing. An indicator that cannot be computed counts as missing; the rest do not speak for it.
+
+<Fold title="Three search methods, measured">
+
+<SearchIntervals />
+
+Measured in my personal project: 10 questions × 3 companies. Hybrid put the right passage in the top five in 28 of 30 runs. The intervals mostly overlap, so I choose it because the two searches cover each other, not because it won on score.
+
+</Fold>
+
+<Fold title="When an answer is wrong, where to look">
+
+<Diagram name="debug" />
+
+</Fold>
+
+## The release gate (try it)
+
+![The loud report stands on almost no evidence; the quiet one stands on full evidence, and the gauge points to it](/images/architecture/llm-release-gate/weight.svg "Evidence carries weight. A confident voice does not.")
+
+- Weight comes from the **data**: complete and fresh 1, partial or ageing 0.5, missing or stale 0.
+- At least **two independent sources** agree. Two reports on the same article count as one.
+- Net support = (for − against) ÷ total weight that has data. It must reach the threshold.
+
+<GateDemo />
+
+### Choosing the threshold
+
+<ThresholdCurve />
+
+<Diagram name="threshold" />
+
+<Fold title="Where a new check belongs">
+
+<Diagram name="placement" />
+
+</Fold>
+
+## Testing a change
+
+<Diagram name="testing" />
+
+![A person’s stamp and the AI’s stamp on the same five answers: four match and one differs](/images/architecture/llm-release-gate/calibrate.svg "The same five answers, graded by a person and by the AI. One differs.")
+
+- The AI grader takes a test first: a person and the AI grade the same answers.
+- Track two errors separately: **bad ones passed** and **good ones blocked**.
+- A new grading model or rubric means calibrating again.
+
+### Why each case runs several times
+
+<RepeatRuns />
+
+<Fold title="How one case is judged">
+
+<CaseVerdict />
+
+</Fold>
+
+## Cost and speed
+
+<Diagram name="cost" />
+
+| Logged per step | Answers |
+|---|---|
+| Versions of model, prompt, rules and data | Why this result differs from the last one |
+| Tokens, cost, time, retries | Which step takes the money and time |
+| Why it was released or blocked | Which rule blocks most |
+| Whether the result was usable | Cost per **usable result**, not per call |
+
+<Fold title="Making it faster">
+
+| Method | What gets shorter |
+|---|---|
+| Run independent work in parallel | Real time: wait only for the slowest |
+| Skip the next step once it cannot pass | Real time and cost |
+| Queue it and run in the background | Users need not wait at the screen |
+| Show progress and checked parts first | The wait people feel; unchecked conclusions stay hidden |
+| Watch p50 and p95 | Finds the runs that are sometimes very slow |
+
+</Fold>
+
+<Fold title="If a run stops midway, what is paid again">
+
+<ResumeCost />
+
+Each step is saved when done. A saved result is reused only if the data, prompt and model versions all match.
+
+</Fold>
+
+<Fold title="Choosing between quality, cost and speed">
+
+<QualityFloor />
+
+<BreakEven />
+
+Before changing models or cutting steps, test like this:
+
+<Diagram name="switching" />
+
+| Product | What comes first | What can be relaxed |
+|---|---|---|
+| Payments, compliance | Quality: mistakes are hard to undo | Can be slow, can wait for approval |
+| Customer support chat | Speed: the user is waiting | Hand over to a person when unsure; it need not answer everything |
+| Processing data in bulk at night | Cost: large volume, nobody waiting | Can run slowly |
+
+This table is my own judgement. Every kind needs a minimum quality floor first.
+
+</Fold>
+
+## Rolling it out
+
+<Diagram name="rollout" />
+
+| Watch | What a change means | Action |
+|---|---|---|
+| **Release rate** | A jump: a check may not be running. A drop: a data feed may be down | Check the data feeds, then the rules |
+| **Error rate after release** | The threshold is too loose, or conditions changed | Tighten it and choose again |
+| **User reports and corrections** | Errors the rules did not foresee | Turn them into fixed cases |
+| **Cost per usable result** | More retries, or needless model calls | Find the step in the log |
+
+If the model service is down: show “analysis unavailable”, never an old result as a new one.

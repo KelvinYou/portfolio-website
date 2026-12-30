@@ -12,6 +12,7 @@ const PAGES = [
   "/blog",
   "/blog/why-my-analysts-argue-before-answering",
   "/projects",
+  "/architecture/llm-release-gate",
 ];
 
 async function audit(

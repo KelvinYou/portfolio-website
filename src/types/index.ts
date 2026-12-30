@@ -25,7 +25,7 @@ export type {
   Topic,
 } from "@/app/[locale]/(main)/blog/blog-filters";
 export type { BlogPostClientProps } from "@/app/[locale]/(main)/blog/[slug]/client";
-export type { TocProps } from "@/app/[locale]/(main)/blog/[slug]/toc";
+export type { TocProps } from "@/components/article/toc";
 
 export interface ArticleCarouselProps {
   items: GalleryItem[];
@@ -48,6 +48,17 @@ export interface SectionItem {
   /** Key under the `nav` message namespace. */
   labelKey: string;
 }
+
+/** A reference design with its own page at /architecture/<slug>. */
+export interface ArchitectureDesign {
+  slug: string;
+  title: string;
+  description: string;
+  /** ISO date of the last content change. */
+  updated: string;
+}
+
+export type GateActor = "ai" | "code" | "person";
 
 export interface Experience {
   /** Stable slug. The chat's tool enums are built from it, so never rename one casually. */

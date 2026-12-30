@@ -15,6 +15,7 @@ The v2 set (2026-12) is a young-adult restyle: matte black techwear with cyan an
 violet emissive piping and a HUD visor. It was generated with Codex image
 generation from the v1 poses, using `work` as the style reference for the rest.
 
+- **Hero (2026-12-30):** the release gate diagram (`GateCard`) leads the right column and the mascot stands on it at 150–200 px. The diagram links to its design page.
 - **Page pattern:** existing two-column introduction and single-column contact.
 - **Reused components/assets:** hero terminal, buttons, MailComposer, theme tokens,
   Framer Motion and the owner's finished human mascot WebPs.
@@ -72,10 +73,8 @@ layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
 
 ### Other routes
 
-- **Page opening:** `CinematicPageHeader` (`src/components/cinematic/page-header.tsx`)
-  — pulsing eyebrow, per-letter masked title (first glyph in the accent), a giant
-  hollow `.cine-outline` watermark word, a light rule, intro and mono stats; scroll
-  pulls the title back. Used by `/blog`.
+- **Reading pages do not animate (owner decision, 2026-12-30):** `/blog`, posts and `/architecture/*` have no entrances, parallax, hover movement, reading-progress bar or looping diagrams. It replaces the 2026-12-10 decision to animate the article body. `Atmosphere still` keeps the light without motion; `.no-motion` (blog layout) stops CSS animation, baked SVG loops included.
+- **Page opening:** `CinematicPageHeader` — a static poster title with a hollow watermark word, intro and mono stats. Used by `/blog`.
 - **Atmosphere:** every route wraps its content in `Atmosphere` (light pools,
   grain, `data-reveal` choreography); the 404 view draws `.cine-backdrop` itself.
 - **/projects** (`src/components/projects/`): `ProjectReel` opens with the
@@ -91,20 +90,7 @@ layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
   In light mode, the reel continues the page background. The light treatment
   in `screening.module.css` applies to illustrations and their thumbnails only.
   Keep recorded screenshots and video in their original colors in both themes.
-- **Lists:** writing rows are `.cine-row` + `.cine-spotlight` — lit
-  glass and a gradient edge under the pointer, a small lean-in on fine pointers.
-  `/blog` sets each year as a sticky hollow numeral beside its posts on `lg`, and
-  "Start here" as lit glass cards.
-- **Articles:** a reading-progress light (`.cine-progress`, runs under reduced
-  motion too — it is information), title rising a word at a time, a clip-path
-  cover reveal with scroll parallax. The body animates too (owner decision,
-  2026-12-10, replacing "the body never animates"): each top-level MDX block
-  enters once as it scrolls in — paragraphs rise, list items and table rows
-  stagger, headings wipe in, blockquotes slide in with a lit rule, figures open
-  from a clipped frame while diagram strokes draw (solid strokes only; dashed
-  ones fade, so their dash pattern survives), code blocks wipe open. Below the
-  fold and `MOTION_OK` only; print CSS forces everything visible. Owned by
-  `blog/[slug]/article-body-motion.ts`; DrawSVG is registered in `src/lib/gsap.ts`.
+- **Lists:** plain writing rows; `/blog` sets each year as a sticky hollow numeral beside its posts on `lg`, and "Start here" as glass cards.
 - **404:** the three digits drop in and then drift; the middle one is hollow.
 - **Assistant ("Signal Core", 2026-12-11):** `ChatCore` is the assistant's
   state as light: an orb in two counter-rotating rings that breathes when idle,
@@ -140,9 +126,7 @@ use the shared `ArticleFigure` frame rather than their own borders or
 backgrounds, so bright illustrations and dark diagrams read as one visual
 language. Article galleries expose labeled thumbnails and a “View all” overview
 so visual minimalism does not hide available content; image controls stay outside
-the artwork. The article body uses the scroll entrances described under
-Cinematic direction → Articles; the blog index and article header follow the
-cinematic direction above. [Blog system](blog.md) owns the interaction details.
+the artwork. Nothing on these pages animates (Cinematic direction → Other routes). [Blog system](blog.md) owns the interaction details.
 
 ### Styling
 - **Framework:** Tailwind CSS v4 with CSS variables.

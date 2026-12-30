@@ -15,12 +15,40 @@
     "open_menu": "打开菜单",
     "theme_dark": "深色主题",
     "language": "语言",
-    "primary": "主导航"
+    "primary": "主导航",
+    "architecture": "架构"
   },
   "hero": {
     "role": "全栈工程师 · LLM Agent 与 AI 产品 · 金融科技支付",
-    "lead": "我在服务 20,000+ 用户的支付平台上交付 React 和 Kotlin 功能——也打造会互相审查的 LLM agent。",
-    "cta_primary": "看我的 Agent 系统"
+    "lead": "我设计的 AI 系统，由模型提出答案，由代码决定能不能放行。日常工作是在服务 20,000+ 用户的支付平台上交付 React 和 Kotlin 功能。",
+    "cta_primary": "看这个设计"
+  },
+  "architecture": {
+    "title": "架构设计",
+    "subtitle": "我怎样做技术判断：难在哪里、取舍是什么、出错时会怎样。",
+    "read": "看这个设计",
+    "reference": "参考设计",
+    "flow_title": "一个答案怎样被放行",
+    "actor": {
+      "ai": "AI",
+      "code": "代码",
+      "person": "人"
+    },
+    "flow": {
+      "read": "阅读资料，正反两面都论证",
+      "gate": "重新计算支持度，再和固定门槛比较",
+      "decide": "做最后决定"
+    },
+    "pass": "支持足够：放行",
+    "fail": "支持不足：中立，并附上原因",
+    "designs": {
+      "llm-release-gate": {
+        "title": "怎样让 LLM 的输出可靠",
+        "problem": "资料不够时，模型的语气还是一样肯定。",
+        "decision": "AI 阅读并提出说法，代码核对和放行，人做决定。",
+        "evidence": "可以动手试的放行门，还有实测的搜索结果。"
+      }
+    }
   },
   "sections": {
     "about_heading": "我的工作方式",

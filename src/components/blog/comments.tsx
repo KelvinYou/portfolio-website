@@ -1,11 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { MessageCircle, Send, User } from "lucide-react";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { usePostComments } from "@/components/blog/blog-data-provider";
-import { defaultViewport, fadeIn } from "@/lib/animations";
 import {
   addComment,
   isBlogFirebaseReady,
@@ -61,13 +59,7 @@ export function Comments({ slug }: { slug: string }) {
   if (!ready) return null;
 
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={defaultViewport}
-      variants={fadeIn}
-      className="mt-12 pt-10 border-t border-border/30"
-    >
+    <div className="mt-12 pt-10 border-t border-border/30">
       <header className="mb-6 flex items-center justify-between flex-wrap gap-3">
         <div>
           <p className="text-xs font-mono tracking-[0.16em] uppercase text-subtle mb-1">
@@ -145,7 +137,7 @@ export function Comments({ slug }: { slug: string }) {
           ))}
         </ul>
       )}
-    </motion.div>
+    </div>
   );
 }
 

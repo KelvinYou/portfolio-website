@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/sections/hero-section";
+import { ArchitectureSection } from "@/components/sections/architecture-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { EducationsSection } from "@/components/sections/educations-section";
 import { ExperiencesSection } from "@/components/sections/experiences-section";
@@ -76,11 +77,12 @@ export default async function Home(props: PageProps) {
       />
       <Atmosphere>
         <HeroSection />
-        <AboutSection postTitles={postTitles} />
-        {/* Agent projects lead: the site pitches an AI-native engineer, and
-          they are the proof. Paid work follows, then the skills index. */}
+        {/* Judgement first, then the proof: the designs lead, projects and paid
+          work back them up, and the bug cases show how the lessons were learned. */}
+        <ArchitectureSection />
         <ProjectsSection />
         <ExperiencesSection postTitles={postTitles} />
+        <AboutSection postTitles={postTitles} />
         <SkillsSection />
         <EducationsSection />
         <ContactSection />

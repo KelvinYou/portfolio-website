@@ -51,6 +51,7 @@ src/
 │   └── error-boundary.tsx        # React error boundary
 ├── constants/
 │   ├── data.ts                   # ALL portfolio data (personal info, experiences, projects, skills, education)
+│   ├── architecture.ts           # Reference design metadata (bodies: src/content/architecture/<slug>/)
 │   ├── navItems.ts               # Navigation items config
 │   └── index.ts                  # Re-exports
 ├── content/

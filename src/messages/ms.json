@@ -15,12 +15,40 @@
     "open_menu": "Buka menu",
     "theme_dark": "Tema gelap",
     "language": "Bahasa",
-    "primary": "Utama"
+    "primary": "Utama",
+    "architecture": "Seni bina"
   },
   "hero": {
     "role": "Jurutera Full-stack · Ejen LLM & Produk AI · Pembayaran Fintech",
-    "lead": "Saya menghantar React dan Kotlin di platform pembayaran yang melayani 20,000+ pengguna — dan membina ejen LLM yang saling mengaudit.",
-    "cta_primary": "Lihat sistem ejen saya"
+    "lead": "Saya mereka sistem AI di mana model mencadangkan jawapan dan kod menentukan apa yang dilepaskan. Kerja harian saya menghantar React dan Kotlin di platform pembayaran yang melayani 20,000+ pengguna.",
+    "cta_primary": "Baca reka bentuk"
+  },
+  "architecture": {
+    "title": "Seni bina",
+    "subtitle": "Cara saya membuat keputusan teknikal: bahagian yang sukar, pertukarannya, dan apa yang berlaku apabila gagal.",
+    "read": "Baca reka bentuk",
+    "reference": "Reka bentuk rujukan",
+    "flow_title": "Bagaimana jawapan dilepaskan",
+    "actor": {
+      "ai": "AI",
+      "code": "Kod",
+      "person": "Manusia"
+    },
+    "flow": {
+      "read": "Membaca sumber dan menghujah kedua-dua pihak",
+      "gate": "Mengira semula sokongan dan membandingkannya dengan ambang tetap",
+      "decide": "Membuat keputusan akhir"
+    },
+    "pass": "Sokongan cukup: dilepaskan",
+    "fail": "Tidak cukup: neutral, dengan sebabnya",
+    "designs": {
+      "llm-release-gate": {
+        "title": "Cara menjadikan output LLM boleh dipercayai",
+        "problem": "Model menjawab dengan nada yakin yang sama walaupun data tiada.",
+        "decision": "AI membaca dan membuat dakwaan. Kod mengesahkan dan melepaskan. Manusia memutuskan.",
+        "evidence": "Pintu pelepasan yang boleh dicuba, dan ujian carian yang diukur. Dalam bahasa Inggeris."
+      }
+    }
   },
   "sections": {
     "about_heading": "Cara Saya Bekerja",

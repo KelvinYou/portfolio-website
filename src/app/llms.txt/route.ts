@@ -1,4 +1,10 @@
-import { domainPath, experiences, personalInfo, projects } from "@/constants";
+import {
+  architectureDesigns,
+  domainPath,
+  experiences,
+  personalInfo,
+  projects,
+} from "@/constants";
 import { getAllPostsMeta } from "@/lib/mdx";
 
 /**
@@ -29,6 +35,17 @@ Facts here come from the site's own data. For structured answers, query the read
 - [Projects](${domainPath}/projects): every project with its measured result and source link
 - [Blog](${domainPath}/blog): engineering write-ups, newest first
 - [Resume (PDF)](${domainPath}/resume): one-page resume
+
+## Architecture
+
+Reference designs, not descriptions of any production system.
+
+${architectureDesigns
+  .map(
+    (design) =>
+      `- [${design.title}](${domainPath}/architecture/${design.slug}): ${line(design.description)}`,
+  )
+  .join("\n")}
 
 ## Projects
 

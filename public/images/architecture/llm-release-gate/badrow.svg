@@ -1,0 +1,8 @@
+<svg class="article-illustration" viewBox="0 0 1024 540" role="img" xmlns="http://www.w3.org/2000/svg">
+<path fill="#ebf3fc" d="M0 0h1024v540H0z"/><g fill="#c2d0e5"><ellipse cx="233" cy="492" rx="200" ry="20"/><ellipse cx="615" cy="244" rx="83" ry="15"/><ellipse cx="872" cy="244" rx="84" ry="15"/><ellipse cx="615" cy="486" rx="88" ry="15"/><ellipse cx="872" cy="486" rx="88" ry="15"/></g>
+<g stroke="#02143f" stroke-width="9" fill="none"><rect x="55" y="62" width="354" height="423" rx="18" fill="#1f4fda"/><path d="M174 62v423M289 62v423M55 128h354M55 186h354M55 369h354M55 427h354" stroke-width="7"/>
+<path d="M409 278h26c18 0 27-9 27-27v-74c0-18 9-27 27-27h12M435 278c18 0 27 9 27 27v55c0 18 9 27 27 27h12M710 148h50M710 387h50" stroke-width="11"/></g>
+<rect x="60" y="247" width="344" height="66" rx="14" fill="#f3f8fd"/><rect x="66" y="254" width="332" height="52" rx="10" fill="none" stroke="#bb2720" stroke-width="6" stroke-dasharray="17 11" stroke-linecap="round"/>
+<g stroke="#02143f"><g id="badrow-d"><rect x="502" y="134" width="30" height="34" rx="8" fill="#b7c7e4" stroke-width="7"/><circle cx="615" cy="149" r="95" fill="#93a6c6" stroke-width="9"/><path id="badrow-t" d="M615 71v16M563 93l10 10M667 93l-10 10M539 145h14M677 145h15" stroke-width="8" stroke-linecap="round"/></g><use href="#badrow-d" y="239"/><use href="#badrow-d" x="257" y="239"/><rect x="759" y="131" width="30" height="34" rx="8" fill="#b7c7e4" stroke-width="7"/><circle cx="872" cy="147" r="95" fill="#fff" stroke-width="9"/><use href="#badrow-t" x="257" y="-2"/></g>
+<path d="m867 150 51-41q5-3 2 3l-39 49z" fill="#117a50"/><circle cx="874" cy="155" r="10" fill="#117a50"/>
+</svg>
