@@ -1,24 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-test("projects reel supports keyboard cuts and jumps to the matching archive entry", async ({
-  page,
-}) => {
-  await page.goto("/projects");
-  const reel = page.getByRole("region", { name: "Selected work" });
-  const thumb = reel.getByRole("button", { name: "Personal-OS" });
-  await thumb.click();
-  await thumb.press("ArrowRight");
+test("a project link lands on its entry", async ({ page }) => {
+  await page.goto("/projects#ptib");
   await expect(
-    reel.getByRole("button", { name: "Personal Website", exact: true }),
-  ).toBeFocused();
-  await page.keyboard.press("ArrowLeft");
-  await expect(thumb).toHaveAttribute("aria-pressed", "true");
-  await expect(
-    reel.getByRole("heading", { name: "Personal-OS" }),
-  ).toBeVisible();
-  await reel.getByRole("link", { name: "Project details" }).click();
-  await expect(page).toHaveURL(/#personal-os$/);
-  await expect(page.locator("#personal-os h3")).toBeInViewport();
+    page.locator("#ptib").getByRole("heading", { name: "PTIB" }),
+  ).toBeInViewport();
 });
 
 test("projects demo respects reduced motion and restores focus after preview", async ({
@@ -26,8 +12,8 @@ test("projects demo respects reduced motion and restores focus after preview", a
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/projects");
-  const reel = page.getByRole("region", { name: "Selected work" });
-  const play = reel.getByRole("button", { name: /Watch demo/ });
+  const entry = page.locator("#multi-agent-stock-analysis");
+  const play = entry.getByRole("button", { name: /Watch demo/ });
   await play.click();
   const dialog = page.getByRole("dialog", {
     name: "Multi-Agent Stock Analysis",

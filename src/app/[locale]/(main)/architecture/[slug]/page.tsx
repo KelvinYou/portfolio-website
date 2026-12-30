@@ -104,7 +104,7 @@ export default async function DesignPage(props: PageProps) {
       <ArticleShell
         title={title}
         description={lead}
-        backHref="/#architecture"
+        backHref="/blog"
         backLabel={t("architecture.title")}
         toc={extractToc(body)}
         meta={

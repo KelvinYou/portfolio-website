@@ -15,15 +15,15 @@ export function KeyPoints({ items }: { items?: string[] }) {
     <div
       role="region"
       aria-labelledby="key-points-heading"
-      className="mt-6 border-l-2 border-border pl-4 sm:pl-5"
+      className="mt-6 rounded-xl border border-border bg-card p-5"
     >
       <h2
         id="key-points-heading"
-        className="text-xs font-medium text-muted-foreground sm:text-sm"
+        className="font-sans text-sm font-semibold text-foreground"
       >
         {t("key_points")}
       </h2>
-      <ul className="mt-2.5 list-outside list-disc space-y-1.5 pl-4 text-[15px] leading-[1.65] text-foreground/90 marker:text-subtle sm:text-base">
+      <ul className="mt-2.5 list-outside list-disc space-y-1.5 pl-4 text-base leading-relaxed text-foreground/90 marker:text-subtle">
         {items.map((item) => (
           <li key={item} className="pl-1">
             {item}

@@ -65,21 +65,21 @@ function isModifiedClick(event: React.MouseEvent) {
 }
 
 /**
- * Wide-screen outline: a sticky rail in the left margin, outside the reading
- * column so the column keeps its width and position. Below `xl` the margin is
- * too narrow and the collapsible `ArticleOutline` is shown instead; each is
- * `display: none` at the other's breakpoints, so only one is ever exposed.
+ * Wide-screen outline: a sticky rail in the reading grid's side column. Below
+ * `xl` there is no side column and the collapsible `ArticleOutline` is shown
+ * instead; each is `display: none` at the other's breakpoints, so only one is
+ * ever exposed.
  */
 export function ArticleRail({ toc, activeId, onItemClick }: TocProps) {
   const t = useTranslations("blog");
   if (!toc.length) return null;
   return (
-    <aside className="absolute inset-y-0 right-full mr-12 hidden w-52 xl:block">
+    <aside className="hidden xl:block">
       <nav
         aria-label={t("contents")}
-        className="sticky top-28 max-h-[calc(100vh-9rem)] overflow-y-auto pb-4"
+        className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pb-4"
       >
-        <p className="mb-3 text-xs font-medium text-muted-foreground">
+        <p className="mb-3 text-sm font-semibold text-foreground">
           {t("contents")}
         </p>
         <ul className="border-l border-border">
@@ -91,7 +91,7 @@ export function ArticleRail({ toc, activeId, onItemClick }: TocProps) {
                   href={`#${id}`}
                   aria-current={active ? "location" : undefined}
                   className={cn(
-                    "-ml-px block border-l py-1.5 text-[13px] leading-snug transition-colors motion-reduce:transition-none",
+                    "-ml-px block border-l py-1.5 text-sm leading-snug",
                     level === 3 ? "pl-6" : "pl-3",
                     active
                       ? "border-primary-ink font-medium text-foreground"

@@ -123,38 +123,38 @@
 }
 
 .dark {
-  /* Prismatic Dark — Deep void with dimensional depth */
-  --background: #07070C;
-  --foreground: #F0F0F6;
-  --card: #0E0E18;
-  --card-foreground: #F0F0F6;
-  --popover: #12121E;
-  --popover-foreground: #F0F0F6;
+  /* Prismatic Dark — one charcoal page for every route: near-black with neon
+     accents glares on long text. Ratios on the page: foreground 15.9, muted
+     9.6, subtle 7.2, ink 11.5, faint 4.0. */
+  --background: #131318;
+  --foreground: #EDEDF2;
+  --card: #1C1C23;
+  --card-foreground: #EDEDF2;
+  --popover: #22222B;
+  --popover-foreground: #EDEDF2;
   --primary: #00F0FF;
   --primary-foreground: #000000;
-  --secondary: #1A1A28;
+  --secondary: #2A2A34;
   --secondary-foreground: #F0F0F6;
-  --muted: #121220;
-  /* Text ramp — ratios against #07070C: 8.61 / 6.26 / 3.80. Prose was 5.64,
-     which is AA-legal and still tiring to read for a screenful. */
-  --muted-foreground: #A8A8BC;
-  --subtle: #8E8EA2;
-  --faint: #6A6A7C;
+  --muted: #292933;
+  --muted-foreground: #BABAC7;
+  --subtle: #A0A0B0;
+  --faint: #737387;
   --accent: #00F0FF;
   --accent-foreground: #000000;
   --destructive: #F87171;
   --destructive-foreground: #FFFFFF;
-  --border: rgba(255, 255, 255, 0.13);
-  --input: rgba(255, 255, 255, 0.13);
-  /* On the void the accent already reads as ink at 14.3:1 — no second colour. */
-  --primary-ink: #00F0FF;
-  --ring: #00F0FF;
+  --border: rgba(255, 255, 255, 0.17);
+  --input: rgba(255, 255, 255, 0.17);
+  /* A softer cyan than --primary, for text and glyphs. */
+  --primary-ink: #6FDCE8;
+  --ring: #6FDCE8;
   --chart-1: #00F0FF;
   --chart-2: #00D4E6;
   --chart-3: #00B8CC;
   --chart-4: #009CB3;
   --chart-5: #008099;
-  --sidebar: #07070C;
+  --sidebar: #131318;
   --sidebar-foreground: #F0F0F6;
   --sidebar-primary: #00F0FF;
   --sidebar-primary-foreground: #000000;
@@ -598,7 +598,7 @@ section#home {
   -webkit-text-stroke-color: rgba(255, 255, 255, 0.07);
 }
 
-/* Reading pages (blog) do not animate: no CSS animation, no transitions. Baked
+/* Reading pages do not animate: no CSS animation, no transitions. Baked
    diagrams loop by themselves; stopped, each shows its finished frame. */
 .no-motion,
 .no-motion *,
@@ -608,8 +608,8 @@ section#home {
   transition: none !important;
 }
 
-/* Flat illustrations are drawn on a light ground: dim them in dark mode, as
-   FIGURE_MEDIA_CLASS does for raster images. */
+/* Flat illustrations are drawn on a light ground. In dark mode, flip lightness
+   and turn the hue back: dark ground, light outlines, blue stays blue. */
 .article-illustration {
   display: block;
   width: 100%;
@@ -617,7 +617,7 @@ section#home {
   border-radius: calc(var(--radius) - 2px);
 }
 .dark .article-illustration {
-  filter: brightness(0.82);
+  filter: invert(0.9) hue-rotate(180deg);
 }
 
 /* Glass panel with a 1px top highlight and a gradient hairline border. */

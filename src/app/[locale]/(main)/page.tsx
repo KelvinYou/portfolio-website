@@ -1,13 +1,9 @@
-import { HeroSection } from "@/components/sections/hero-section";
-import { ArchitectureSection } from "@/components/sections/architecture-section";
-import { AboutSection } from "@/components/sections/about-section";
-import { EducationsSection } from "@/components/sections/educations-section";
-import { ExperiencesSection } from "@/components/sections/experiences-section";
-import { ProjectsSection } from "@/components/sections/projects-section";
-import { SkillsSection } from "@/components/sections/skills-section";
-import { ContactSection } from "@/components/sections/contact-section";
-import { getPostTitles } from "@/lib/mdx";
-import { Atmosphere } from "@/components/cinematic/atmosphere";
+import { HomeExperience } from "@/components/home/home-experience";
+import { HomeNotes } from "@/components/home/home-notes";
+import { HomeProjects } from "@/components/home/home-projects";
+import { HomeSidebar } from "@/components/home/home-sidebar";
+import { READING_CONTAINER } from "@/components/layout/reading-grid";
+import { getPostIndex } from "@/lib/mdx";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { personalInfo } from "@/constants";
@@ -56,9 +52,8 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
 export default async function Home(props: PageProps) {
   const { locale } = await props.params;
-  // Read here rather than in the section: the section is a client component,
-  // and the frontmatter only exists on the server.
-  const postTitles = getPostTitles();
+  // Frontmatter only exists on the server.
+  const posts = getPostIndex();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -75,18 +70,20 @@ export default async function Home(props: PageProps) {
           },
         ]}
       />
-      <Atmosphere>
-        <HeroSection />
-        {/* Judgement first, then the proof: the designs lead, projects and paid
-          work back them up, and the bug cases show how the lessons were learned. */}
-        <ArchitectureSection />
-        <ProjectsSection />
-        <ExperiencesSection postTitles={postTitles} />
-        <AboutSection postTitles={postTitles} />
-        <SkillsSection />
-        <EducationsSection />
-        <ContactSection />
-      </Atmosphere>
+      <div
+        className={`${READING_CONTAINER} grid gap-x-20 pt-24 lg:grid-cols-[20rem_minmax(0,1fr)] lg:pt-14 xl:grid-cols-[22rem_minmax(0,1fr)]`}
+      >
+        <HomeSidebar />
+        <div className="mt-10 min-w-0 pb-16 lg:mt-0 lg:pt-12">
+          <HomeExperience
+            postTitles={Object.fromEntries(
+              posts.map((post) => [post.slug, post.title]),
+            )}
+          />
+          <HomeProjects />
+          <HomeNotes posts={posts} />
+        </div>
+      </div>
     </div>
   );
 }

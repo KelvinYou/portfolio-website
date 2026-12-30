@@ -4,7 +4,8 @@ import { personalInfo } from "@/constants";
 import { usePathname } from "@/i18n/navigation";
 import { defaultLocale, locales } from "@/i18n/routing";
 import dayjs from "dayjs";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+import { GitHubMark, LinkedInMark } from "@/components/base/brand-icons";
 import { useLocale, useTranslations } from "next-intl";
 
 /** `pathname` (locale-free) as served in `loc`, with "as-needed" prefixing. */
@@ -22,12 +23,12 @@ export function Footer() {
   const socialLinks = [
     {
       href: personalInfo.contact.github,
-      icon: Github,
+      icon: GitHubMark,
       label: "GitHub Profile",
     },
     {
       href: personalInfo.contact.linkedin,
-      icon: Linkedin,
+      icon: LinkedInMark,
       label: "LinkedIn Profile",
     },
     {
@@ -38,31 +39,34 @@ export function Footer() {
   ];
 
   return (
-    <footer className="py-8 bg-card border-t-2 border-foreground dark:border-white/25">
-      <div className="container mx-auto px-4 text-center sm:px-6 lg:px-8">
+    <footer className="border-t border-border py-8">
+      <div className="container mx-auto flex flex-col gap-4 px-4 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:px-6 lg:px-8">
         <p className="text-muted-foreground">
           {t("copyright", { year: dayjs().year(), name: personalInfo.name })}
         </p>
-        <div className="flex justify-center mt-4 gap-6">
-          {socialLinks.map(({ href, icon: Icon, label }, index) => (
-            <a
-              key={index}
-              href={href}
-              className="text-muted-foreground hover:text-primary-ink transition-colors duration-150"
-              aria-label={label}
-            >
-              <Icon className="h-5 w-5" />
-            </a>
-          ))}
-        </div>
+        {/* The homepage sidebar already carries these. */}
+        {pathname !== "/" && (
+          <div className="-ml-3 flex sm:order-last sm:ml-0">
+            {socialLinks.map(({ href, icon: Icon, label }, index) => (
+              <a
+                key={index}
+                href={href}
+                className="grid size-11 place-items-center text-muted-foreground transition-colors duration-150 hover:text-primary-ink"
+                aria-label={label}
+              >
+                <Icon className="h-5 w-5" />
+              </a>
+            ))}
+          </div>
+        )}
         {/* Plain links to this page in each language. The navbar switch is a
           menu that mounts only when opened, so crawlers reading server HTML
           found no link to /zh or /ms at all. Each href is the final URL (en is
           unprefixed): next-intl's <Link> writes /en/..., a redirect hop. The
           click sets the locale cookie first, or the middleware would send a
           reader coming from /zh straight back to it. */}
-        <nav aria-label={tNav("language")} className="mt-4">
-          <ul className="flex justify-center gap-4 text-sm">
+        <nav aria-label={tNav("language")}>
+          <ul className="flex gap-4">
             {locales.map((loc) => (
               <li key={loc}>
                 <a

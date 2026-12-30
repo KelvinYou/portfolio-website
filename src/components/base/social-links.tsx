@@ -1,12 +1,13 @@
 "use client";
 
 import { socialLinks, type SocialId } from "@/constants";
-import { Github, Linkedin, Mail, type LucideIcon } from "lucide-react";
+import { Mail } from "lucide-react";
+import { GitHubMark, LinkedInMark } from "@/components/base/brand-icons";
 import { cn } from "@/lib/utils";
 
-const ICONS: Record<SocialId, LucideIcon> = {
-  github: Github,
-  linkedin: Linkedin,
+const ICONS: Record<SocialId, React.ComponentType<{ className?: string }>> = {
+  github: GitHubMark,
+  linkedin: LinkedInMark,
   email: Mail,
 };
 

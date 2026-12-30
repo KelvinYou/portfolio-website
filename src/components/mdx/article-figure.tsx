@@ -29,14 +29,14 @@ export function ArticleFigure({
     <figure className={cn("group/figure my-8", className)} {...props}>
       <div
         className={cn(
-          "overflow-hidden rounded-xl border border-border bg-muted/30 p-3 sm:p-4",
+          "overflow-hidden rounded-xl border border-border bg-card p-3 sm:p-4",
           frameClassName,
         )}
       >
         {children}
       </div>
       {caption ? (
-        <figcaption className="mt-3 text-center text-sm leading-relaxed text-muted-foreground">
+        <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
           {caption}
         </figcaption>
       ) : null}

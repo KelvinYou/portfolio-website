@@ -29,15 +29,11 @@ src/
 │   ├── .well-known/ard.json/     # ARD manifest advertising /api/mcp
 │   └── sitemap.ts                # SEO: sitemap.xml
 ├── components/
-│   ├── sections/                 # Homepage section components
-│   │   ├── hero-section.tsx
-│   │   ├── about-section.tsx
-│   │   ├── experiences-section.tsx
-│   │   ├── educations-section.tsx
-│   │   ├── projects-section.tsx
-│   │   ├── skills-section.tsx
-│   │   ├── contact-section.tsx
-│   │   └── footer-section.tsx
+│   ├── home/                     # Homepage: sidebar and content blocks
+│   │   ├── home-sidebar.tsx
+│   │   ├── home-experience.tsx   # Roles and education
+│   │   ├── home-projects.tsx
+│   │   └── home-notes.tsx
 │   ├── ui/                       # Shadcn/ui primitives (DO NOT manually edit)
 │   ├── layout/                   # Navbar, footer
 │   ├── blog/                     # Blog-specific (post-card, related-links)

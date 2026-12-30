@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-import { answer, mockChat } from "./support/chat";
+import { answer, mockChat, openAssistant } from "./support/chat";
 
 /**
  * axe on every page type plus the open chat. Fails on critical and serious
@@ -74,9 +74,7 @@ test("axe: open chat with cards", async ({ page }) => {
     }),
   ]);
   await page.goto("/");
-  const input = page.getByRole("textbox", {
-    name: "Ask the AI assistant about Kelvin's work",
-  });
+  const input = await openAssistant(page);
   await input.fill("Overview");
   await input.press("Enter");
   await expect(

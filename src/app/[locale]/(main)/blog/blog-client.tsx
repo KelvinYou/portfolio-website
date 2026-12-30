@@ -3,10 +3,12 @@
 import { useTranslations } from "next-intl";
 import { Suspense, useMemo } from "react";
 import { WritingRow } from "@/components/blog/writing-row";
+import { ReadingBand } from "@/components/layout/reading-grid";
 import { isNote, topicOf } from "@/lib/blog-topic";
 import type { PostIndexEntry } from "@/lib/mdx";
 import { BlogFilters, type Topic } from "./blog-filters";
 import { BlogPageHeader } from "./blog-page-header";
+import { DesignBand } from "./design-band";
 import { IncidentNotes } from "./incident-notes";
 import { StartHere } from "./start-here";
 import { useBlogFilters } from "./use-blog-filters";
@@ -28,8 +30,8 @@ export function BlogClient({ posts }: BlogClientProps) {
   // the server-rendered fallback after hydration, and a header inside it was
   // re-created then too, which re-fired LCP at ~5 s on mobile.
   return (
-    <div className="mx-auto max-w-5xl">
-      <BlogPageHeader posts={posts} />
+    <div>
+      <BlogPageHeader />
       <Suspense
         fallback={
           <BlogIndex
@@ -133,6 +135,7 @@ function BlogIndex({
         total={posts.length}
         matches={filtered.length}
       />
+      {browsing && <DesignBand />}
       {browsing && <StartHere posts={featured} />}
       {filtered.length === 0 ? (
         <div className="py-12">
@@ -152,34 +155,24 @@ function BlogIndex({
         </div>
       ) : (
         years.map(([year, entries]) => (
-          // The year rides beside its posts as a giant hollow numeral on wide
-          // screens; the list keeps the narrow reading measure.
-          <div
+          <ReadingBand
             key={year}
-            className="mb-12 grid gap-x-12 sm:mb-16 lg:grid-cols-[12rem_minmax(0,46rem)]"
-          >
-            <h2 className="mb-1 lg:mb-0">
-              <span className="font-mono text-sm text-muted-foreground lg:hidden">
+            className="mb-12 sm:mb-16"
+            label={
+              <h2 className="flex items-baseline gap-3 font-heading text-2xl font-semibold tabular-nums tracking-tight xl:sticky xl:top-24">
                 {year}
-              </span>
-              <span className="hidden lg:sticky lg:top-28 lg:block">
-                <span
-                  aria-hidden="true"
-                  className="cine-title block font-heading text-8xl font-bold leading-none tracking-[-0.06em]"
-                >
-                  {String(year).slice(2)}
+                <span className="font-sans text-sm font-normal tracking-normal text-muted-foreground">
+                  {t("count", { count: entries.length })}
                 </span>
-                <span className="mt-3 block font-mono text-xs uppercase tracking-[0.2em] text-subtle">
-                  {year} · {entries.length}
-                </span>
-              </span>
-            </h2>
-            <ul>
+              </h2>
+            }
+          >
+            <ul className="-mt-6">
               {entries.map((post) => (
                 <WritingRow key={post.slug} post={post} />
               ))}
             </ul>
-          </div>
+          </ReadingBand>
         ))
       )}
       {notes.length > 0 && <IncidentNotes notes={notes} />}

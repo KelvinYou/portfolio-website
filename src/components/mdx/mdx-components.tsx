@@ -23,7 +23,7 @@ import { InlineSvg } from "./inline-svg";
  * spaced out like a toolbar.
  *
  * Body copy is `foreground/90`, not `muted-foreground`. Muted is metadata grey
- * (#86869A on #07070C, about 4.6:1) — legible for a date, thin for the two
+ * — legible for a date, thin for the two
  * thousand words underneath it.
  */
 
@@ -89,7 +89,7 @@ export const mdxComponents = {
   h2: (props: React.ComponentPropsWithoutRef<"h2">) => (
     <h2
       {...props}
-      className={`${HEADING_BASE} mb-4 mt-12 text-[1.4rem] leading-[1.35] md:text-[1.65rem]`}
+      className={`${HEADING_BASE} mb-4 mt-14 text-[1.4rem] leading-[1.35] md:text-[1.65rem]`}
     />
   ),
   h3: (props: React.ComponentPropsWithoutRef<"h3">) => (
@@ -107,7 +107,7 @@ export const mdxComponents = {
   h6: (props: React.ComponentPropsWithoutRef<"h6">) => (
     <h6
       {...props}
-      className="mb-2 mt-6 scroll-mt-28 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"
+      className="mb-2 mt-6 scroll-mt-28 text-sm font-semibold text-muted-foreground"
     />
   ),
 
@@ -117,20 +117,20 @@ export const mdxComponents = {
     ) : (
       <p
         {...props}
-        className="mb-6 text-[1.0625rem] leading-[1.85] sm:text-[1.125rem] text-foreground/90"
+        className="mb-5 text-[1.0625rem] leading-[1.75] sm:text-[1.125rem] text-foreground/90"
       />
     ),
 
   ol: (props: React.ComponentPropsWithoutRef<"ol">) => (
     <ol
       {...props}
-      className="my-6 list-outside list-decimal space-y-2.5 pl-7 text-[1.0625rem] leading-[1.85] sm:text-[1.125rem] text-foreground/90 marker:font-mono marker:text-sm marker:text-muted-foreground"
+      className="my-6 list-outside list-decimal space-y-2.5 pl-7 text-[1.0625rem] leading-[1.75] sm:text-[1.125rem] text-foreground/90 marker:font-mono marker:text-sm marker:text-muted-foreground"
     />
   ),
   ul: (props: React.ComponentPropsWithoutRef<"ul">) => (
     <ul
       {...props}
-      className="my-6 list-outside list-disc space-y-2.5 pl-7 text-[1.0625rem] leading-[1.85] sm:text-[1.125rem] text-foreground/90 marker:text-subtle"
+      className="my-6 list-outside list-disc space-y-2.5 pl-7 text-[1.0625rem] leading-[1.75] sm:text-[1.125rem] text-foreground/90 marker:text-subtle"
     />
   ),
   li: (props: React.ComponentPropsWithoutRef<"li">) => (
@@ -142,7 +142,7 @@ export const mdxComponents = {
   blockquote: (props: React.ComponentPropsWithoutRef<"blockquote">) => (
     <blockquote
       {...props}
-      className="my-8 border-l-2 border-border pl-5 text-[1.0625rem] leading-[1.85] sm:text-[1.125rem] not-italic text-foreground/80 [&>p:last-child]:mb-0"
+      className="my-8 border-l-2 border-border pl-5 text-[1.0625rem] leading-[1.75] sm:text-[1.125rem] not-italic text-foreground/90 [&>p:last-child]:mb-0"
     />
   ),
 
@@ -170,7 +170,10 @@ export const mdxComponents = {
   // own container rather than pushing the page sideways.
   table: (props: React.ComponentPropsWithoutRef<"table">) => (
     <div className="my-8 overflow-x-auto border-y border-border">
-      <table {...props} className="w-full border-collapse text-left text-sm" />
+      <table
+        {...props}
+        className="w-full border-collapse text-left text-[15px]"
+      />
     </div>
   ),
   thead: (props: React.ComponentPropsWithoutRef<"thead">) => (
@@ -182,13 +185,13 @@ export const mdxComponents = {
   th: (props: React.ComponentPropsWithoutRef<"th">) => (
     <th
       {...props}
-      className="whitespace-nowrap px-5 py-3 text-xs font-medium text-muted-foreground"
+      className="whitespace-nowrap px-4 py-3 text-sm font-semibold text-foreground first:pl-0 last:pr-0"
     />
   ),
   td: (props: React.ComponentPropsWithoutRef<"td">) => (
     <td
       {...props}
-      className="px-5 py-3.5 align-top leading-relaxed text-foreground/90"
+      className="px-4 py-3.5 align-top first:pl-0 last:pr-0 leading-relaxed text-foreground/90"
     />
   ),
 

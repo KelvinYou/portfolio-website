@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 /** The frame around something the reader can operate. */
 export function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="my-8 rounded-xl border border-border bg-muted/30 p-4 text-[15px] leading-relaxed sm:p-5">
+    <div className="my-8 rounded-xl border border-border bg-card p-4 text-base leading-relaxed sm:p-5">
       {children}
     </div>
   );

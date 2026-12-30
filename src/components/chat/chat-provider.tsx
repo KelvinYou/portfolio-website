@@ -34,17 +34,14 @@ interface ChatControls {
   setOpen: (open: boolean) => void;
   /** Open the overlay and send `text`. Ignored while an answer is in flight. */
   ask: (text: string) => void;
-  /** The homepage hero's dock slot, while mounted; the dock docks there. */
-  heroSlot: HTMLElement | null;
-  setHeroSlot: (el: HTMLElement | null) => void;
 }
 
 const ChatControlsContext = createContext<ChatControls | null>(null);
 
 /**
- * Owns the single chat instance so the hero input, the launcher and the
- * overlay share one conversation. Kept free of message state on purpose: only
- * the overlay re-renders per streamed token; the hero reads `ask` alone.
+ * Owns the single chat instance so the launcher and the overlay share one
+ * conversation. Kept free of message state on purpose: only
+ * the overlay re-renders per streamed token.
  */
 export function ChatProvider({
   corpus,
@@ -55,7 +52,6 @@ export function ChatProvider({
 }) {
   const [chat] = useState(() => new Chat<ChatUIMessage>({}));
   const [open, setOpen] = useState(false);
-  const [heroSlot, setHeroSlot] = useState<HTMLElement | null>(null);
 
   const ask = useCallback(
     (text: string) => {
@@ -70,8 +66,8 @@ export function ChatProvider({
   );
 
   const value = useMemo(
-    () => ({ chat, corpus, open, setOpen, ask, heroSlot, setHeroSlot }),
-    [chat, corpus, open, ask, heroSlot],
+    () => ({ chat, corpus, open, setOpen, ask }),
+    [chat, corpus, open, ask],
   );
 
   return (

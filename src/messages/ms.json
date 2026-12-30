@@ -1,12 +1,11 @@
 {
   "nav": {
     "home": "Utama",
-    "about": "Tentang",
     "experience": "Pengalaman",
     "education": "Pendidikan",
     "projects": "Projek",
     "contact": "Hubungi",
-    "blog": "Blog",
+    "blog": "Nota",
     "resume": "Resume",
     "skills": "Kemahiran",
     "index_label": "Indeks",
@@ -16,12 +15,12 @@
     "theme_dark": "Tema gelap",
     "language": "Bahasa",
     "primary": "Utama",
-    "architecture": "Seni bina"
+    "architecture": "Seni bina",
+    "notes": "Nota"
   },
   "hero": {
-    "role": "Jurutera Full-stack · Ejen LLM & Produk AI · Pembayaran Fintech",
-    "lead": "Saya mereka sistem AI di mana model mencadangkan jawapan dan kod menentukan apa yang dilepaskan. Kerja harian saya menghantar React dan Kotlin di platform pembayaran yang melayani 20,000+ pengguna.",
-    "cta_primary": "Baca reka bentuk"
+    "role": "Jurutera Perisian · Pembayaran & Ejen LLM",
+    "lead": "Saya membina ciri pembayaran dan pematuhan di dtcpay dengan React, TypeScript dan Kotlin. Pada masa lapang, saya membina ejen LLM di mana kod, bukan model, membuat keputusan akhir."
   },
   "architecture": {
     "title": "Seni bina",
@@ -47,52 +46,27 @@
         "problem": "Model menjawab dengan nada yakin yang sama walaupun data tiada.",
         "decision": "AI membaca dan membuat dakwaan. Kod mengesahkan dan melepaskan. Manusia memutuskan.",
         "evidence": "Pintu pelepasan yang boleh dicuba, dan ujian carian yang diukur. Dalam bahasa Inggeris."
+      },
+      "e2e-automation": {
+        "title": "Cara mengautomasikan ujian hujung ke hujung",
+        "problem": "Ujian boleh lulus walaupun perkara yang perlu dibuktikan tidak pernah disemak.",
+        "decision": "AI menulis ujian. Skrip menjalankannya semula. Manusia menyemak buktinya.",
+        "evidence": "Satu kes pembayaran yang gagal untuk anda nilai sendiri. Dalam bahasa Inggeris."
       }
     }
   },
   "sections": {
-    "about_heading": "Cara Saya Bekerja",
-    "about_hook": "Pembayaran mengajar saya kos sebuah sistem yang salah secara senyap. Saya bina ejen seolah-olah risiko itu masih ada.",
-    "about_all_posts": "Kesemua {count} tulisan",
-    "about_cases": {
-      "disabled": {
-        "claim": "Ciri dimatikan",
-        "reality": "Ia terus berjalan. Suis itu tidak mengubah apa-apa.",
-        "cause": "“Dimatikan” dan “tidak pernah ditetapkan” jatuh ke nilai lalai yang sama."
-      },
-      "reverted": {
-        "claim": "Status dikemas kini",
-        "reality": "Kemas kini serentak pada akaun yang sama dibatalkan secara senyap.",
-        "cause": "Satu pengendali membaca seluruh baris dan menulis semuanya semula."
-      },
-      "idempotency": {
-        "claim": "Pendua ditolak",
-        "reality": "Pemindahan itu sudah berjaya. Cubaan semula sepatutnya berkata begitu.",
-        "cause": "Semakan pendua membaca baki semasa, bukan input permintaan itu sendiri."
-      },
-      "flag": {
-        "claim": "Ditanda sebagai sudah diberi",
-        "reality": "Tiada apa yang dibayar, dan bendera itu menyekat setiap cubaan seterusnya.",
-        "cause": "Bendera ditulis sebelum ganjaran dicuba."
-      },
-      "rounding": {
-        "claim": "Pukal dilaksanakan pada sebut harga yang dikunci",
-        "reality": "Dibundarkan baris demi baris, jumlah pukal tidak lagi sama dengan sebut harga itu.",
-        "cause": "Setiap baris dibundarkan sendiri, tanpa mengagihkan baki."
-      }
-    },
     "experience_title": "Pengalaman",
     "experience_subtitle": "Dari platform fintech produksi hingga sistem agentic yang saya bina sendiri.",
     "education_title": "Pendidikan",
     "projects_title": "Projek",
     "projects_subtitle": "Setiap satu dengan hasil terukur yang dihasilkannya — dan ruang kosong yang jujur apabila tiada.",
     "projects_see_all": "Semua {count} projek",
-    "contact_title": "Mula perbualan",
     "contact_subtitle": "E-mel jalan paling cepat untuk hubungi saya. Pilih subjek dan draf di bawah akan terus masuk ke aplikasi mel anda, sudah siap ditulis.",
     "skills_title": "Kemahiran",
     "skills_subtitle": "Tiga lapisan, satu pandangan. Penanda menunjukkan sejauh mana setiap satu telah pergi — penuh bermaksud ia berjalan dalam produksi untuk pengguna berbayar.",
     "skills_legend_shipped": "Dihantar kepada pengguna berbayar",
-    "skills_legend_built": "Berjalan dalam sistem saya sendiri",
+    "skills_legend_built": "Dibina, tiada pengguna berbayar",
     "skills_coursework_label": "Kerja kursus",
     "skills_layer_ai_label": "Sistem AI",
     "skills_layer_ai_source": "Personal-OS · ai-stock-analysis — repo awam, kadens mingguan, tiada pengguna berbayar",
@@ -133,7 +107,7 @@
     "projects_stat_span": "tahun"
   },
   "blog": {
-    "title": "Penulisan",
+    "title": "Nota",
     "intro": "Nota tentang perisian, pembayaran, dan keputusan di sebaliknya.",
     "legend": "Lajur kanan: berapa lama sebuah nota diambil untuk dibaca, dan panjangnya berbanding nota terpanjang di sini.",
     "search_label": "Cari nota",
@@ -162,10 +136,6 @@
     "link_copied": "Pautan disalin",
     "nav_earlier": "Lebih awal",
     "nav_later": "Lebih baharu",
-    "eyebrow": "Catatan lapangan",
-    "stat_posts": "artikel",
-    "stat_topics": "topik",
-    "stat_minutes": "minit bacaan",
     "note_label": "Nota",
     "notes_title": "Nota insiden",
     "notes_intro": "{count} catatan ringkas: satu pepijat, mekanisme di sebaliknya, dan pembaikannya.",
@@ -244,11 +214,20 @@
     "card_contact": "Draf e-mel kepada Kelvin · {topic}"
   },
   "meta": {
-    "home_title": "Kelvin You — Jurutera Full-stack, Ejen LLM",
+    "home_title": "Kelvin You — Jurutera Perisian, Pembayaran & Ejen LLM",
     "home_place": "{name}, Kuala Lumpur.",
-    "blog_title": "Penulisan — Kelvin You",
+    "blog_title": "Nota — Kelvin You",
     "blog_description": "Nota kejuruteraan Kelvin You tentang sistem pembayaran, ejen LLM dan keputusan di sebalik kod. Artikel dalam bahasa Inggeris.",
     "projects_title": "Projek — Kelvin You",
     "projects_description": "Sistem ejen LLM, produk pembayaran dan projek kursus oleh Kelvin You, dikumpulkan mengikut jenis beserta apa yang dihantar."
+  },
+  "home": {
+    "now": "kini",
+    "demo": "Demo",
+    "notes_title": "Nota",
+    "all_notes": "Semua {count} nota",
+    "kind_design": "Reka bentuk",
+    "kind_incident": "Insiden",
+    "kind_build": "Binaan"
   }
 }

@@ -1,23 +1,21 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { projects } from "../src/constants/data";
-import { answer, collectErrors, mockChat } from "./support/chat";
+import { answer, collectErrors, mockChat, openAssistant } from "./support/chat";
 
 const dialog = (page: Page) =>
   page.getByRole("dialog", { name: "Ask about Kelvin" });
 
-async function askFromHero(page: Page, question: string) {
+async function askFromHome(page: Page, question: string) {
   await page.goto("/");
-  const input = page.getByRole("textbox", {
-    name: "Ask the AI assistant about Kelvin's work",
-  });
+  const input = await openAssistant(page);
   await input.fill(question);
   await input.press("Enter");
   await expect(dialog(page)).toBeVisible();
 }
 
 test.describe("assistant", () => {
-  test("hero question opens the overlay and renders data-backed cards", async ({
+  test("suggested question opens the overlay and renders data-backed cards", async ({
     page,
   }) => {
     const errors = collectErrors(page);
@@ -31,8 +29,8 @@ test.describe("assistant", () => {
     ]);
 
     await page.goto("/");
-    await page
-      .locator("#home")
+    await openAssistant(page);
+    await dialog(page)
       .getByRole("button", { name: /built with LLM agents/ })
       .click();
     const d = dialog(page);
@@ -72,7 +70,7 @@ test.describe("assistant", () => {
       }),
       answer({ text: "Second.", followUps: [] }),
     ]);
-    await askFromHero(page, "What is Personal-OS?");
+    await askFromHome(page, "What is Personal-OS?");
     await dialog(page)
       .getByRole("button", { name: /What guardrails does it have/ })
       .click();
@@ -92,7 +90,7 @@ test.describe("assistant", () => {
     await mockChat(page, [
       answer({ text: "Email is fastest.", contact: "role" }),
     ]);
-    await askFromHero(page, "How do I hire him?");
+    await askFromHome(page, "How do I hire him?");
     const d = dialog(page);
     await d
       .getByRole("button", { name: /Draft an email to Kelvin · Hiring/ })
@@ -115,7 +113,7 @@ test.describe("assistant", () => {
         posts: ["cas-instead-of-idempotency-key"],
       }),
     ]);
-    await askFromHero(page, "What should I read?");
+    await askFromHome(page, "What should I read?");
     await dialog(page)
       .getByRole("link", { name: /The Status Column Is the Lock/ })
       .click();
@@ -138,7 +136,7 @@ test.describe("assistant", () => {
         skillLayer: "ai",
       }),
     ]);
-    await askFromHero(page, "Show me everything");
+    await askFromHome(page, "Show me everything");
     await expect(dialog(page).getByRole("article")).toHaveCount(3);
     await expect(dialog(page).getByText("AI systems")).toHaveCount(0);
   });
@@ -153,7 +151,7 @@ test.describe("assistant", () => {
         posts: ["beyondsoft"],
       }),
     ]);
-    await askFromHero(page, "What did he do at Beyondsoft?");
+    await askFromHome(page, "What did he do at Beyondsoft?");
     await expect(dialog(page).getByRole("article")).toHaveCount(1);
     await expect(dialog(page).getByText("Reading list")).toHaveCount(0);
   });
@@ -162,7 +160,7 @@ test.describe("assistant", () => {
     page,
   }) => {
     await mockChat(page, [answer({ text: "Kept answer." })]);
-    await askFromHero(page, "Hello?");
+    await askFromHome(page, "Hello?");
     await expect(dialog(page).getByText("Kept answer.").first()).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog(page)).toHaveCount(0);
@@ -174,7 +172,7 @@ test.describe("assistant", () => {
     page,
   }) => {
     await mockChat(page, [{ status: 429 }]);
-    await askFromHero(page, "Is he available?");
+    await askFromHome(page, "Is he available?");
     const link = dialog(page).getByRole("link", { name: "Ask by email" });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute(
@@ -198,7 +196,7 @@ test.describe("assistant (live model)", () => {
         },
       }),
     );
-    await askFromHero(page, "What is Personal-OS?");
+    await askFromHome(page, "What is Personal-OS?");
     await expect(
       dialog(page).getByRole("article").filter({ hasText: "Personal-OS" }),
     ).toBeVisible({ timeout: 30_000 });

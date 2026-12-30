@@ -3,10 +3,10 @@ import { getPostTitles } from "@/lib/mdx";
 import { ogImageFor } from "@/lib/og";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { ProjectReel } from "@/components/projects/project-reel";
+import { READING_CONTAINER } from "@/components/layout/reading-grid";
+import { ReadingLayout } from "@/components/layout/reading-layout";
 import { ProjectsLedger } from "./projects-ledger";
 import { ProjectsPageHeader } from "./projects-page-header";
-import { Atmosphere } from "@/components/cinematic/atmosphere";
 import {
   JsonLd,
   PERSON_ID,
@@ -102,17 +102,12 @@ function projectsJsonLd(locale: string) {
 export default async function ProjectsPage(props: PageProps) {
   const { locale } = await props.params;
   return (
-    <div className="min-h-screen overflow-x-clip bg-background pb-24 pt-14 text-foreground">
+    <ReadingLayout>
       <JsonLd graph={projectsJsonLd(locale)} />
-      <Atmosphere>
-        <ProjectReel />
-        <div className="container mx-auto px-4 pt-16 sm:px-6 lg:px-8 lg:pt-24">
-          <div className="mx-auto max-w-6xl">
-            <ProjectsPageHeader />
-            <ProjectsLedger projects={projects} postTitles={getPostTitles()} />
-          </div>
-        </div>
-      </Atmosphere>
-    </div>
+      <div className={`${READING_CONTAINER} pb-20 pt-24 sm:pb-28 sm:pt-28`}>
+        <ProjectsPageHeader />
+        <ProjectsLedger projects={projects} postTitles={getPostTitles()} />
+      </div>
+    </ReadingLayout>
   );
 }

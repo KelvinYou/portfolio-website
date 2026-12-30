@@ -83,3 +83,11 @@ export function collectErrors(page: Page): string[] {
   page.on("pageerror", (e) => errors.push(e.message));
   return errors;
 }
+
+/** Opens the assistant from the corner launcher and returns its input. */
+export async function openAssistant(page: Page) {
+  await page.locator("[data-ask-pill]").click();
+  return page.getByRole("textbox", {
+    name: "Ask about his work, projects or posts…",
+  });
+}

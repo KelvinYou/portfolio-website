@@ -193,7 +193,12 @@ export default async function BlogPostPage(props: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <BlogPostClient
-        frontmatter={post.frontmatter}
+        // One summary per post: a body that opens with its own TL;DR wins.
+        frontmatter={
+          post.content.includes("**TL;DR**")
+            ? { ...post.frontmatter, tldr: undefined }
+            : post.frontmatter
+        }
         slug={params.slug}
         toc={extractToc(post.content)}
         readingMinutes={minutes}

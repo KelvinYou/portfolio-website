@@ -150,7 +150,7 @@ export function InlineCode({
         // A flat plate. The gradient this used to carry lived on a `before`
         // pseudo-element at `-z-10`, which put it behind the page background
         // rather than behind the text.
-        "rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground",
+        "rounded-sm box-decoration-clone bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground",
         className,
       )}
       {...props}

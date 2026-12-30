@@ -72,6 +72,8 @@ export default function ChatOverlay() {
     if (!text.trim() || busy) return;
     ask(text);
     setInput("");
+    // A clicked suggestion unmounts itself; keep focus in the composer.
+    inputRef.current?.focus();
   }
 
   function reset() {

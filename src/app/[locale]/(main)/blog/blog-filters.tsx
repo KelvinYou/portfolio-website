@@ -38,7 +38,7 @@ export function BlogFilters({
   const id = useId();
   return (
     <div className="mb-10 sm:mb-12">
-      <div className="cine-glass flex flex-wrap items-center gap-x-5 gap-y-1 !rounded-2xl px-5 py-1.5 transition-shadow focus-within:shadow-[0_0_0_1px_var(--primary),0_0_40px_-8px_var(--glow-a)] sm:!rounded-full">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 rounded-xl border border-border bg-card px-4 py-1.5 focus-within:border-primary-ink">
         <div className="relative min-w-0 flex-1 basis-44">
           <label htmlFor={id} className="sr-only">
             {t("search_label")}
@@ -53,7 +53,7 @@ export function BlogFilters({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder={t("search_label")}
-            className="min-h-11 w-full bg-transparent pl-7 pr-11 text-sm text-foreground placeholder:text-muted-foreground"
+            className="min-h-11 w-full bg-transparent pl-7 pr-11 text-base text-foreground placeholder:text-muted-foreground"
           />
           {query && (
             <button
@@ -97,7 +97,7 @@ export function BlogFilters({
           </>
         )}
       </div>
-      <p className="mt-3 text-xs text-muted-foreground" role="status">
+      <p className="mt-3 text-sm text-muted-foreground" role="status">
         {query || activeTopic
           ? t("results", { count: matches })
           : t("count", { count: total })}

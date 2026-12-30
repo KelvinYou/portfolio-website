@@ -1,12 +1,11 @@
 {
   "nav": {
     "home": "首页",
-    "about": "关于",
     "experience": "经验",
     "education": "教育",
     "projects": "项目",
     "contact": "联系",
-    "blog": "博客",
+    "blog": "笔记",
     "resume": "简历",
     "skills": "技能",
     "index_label": "目录",
@@ -16,12 +15,12 @@
     "theme_dark": "深色主题",
     "language": "语言",
     "primary": "主导航",
-    "architecture": "架构"
+    "architecture": "架构",
+    "notes": "笔记"
   },
   "hero": {
-    "role": "全栈工程师 · LLM Agent 与 AI 产品 · 金融科技支付",
-    "lead": "我设计的 AI 系统，由模型提出答案，由代码决定能不能放行。日常工作是在服务 20,000+ 用户的支付平台上交付 React 和 Kotlin 功能。",
-    "cta_primary": "看这个设计"
+    "role": "软件工程师 · 支付与 LLM Agent",
+    "lead": "我在 dtcpay 用 React、TypeScript 和 Kotlin 开发支付与合规功能。业余时间做 LLM Agent，最后的决定由代码来做，不交给模型。"
   },
   "architecture": {
     "title": "架构设计",
@@ -47,52 +46,27 @@
         "problem": "资料不够时，模型的语气还是一样肯定。",
         "decision": "AI 阅读并提出说法，代码核对和放行，人做决定。",
         "evidence": "可以动手试的放行门，还有实测的搜索结果。"
+      },
+      "e2e-automation": {
+        "title": "怎样做 E2E 自动化测试",
+        "problem": "测试显示通过，真正要证明的事却可能没检查。",
+        "decision": "AI 写 test，script 重复跑，人看证据。",
+        "evidence": "一个没通过的付款 case，可以自己判断。"
       }
     }
   },
   "sections": {
-    "about_heading": "我的工作方式",
-    "about_hook": "支付让我知道一个系统悄悄出错的代价。我写 agent 的时候，当那份代价还在。",
-    "about_all_posts": "全部 {count} 篇复盘",
-    "about_cases": {
-      "disabled": {
-        "claim": "功能已关闭",
-        "reality": "它照常运行，开关没有任何作用。",
-        "cause": "「关闭」和「从未设置」落到了同一个默认值。"
-      },
-      "reverted": {
-        "claim": "状态已更新",
-        "reality": "同一个账户上一次并发的更新被悄悄撤销了。",
-        "cause": "某个处理器读出整行，再把整行写回。"
-      },
-      "idempotency": {
-        "claim": "重复请求，已拒绝",
-        "reality": "这笔转账其实已经成功，重试本该返回成功。",
-        "cause": "防重检查看的是当前余额，而不是请求本身的输入。"
-      },
-      "flag": {
-        "claim": "已标记为已发放",
-        "reality": "实际上什么都没发，而且这个标记挡住了之后每一次发放。",
-        "cause": "标记在尝试发放之前就写下了。"
-      },
-      "rounding": {
-        "claim": "批量已按锁定报价执行",
-        "reality": "逐行舍入之后，整批金额和那个报价对不上了。",
-        "cause": "每一行各自舍入，没有分配余数。"
-      }
-    },
     "experience_title": "工作经验",
     "experience_subtitle": "从生产级金融科技平台，到我业余时间自己搭的 agentic 系统。",
     "education_title": "教育背景",
     "projects_title": "项目",
     "projects_subtitle": "每个项目都附上它产出的可量化结果 —— 没有结果的地方，就如实留白。",
     "projects_see_all": "全部 {count} 个项目",
-    "contact_title": "来聊聊",
     "contact_subtitle": "邮件是找到我最快的方式。选个主题，下面这封草稿会直接带进你的邮件客户端，内容已经写好。",
     "skills_title": "技能",
     "skills_subtitle": "三层，一眼看完。标记代表深度——实心表示已在生产环境为付费用户运行。",
     "skills_legend_shipped": "已交付付费用户",
-    "skills_legend_built": "跑在我自己的系统里",
+    "skills_legend_built": "做出来了，没有付费用户",
     "skills_coursework_label": "课程作业",
     "skills_layer_ai_label": "AI 系统",
     "skills_layer_ai_source": "Personal-OS · ai-stock-analysis —— 公开仓库，每周迭代，无付费用户",
@@ -133,7 +107,7 @@
     "projects_stat_span": "年份"
   },
   "blog": {
-    "title": "写作",
+    "title": "笔记",
     "intro": "关于软件、支付系统，以及背后那些取舍的笔记。",
     "legend": "右栏：这篇要读多久，以及它相对本页最长一篇有多长。",
     "search_label": "搜索笔记",
@@ -162,10 +136,6 @@
     "link_copied": "链接已复制",
     "nav_earlier": "更早",
     "nav_later": "更新",
-    "eyebrow": "工程笔记",
-    "stat_posts": "篇文章",
-    "stat_topics": "个主题",
-    "stat_minutes": "分钟阅读",
     "note_label": "短记",
     "notes_title": "事故短记",
     "notes_intro": "{count} 篇短文：一个 bug、背后的机制、以及修复。",
@@ -244,11 +214,20 @@
     "card_contact": "给 Kelvin 写封邮件 · {topic}"
   },
   "meta": {
-    "home_title": "Kelvin You — 全栈工程师 · LLM Agent",
+    "home_title": "Kelvin You — 软件工程师 · 支付与 LLM Agent",
     "home_place": "{name}，吉隆坡。",
-    "blog_title": "写作 — Kelvin You",
+    "blog_title": "笔记 — Kelvin You",
     "blog_description": "Kelvin You 的工程笔记：支付系统、LLM agent，以及代码背后的取舍。文章正文为英文。",
     "projects_title": "项目 — Kelvin You",
     "projects_description": "Kelvin You 的 LLM agent 系统、支付产品和课程项目，按类型分组，并说明每个项目交付了什么。"
+  },
+  "home": {
+    "now": "现在",
+    "demo": "演示",
+    "notes_title": "笔记",
+    "all_notes": "全部 {count} 篇笔记",
+    "kind_design": "设计",
+    "kind_incident": "事故复盘",
+    "kind_build": "实践"
   }
 }

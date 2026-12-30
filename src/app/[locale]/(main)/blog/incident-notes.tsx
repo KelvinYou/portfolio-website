@@ -3,6 +3,7 @@
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
+import { ReadingBand } from "@/components/layout/reading-grid";
 import { Link } from "@/i18n/navigation";
 import { topicOf } from "@/lib/blog-topic";
 import type { PostIndexEntry } from "@/lib/mdx";
@@ -24,28 +25,26 @@ export function IncidentNotes({ notes }: { notes: PostIndexEntry[] }) {
   return (
     // A `div` with a region role, not a `section`: globals.css pads every bare
     // `section` outside any cascade layer, and utilities can't undo it.
-    <div
-      role="region"
-      aria-labelledby={`${listId}-label`}
-      className="mb-16 grid gap-x-12 lg:grid-cols-[12rem_minmax(0,46rem)]"
-    >
-      <div aria-hidden="true" className="hidden lg:block" />
-      <div className="cine-glass !rounded-3xl p-6 sm:p-8">
-        <p className="cine-eyebrow">
-          <span className="text-primary-ink tabular-nums">
-            {String(notes.length).padStart(2, "0")}
-          </span>
-          <span id={`${listId}-label`}>{t("notes_title")}</span>
-        </p>
-        <h2 className="mt-4 max-w-[34ch] font-heading text-xl font-semibold leading-snug tracking-[-0.02em] text-foreground sm:text-2xl">
+    <div role="region" aria-labelledby={`${listId}-label`}>
+      <ReadingBand
+        label={
+          <h2
+            id={`${listId}-label`}
+            className="font-heading text-2xl font-semibold tracking-tight"
+          >
+            {t("notes_title")}
+          </h2>
+        }
+      >
+        <p className="max-w-[44rem] text-base leading-relaxed text-muted-foreground">
           {t("notes_intro", { count: notes.length })}
-        </h2>
+        </p>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={listId}
-          className="mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-[var(--glass-border)] bg-[var(--glass)] pl-4 pr-3 text-[13px] text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="mt-4 inline-flex min-h-11 items-center gap-2.5 rounded-lg border border-border bg-card pl-4 pr-3 text-sm text-foreground hover:border-primary-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {open ? t("notes_hide") : t("notes_show")}
           <Plus
@@ -58,11 +57,11 @@ export function IncidentNotes({ notes }: { notes: PostIndexEntry[] }) {
         </button>
 
         {open && (
-          <ul id={listId} className="mt-6 border-t border-border/60">
+          <ul id={listId} className="mt-6 border-t border-border">
             {notes.map((note) => (
               <li
                 key={note.slug}
-                className="border-b border-border/60 last:border-0"
+                className="border-b border-border last:border-0"
               >
                 <Link
                   href={`/blog/${note.slug}`}
@@ -70,14 +69,14 @@ export function IncidentNotes({ notes }: { notes: PostIndexEntry[] }) {
                 >
                   <time
                     dateTime={note.date}
-                    className="pt-0.5 font-mono text-xs tabular-nums text-muted-foreground"
+                    className="pt-0.5 text-sm tabular-nums text-muted-foreground"
                   >
                     {formatMonthDay(note.date)}
                   </time>
-                  <span className="text-[15px] font-medium leading-snug text-foreground transition-colors group-hover:text-primary-ink">
+                  <span className="text-base font-medium leading-snug text-foreground group-hover:text-primary-ink">
                     {note.title}
                   </span>
-                  <span className="col-start-2 font-mono text-[11px] text-muted-foreground sm:col-start-3 sm:row-start-1 sm:pt-0.5 sm:text-right">
+                  <span className="col-start-2 text-sm text-muted-foreground sm:col-start-3 sm:row-start-1 sm:pt-0.5 sm:text-right">
                     {topicOf(note)} ·{" "}
                     {t("minutes", { count: note.readingMinutes })}
                   </span>
@@ -86,7 +85,7 @@ export function IncidentNotes({ notes }: { notes: PostIndexEntry[] }) {
             ))}
           </ul>
         )}
-      </div>
+      </ReadingBand>
     </div>
   );
 }

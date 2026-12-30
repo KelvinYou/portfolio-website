@@ -235,25 +235,14 @@ export const personalInfo = {
   profileAvatar: profilePhotoPath,
   memoji: "/images/memoji.png",
   summary:
-    "Full-stack engineer on dtcpay's production payments platform (20,000+ users): React and React Native front ends, Kotlin + Spring Boot services. I build LLM agent systems on the Claude Agent SDK — MCP tool servers, hybrid RAG, multi-agent debate, and evaluations that score past outputs against real outcomes. 3+ years across fintech, enterprise SaaS and Tencent-scale analytics.",
+    "Software engineer on dtcpay's production payments platform: case review and batch payments in React and TypeScript, backend features in Kotlin. On my own time I build LLM agents on the Claude Agent SDK (MCP, hybrid RAG, evaluations) where code decides what gets released. 3+ years across fintech, SaaS and analytics.",
 };
 
-// The "How I Work" ledger: systems that were quietly wrong — no error, a
-// wrong result — each backed by a published write-up a reader can open and
-// argue with. The three proof figures that used to sit here all repeated the
-// hero, Projects or Experience. Symptom and cause lines are short summaries
-// of each post and go through i18n (`sections.about_cases.<id>`); a slug with
-// no post is dropped by the section rather than rendered as a dead link.
-export const quietlyWrongCases: {
-  id: "disabled" | "reverted" | "idempotency" | "flag" | "rounding";
-  slug: string;
-}[] = [
-  { id: "disabled", slug: "never-configured-vs-disabled-same-fallback" },
-  { id: "reverted", slug: "read-mutate-write-back-reverted-update" },
-  { id: "idempotency", slug: "idempotency-check-against-the-wrong-clock" },
-  { id: "flag", slug: "flag-written-before-the-effect" },
-  { id: "rounding", slug: "conserving-money-across-rows" },
-];
+/** The two posts the homepage shows under Notes, beside a reference design. */
+export const homeNotes = [
+  { kind: "incident", slug: "idempotency-check-against-the-wrong-clock" },
+  { kind: "build", slug: "why-my-analysts-argue-before-answering" },
+] as const;
 
 export type SocialId = "github" | "linkedin" | "email";
 
@@ -371,7 +360,7 @@ export const educations: Education[] = [
 
 /**
  * Ordered newest-first. `/projects` regroups these by `kind`; the homepage
- * lifts the three marked `featured` (first one leads).
+ * lifts the three marked `featured`.
  */
 export const projects: Project[] = [
   {
@@ -426,7 +415,6 @@ export const projects: Project[] = [
     id: "personal-os",
     title: "Personal-OS",
     kind: "system",
-    featured: true,
     pitch:
       "Agents that plan from my evidence, and a board that shows what each one cost.",
     claim:
@@ -516,6 +504,7 @@ export const projects: Project[] = [
     id: "recon-assistant",
     title: "Reconciliation Assistant",
     kind: "system",
+    featured: true,
     pitch:
       "Code decides every match. The model only explains, with line citations.",
     claim:

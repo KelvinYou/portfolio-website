@@ -2,9 +2,13 @@
 
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Atmosphere } from "@/components/cinematic/atmosphere";
+import {
+  READING_CONTAINER,
+  READING_GRID,
+} from "@/components/layout/reading-grid";
 import { Link } from "@/i18n/navigation";
 import type { TocEntry } from "@/lib/blog-content";
+import { cn } from "@/lib/utils";
 import { ArticleOutline, ArticleRail } from "./toc";
 
 const HEADING_OFFSET_PX = 96;
@@ -14,14 +18,14 @@ export interface ArticleShellProps {
   description?: string;
   backHref: string;
   backLabel: string;
-  /** The line above the title: date, reading time and the like. */
+  /** The line under the description: date, reading time and the like. */
   meta: React.ReactNode;
   toc: TocEntry[];
   /** Between the description and the outline. */
   summary?: React.ReactNode;
   /** Between the header and the body. */
   cover?: React.ReactNode;
-  /** After the article, outside the rail's range. */
+  /** After the article. */
   footer?: React.ReactNode;
   children: React.ReactNode;
 }
@@ -41,52 +45,52 @@ export function ArticleShell({
 }: ArticleShellProps) {
   const activeId = useActiveHeading(toc);
   return (
-    <Atmosphere still>
-      {/* A div: the layout's <main> already wraps every page. */}
-      <div className="mx-auto max-w-[46rem] px-5 pb-20 pt-24 text-foreground sm:px-8 sm:pb-28 sm:pt-28">
+    // A div: the layout's <main> already wraps every page.
+    <div
+      className={cn(
+        READING_CONTAINER,
+        READING_GRID,
+        "pb-20 pt-20 text-foreground sm:pb-28 sm:pt-24",
+      )}
+    >
+      <ArticleRail
+        toc={toc}
+        activeId={activeId}
+        onItemClick={scrollToHeading}
+      />
+      {/* Text keeps a 44rem measure; a wide demo may use the whole column. */}
+      <div className="mx-auto w-full min-w-0 max-w-[44rem] xl:col-start-2 xl:mx-0 xl:max-w-none [&>*]:max-w-[44rem]">
         <Link
           href={backHref}
-          className="group inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary-ink"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-primary-ink"
         >
-          <ArrowLeft className="size-3.5" aria-hidden="true" />
+          <ArrowLeft className="size-4" aria-hidden="true" />
           {backLabel}
         </Link>
-        {/* The rail is positioned against this wrapper, so it stays beside the
-          title and article and stops before the footer. */}
-        <div className="relative">
-          <ArticleRail
+        <header className="mt-3">
+          <h1 className="text-balance font-heading text-[2rem] font-semibold leading-[1.15] tracking-[-0.03em] text-foreground sm:text-[2.75rem]">
+            {title}
+          </h1>
+          {description && (
+            <p className="mt-4 text-lg leading-relaxed text-muted-foreground sm:text-xl sm:leading-relaxed">
+              {description}
+            </p>
+          )}
+          <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-border pb-5 text-sm text-muted-foreground">
+            {meta}
+          </p>
+          {summary}
+          <ArticleOutline
             toc={toc}
             activeId={activeId}
             onItemClick={scrollToHeading}
           />
-          <header className="mt-7 sm:mt-10">
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-              <span className="relative mr-1 flex h-1.5 w-1.5">
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-primary" />
-              </span>
-              {meta}
-            </p>
-            <h1 className="cine-title mt-4 text-balance font-heading text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.045em] sm:text-[3.5rem]">
-              {title}
-            </h1>
-            {description && (
-              <p className="mt-6 text-[17px] leading-[1.7] text-muted-foreground sm:text-lg">
-                {description}
-              </p>
-            )}
-            {summary}
-            <ArticleOutline
-              toc={toc}
-              activeId={activeId}
-              onItemClick={scrollToHeading}
-            />
-          </header>
-          {cover}
-          <article className="mdx-body mt-9 sm:mt-12">{children}</article>
-        </div>
+        </header>
+        {cover}
+        <article className="mdx-body mt-8">{children}</article>
         {footer}
       </div>
-    </Atmosphere>
+    </div>
   );
 }
 

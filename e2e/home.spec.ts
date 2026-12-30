@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { personalInfo, quietlyWrongCases } from "../src/constants/data";
+import { personalInfo } from "../src/constants/data";
 import { collectErrors } from "./support/chat";
 
 test.describe("homepage", () => {
@@ -8,46 +8,21 @@ test.describe("homepage", () => {
     const errors = collectErrors(page);
     await page.goto("/");
 
-    const hero = page.locator("#home");
+    const intro = page.locator("#home");
     await expect(
-      hero.getByRole("heading", { level: 1, name: personalInfo.name }),
+      intro.getByRole("heading", { level: 1, name: personalInfo.name }),
     ).toBeVisible();
     await expect(
-      page.getByRole("textbox", {
-        name: "Ask the AI assistant about Kelvin's work",
-      }),
+      intro.getByRole("link", { name: /Resume.*PDF/ }),
     ).toBeVisible();
-    await expect(
-      hero.getByRole("button", { name: /shipped in payments/ }),
-    ).toBeVisible();
-    await expect(
-      hero.getByRole("link", { name: /Read the design/ }),
-    ).toBeVisible();
-    await expect(hero.getByRole("link", { name: /Resume.*PDF/ })).toBeVisible();
-
-    // Cut from the hero: terminal card, social row, "Ask the AI" link.
-    await expect(page.getByText("--what-i-ship")).toHaveCount(0);
-    await expect(hero.getByRole("link", { name: "GitHub" })).toHaveCount(0);
-
-    // Duplicates of the hero's actions wait until it scrolls away. The
-    // assistant is one dock: the hero field, which becomes the corner pill.
-    const headerResume = page.locator('header a[href="/resume"]').first();
-    const pill = page.locator("[data-ask-pill]");
-    await expect(headerResume).toHaveCSS("opacity", "0");
-    await expect(pill).toHaveCount(0);
-
-    await page.locator("#projects").scrollIntoViewIfNeeded();
-    await expect(headerResume).toHaveCSS("opacity", "1");
-    await expect(pill).toBeVisible();
-    await expect(hero.locator("[data-ask-slot] input")).toHaveCount(0);
-
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(pill).toHaveCount(0);
-    await expect(
-      hero.getByRole("textbox", {
-        name: "Ask the AI assistant about Kelvin's work",
-      }),
-    ).toBeVisible();
+    await expect(intro.getByRole("link", { name: "GitHub" })).toBeVisible();
+    await expect(intro.getByRole("link", { name: "LinkedIn" })).toBeVisible();
+    await expect(page.locator("[data-ask-pill]")).toBeVisible();
+    // The header's copy of Resume waits while the intro's is on screen.
+    await expect(page.locator('header a[href="/resume"]').first()).toHaveCSS(
+      "opacity",
+      "0",
+    );
 
     expect(errors).toEqual([]);
   });
@@ -67,51 +42,46 @@ test.describe("homepage", () => {
     ).toBeVisible();
   });
 
-  test("sections render in reading order", async ({ page }) => {
+  for (const height of [500, 900]) {
+    test(`sidebar pins without its own scrollbar at ${height}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1440, height });
+      await page.goto("/");
+      const sidebar = page.locator("#home");
+      await expect(sidebar).toHaveAttribute("style", /top/);
+      expect(
+        await sidebar.evaluate((el) => getComputedStyle(el).overflowY),
+      ).toBe("visible");
+      await page.locator("#projects").evaluate((el) => el.scrollIntoView());
+      // Pinned with its last action on screen, however short the window is.
+      await expect(
+        sidebar.getByRole("link", { name: "LinkedIn" }),
+      ).toBeInViewport({ ratio: 1 });
+    });
+  }
+
+  test("blocks render in reading order", async ({ page }) => {
     await page.goto("/");
     const ids = await page
-      .locator("section[id]")
+      .locator('[role="region"][id]')
       .evaluateAll((els) => els.map((e) => e.id));
-    expect(ids).toEqual([
-      "home",
-      "architecture",
-      "projects",
-      "experience",
-      "about",
-      "skills",
-      "education",
-      "contact",
-    ]);
+    expect(ids).toEqual(["experience", "projects", "notes"]);
   });
 
-  test("hero diagram opens the release gate design", async ({ page }) => {
-    await page.goto("/");
-    await page
-      .locator("#home")
-      .getByRole("link", { name: /How an answer gets released/ })
-      .click();
-    await expect(page).toHaveURL(/\/architecture\/llm-release-gate$/);
-    await expect(
-      page.getByRole("heading", {
-        level: 1,
-        name: "How to make LLM output reliable",
-      }),
-    ).toBeVisible();
-  });
-
-  test("How I Work lists each case and links to a live post", async ({
+  test("Notes shows one of each kind and links to live pages", async ({
     page,
     request,
   }) => {
     await page.goto("/");
-    const about = page.locator("section#about");
-    for (const c of quietlyWrongCases) {
-      const link = about.locator(`a[href="/blog/${c.slug}"]`);
-      await expect(link).toBeVisible();
-      const res = await request.get(`/blog/${c.slug}`);
-      expect(res.status(), c.slug).toBe(200);
+    const links = page.locator("#notes li a");
+    await expect(links).toHaveCount(3);
+    for (const href of await links.evaluateAll((els) =>
+      els.map((e) => e.getAttribute("href")!),
+    )) {
+      expect((await request.get(href)).status(), href).toBe(200);
     }
-    await expect(about.locator('a[href="/blog"]')).toBeVisible();
+    await expect(page.locator('#notes a[href="/blog"]')).toBeVisible();
   });
 
   test("resume route serves the PDF", async ({ request }) => {

@@ -33,8 +33,8 @@ export const DEVICE_COVERS: Record<string, DeviceCoverSource> = {
     mobile: "/images/projects/ptib-mobile.jpg",
   },
   "personal-website": {
-    desktop: { image: "/images/projects/website-desktop.jpg" },
-    mobile: "/images/projects/website-mobile.jpg",
+    desktop: { image: "/images/projects/website-home-desktop.jpg" },
+    mobile: "/images/projects/website-home-mobile.jpg",
   },
 };
 

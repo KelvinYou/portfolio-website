@@ -16,19 +16,11 @@ import { MOTION_OK, ScrollTrigger, gsap, useGSAP } from "@/lib/gsap";
  * on the client, only below the fold, and only when motion is allowed. Print
  * and reduced-motion readers get the finished page.
  */
-export function Atmosphere({
-  children,
-  still = false,
-}: {
-  children: React.ReactNode;
-  /** Reading pages: the same light, with no reveals, parallax or drift. */
-  still?: boolean;
-}) {
+export function Atmosphere({ children }: { children: React.ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      if (still) return;
       const mm = gsap.matchMedia();
 
       mm.add(MOTION_OK, () => {

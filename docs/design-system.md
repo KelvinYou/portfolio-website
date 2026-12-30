@@ -44,7 +44,7 @@ compositions of static images, not rigged or independently moving facial feature
 ## Cinematic direction (site-wide)
 
 The homepage is a dark, cinematic reel (adopted 2026-12, replacing the hairline
-ledger); since 2026-12-10 every public route shares it (see "Other routes" below). Both themes stay supported; light is a bright studio version of the same
+ledger); since 2026-12-10 the other public routes share it, except reading pages (see "Other routes" below). Both themes stay supported; light is a bright studio version of the same
 layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
 `globals.css`.
 
@@ -68,29 +68,17 @@ layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
   (internships dashed). Only the latest role's detail is open by default; every
   card has its own disclosure. Motion lives in `use-experience-motion.ts`; the
   active-chapter tracking runs under reduced motion too (it is information).
-- **Projects reel:** on `lg` with motion allowed, the card viewport pins and scroll
-  drives the cards sideways; otherwise a native snap scroller (desktop) or a stack.
 
 ### Other routes
 
-- **Reading pages do not animate (owner decision, 2026-12-30):** `/blog`, posts and `/architecture/*` have no entrances, parallax, hover movement, reading-progress bar or looping diagrams. It replaces the 2026-12-10 decision to animate the article body. `Atmosphere still` keeps the light without motion; `.no-motion` (blog layout) stops CSS animation, baked SVG loops included.
-- **Page opening:** `CinematicPageHeader` — a static poster title with a hollow watermark word, intro and mono stats. Used by `/blog`.
-- **Atmosphere:** every route wraps its content in `Atmosphere` (light pools,
+- **Reading pages do not animate (owner decision, 2026-12-30):** `/blog`, posts and `/architecture/*` have no entrances, parallax, hover movement, reading-progress bar or looping diagrams. It replaces the 2026-12-10 decision to animate the article body. `ReadingLayout` applies `.no-motion`, which stops CSS animation, baked SVG loops included. These pages also have no `Atmosphere`, gradient type or glass: see [Blog reading treatment](#blog-reading-treatment).
+- **Atmosphere:** every other route wraps its content in `Atmosphere` (light pools,
   grain, `data-reveal` choreography); the 404 view draws `.cine-backdrop` itself.
-- **/projects** (`src/components/projects/`): `ProjectReel` opens with the
-  projects that have key art in `COVERS`. Thumbnails, arrows, keyboard and
-  horizontal swipes select a project. The reel holds until the reader acts.
-  `use-reel-motion.ts` handles the opening pullback, scroll drift and cuts.
-  Project details jump to stable IDs in the complete, grouped archive. Its
-  systems and products alternate sticky captures or illustrations with outcomes,
-  links and write-ups. Coursework stays in a grid. `use-projects-motion.ts`
-  owns archive entrances. `CapturePreview` shares one dialog implementation
-  between the reel and archive, with device switching, zoom and demo playback.
-  Reduced motion keeps manual selection and skips animation and autoplay.
-  In light mode, the reel continues the page background. The light treatment
-  in `screening.module.css` applies to illustrations and their thumbnails only.
-  Keep recorded screenshots and video in their original colors in both themes.
-- **Lists:** plain writing rows; `/blog` sets each year as a sticky hollow numeral beside its posts on `lg`, and "Start here" as glass cards.
+- **/projects (2026-12-30):** uses the reading layout below: one band per kind, one
+  text entry per project, and a real capture beside it when the project has a UI.
+  No reel, key art or gradient numbers. `CapturePreview` opens the capture dialog
+  (device switching, zoom, demo playback; no autoplay under reduced motion).
+  Entries keep stable IDs. Captures keep their original colors in both themes.
 - **404:** the three digits drop in and then drift; the middle one is hollow.
 - **Assistant ("Signal Core", 2026-12-11):** `ChatCore` is the assistant's
   state as light: an orb in two counter-rotating rings that breathes when idle,
@@ -101,13 +89,8 @@ layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
   time, user turns fly in from the right, answer cards deal in with a tilt and
   their outcomes roll up (`count-up.ts`). Each message enters once per page
   session, not again on reopen (or after a reload restores it).
-- **Assistant dock (2026-12-11):** the hero field and the corner launcher are one
-  dock. While the hero slot is on screen the dock is the field; when it leaves,
-  the core orb flies on an arc to the corner and the pill unfurls around it, and
-  back on return (`dock-flight.ts`). A fresh visitor gets starters and a
-  placeholder that types example questions; once a conversation exists the hero
-  shows "Continue · last question · N replies" plus the latest follow-ups, and
-  the pill reads "Continue chat" with a count. Loops are CSS in `chat/chat.css`, which is unlayered:
+- **Assistant launcher (2026-12-30):** one corner pill on every page; once a
+  conversation exists it reads "Continue chat" with a count. Loops are CSS in `chat/chat.css`, which is unlayered:
   it must not set `position` (it would beat Tailwind utilities). Reduced motion
   stops every loop and skips the choreography.
 - **LCP rule:** the largest above-the-fold text (lead paragraphs, watermarks)
@@ -117,11 +100,24 @@ layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
 
 ## Blog reading treatment
 
-Blog routes use a restrained editorial treatment within the existing theme:
-one centered reading column, the body sans-serif face for article headings,
-normal-case secondary labels, and borders only where they separate content.
+`/blog`, posts, `/projects` and `/architecture/*` share one layout, owned by
+`src/components/layout/reading-layout.tsx`, `reading-grid.tsx`. Readability comes first here
+(owner decision, 2026-12-30): solid type and surfaces, no light pools or grain.
+
+- **Grid:** the navbar's container. From `xl`, a 13rem side column (contents,
+  year or band label) and a main column; below it, one column. Text keeps a
+  44rem measure and only interactive demos may use the full main column.
+- **Palette:** the site tokens; reading pages have no colour override.
+- **Light-ground artwork in dark mode:** `.article-illustration` and the framed
+  demos in `public/demos/` flip lightness and keep hue with a CSS filter, so no
+  white panel sits on the dark page. Raster images are only dimmed.
+- **Type:** headings in one solid color, labels in sentence case, nothing under
+  12px, and 14px for metadata.
+
+Article headings use the body sans-serif face, and borders appear only where they
+separate content.
 Keep navigation secondary to the article or archive. The outline is disclosed on
-request (on wide screens, a sticky margin rail). In-article images and diagrams
+request (on wide screens, a sticky rail in the side column). In-article images and diagrams
 use the shared `ArticleFigure` frame rather than their own borders or
 backgrounds, so bright illustrations and dark diagrams read as one visual
 language. Article galleries expose labeled thumbnails and a “View all” overview
@@ -149,7 +145,9 @@ the artwork. Nothing on these pages animates (Cinematic direction → Other rout
 ### Colors (CSS Variables)
 - Tokens live in `src/app/globals.css` (`:root` light, `.dark` dark). Reference them via
   Tailwind (`bg-background`, `text-foreground`, `text-subtle`); never hardcode hex.
-- **Light:** background `#F8F8FC`. **Dark:** background `#07070C`. Body text steps
+- **Light:** background `#F8F8FC`. **Dark:** background `#131318` on every
+  route (charcoal, not near-black, per Material dark-theme guidance; owner asked
+  for one background 2026-12-30), cards `#1C1C23`, text accent `#6FDCE8`. Body text steps
   `foreground` → `muted-foreground` → `subtle` → `faint`; text on the page uses
   `subtle` or stronger (AA), `faint` is for separators only.
 - **The accent is the mascot's cyan**, so it stays: it ties the site to the character.
@@ -170,11 +168,10 @@ the artwork. Nothing on these pages animates (Cinematic direction → Other rout
   (`src/components/layout/motion-preferences.tsx`) wraps the whole (main) layout with
   `MotionConfig reducedMotion="user"`. Do not branch rendered output on
   `useReducedMotion()` (it mismatches on hydration).
-- **Homepage motion:** the hero entrance (per-letter name, halo, backdrop) and a
-  scrubbed pull-back as the hero leaves; `data-reveal` / `data-reveal="stagger"`
-  entrances and `data-parallax` drift, all driven by `Atmosphere`; the pinned
-  projects reel; the experience chapter rail and card entrances; tenure bars drawn by `useScrollDrawnRules`; slow ambient drift of
-  the light pools and the halo ring.
+- **Homepage (2026-12-30):** two columns (identity and the one intro pinned on the left,
+  Experience, Projects, Notes on the right; contact links live only in the left column,
+  so the homepage footer drops its icons), no entrance or scroll
+  motion, no mascot. The photo is the only picture of the owner.
 - **Visibility guard:** reveals start hidden only on the client, only below the fold,
   and only under `MOTION_OK`; print CSS forces `[data-reveal]` visible. Reduced
   motion gets the finished page with no movement and no ambient loops.
@@ -182,8 +179,8 @@ the artwork. Nothing on these pages animates (Cinematic direction → Other rout
   anything above the fold.
 
 ### Header chrome
-- **Order (desktop):** logo · section index · Resume · Blog · Projects | language · theme.
-- **Resume** fades in (opacity only, slot reserved) once the hero's own Resume button
+- **Order (desktop):** logo · Resume · Notes · Projects | language · theme.
+- **Resume** fades in (opacity only, slot reserved) once the homepage intro's own Resume button
   scrolls away, so nothing beside it moves. Both buttons say "Resume", with a
   visually hidden "(PDF, opens in a new tab)".
 - **Language and theme state their current value:** the locale code, and the glyph of

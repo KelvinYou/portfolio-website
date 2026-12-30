@@ -1,6 +1,6 @@
 import { test } from "@playwright/test";
 
-import { answer, mockChat } from "./support/chat";
+import { answer, mockChat, openAssistant } from "./support/chat";
 
 /**
  * Not assertions — a screenshot set for human (or agent) design review,
@@ -35,9 +35,7 @@ test("gallery", async ({ page }, info) => {
     }),
   ]);
   await page.goto("/");
-  const input = page.getByRole("textbox", {
-    name: "Ask the AI assistant about Kelvin's work",
-  });
+  const input = await openAssistant(page);
   await input.fill("Give me the short version");
   await input.press("Enter");
   await page.getByRole("dialog").getByRole("article").first().waitFor();

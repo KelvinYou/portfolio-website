@@ -6,11 +6,8 @@ import { useEffect, useState } from "react";
 import { MobileSheet } from "./mobile-sheet";
 import { NavbarActions } from "./navbar-actions";
 import { NavbarLogo } from "./navbar-logo";
-import { SectionIndexRule, SectionIndexTrack } from "./section-index";
-import { useSectionIndex } from "./use-section-index";
 
 export function Navbar() {
-  const index = useSectionIndex();
   const [menuOpen, setMenuOpen] = useState(false);
   const [lifted, setLifted] = useState(false);
   const t = useTranslations("nav");
@@ -48,19 +45,12 @@ export function Navbar() {
             aria-label={t("primary")}
           >
             <NavbarLogo onNavigate={() => setMenuOpen(false)} />
-            <SectionIndexTrack index={index} />
             <NavbarActions onOpenMenu={() => setMenuOpen(true)} />
           </nav>
         </div>
-
-        <SectionIndexRule index={index} />
       </header>
 
-      <MobileSheet
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        index={index}
-      />
+      <MobileSheet open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

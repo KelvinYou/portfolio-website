@@ -10,7 +10,7 @@ import { ArticleFigure } from "./article-figure";
 // globals.css uses, so a diagram looks like it belongs to the page.
 const THEME_VARIABLES = {
   dark: {
-    background: "#07070C",
+    background: "#131318",
     primaryColor: "#0E0E18",
     primaryTextColor: "#F0F0F6",
     primaryBorderColor: "#00F0FF",
@@ -27,7 +27,7 @@ const THEME_VARIABLES = {
     nodeTextColor: "#F0F0F6",
     clusterBkg: "rgba(0, 240, 255, 0.04)",
     clusterBorder: "rgba(255, 255, 255, 0.08)",
-    edgeLabelBackground: "#07070C",
+    edgeLabelBackground: "#131318",
     // Sequence diagrams
     actorBkg: "#0E0E18",
     actorBorder: "#00F0FF",
@@ -42,7 +42,7 @@ const THEME_VARIABLES = {
     noteBkgColor: "rgba(0, 240, 255, 0.08)",
     noteBorderColor: "#00F0FF",
     noteTextColor: "#F0F0F6",
-    sequenceNumberColor: "#07070C",
+    sequenceNumberColor: "#131318",
     // State diagrams
     transitionColor: "#00F0FF",
     transitionLabelColor: "#F0F0F6",

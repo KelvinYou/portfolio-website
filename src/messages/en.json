@@ -1,12 +1,11 @@
 {
   "nav": {
     "home": "Home",
-    "about": "About",
     "experience": "Experience",
     "education": "Education",
     "projects": "Projects",
     "contact": "Contact",
-    "blog": "Blog",
+    "blog": "Notes",
     "resume": "Resume",
     "skills": "Skills",
     "index_label": "Index",
@@ -16,12 +15,12 @@
     "theme_dark": "Dark theme",
     "language": "Language",
     "primary": "Primary",
-    "architecture": "Architecture"
+    "architecture": "Architecture",
+    "notes": "Notes"
   },
   "hero": {
     "role": "{title}",
-    "lead": "{lead}",
-    "cta_primary": "Read the design"
+    "lead": "{lead}"
   },
   "architecture": {
     "title": "Architecture",
@@ -47,52 +46,27 @@
         "problem": "A model answers in the same confident tone even when data is missing.",
         "decision": "AI reads and makes claims. Code verifies and releases. People decide.",
         "evidence": "A release gate you can try, and a measured search test."
+      },
+      "e2e-automation": {
+        "title": "How to automate end-to-end testing",
+        "problem": "A test can pass while the thing you needed to prove was never checked.",
+        "decision": "AI writes the tests. Scripts rerun them. People check the proof.",
+        "evidence": "A failing payment case you can judge yourself."
       }
     }
   },
   "sections": {
-    "about_heading": "How I Work",
-    "about_hook": "Payments taught me what it costs when a system is quietly wrong. I build agents like those stakes carried over.",
-    "about_all_posts": "All {count} write-ups",
-    "about_cases": {
-      "disabled": {
-        "claim": "Feature disabled",
-        "reality": "It kept running. The switch changed nothing.",
-        "cause": "“Off” and “never set” fell through to the same default."
-      },
-      "reverted": {
-        "claim": "Status updated",
-        "reality": "A concurrent update to the same account was silently undone.",
-        "cause": "A handler read the whole row and wrote all of it back."
-      },
-      "idempotency": {
-        "claim": "Duplicate rejected",
-        "reality": "The transfer had already succeeded. The retry should have said so.",
-        "cause": "The duplicate check read the current balance, not the request’s own inputs."
-      },
-      "flag": {
-        "claim": "Marked as rewarded",
-        "reality": "Nothing was paid, and the flag blocked every later attempt.",
-        "cause": "The flag was written before the reward was attempted."
-      },
-      "rounding": {
-        "claim": "Batch executed at the locked quote",
-        "reality": "Rounded row by row, the batch no longer added up to that quote.",
-        "cause": "Each row was rounded on its own instead of allocating the remainder."
-      }
-    },
     "experience_title": "Experience",
     "experience_subtitle": "From production fintech platforms to agentic systems I build on my own time.",
     "education_title": "Education",
     "projects_title": "Projects",
     "projects_subtitle": "Each one with the measured result it produced — and an honest blank where there isn't one.",
     "projects_see_all": "All {count} projects",
-    "contact_title": "Start a thread",
     "contact_subtitle": "Email's the fastest route to me. Pick a subject and the draft below lands in your mail client, already written.",
     "skills_title": "Skills",
     "skills_subtitle": "Three layers, one glance. The marker says how far each has gone — filled means it ran in production for paying users.",
     "skills_legend_shipped": "Shipped to paying users",
-    "skills_legend_built": "Built in my own systems",
+    "skills_legend_built": "Built, no paying users",
     "skills_coursework_label": "Coursework",
     "skills_layer_ai_label": "AI systems",
     "skills_layer_ai_source": "Personal-OS · ai-stock-analysis — public repos, weekly cadence, no paying users",
@@ -133,7 +107,7 @@
     "projects_stat_span": "years"
   },
   "blog": {
-    "title": "Writing",
+    "title": "Notes",
     "intro": "Notes on software, payments, and the decisions behind them.",
     "legend": "Right column: how long a note takes to read, and how long it runs next to the longest one here.",
     "search_label": "Search notes",
@@ -162,10 +136,6 @@
     "link_copied": "Link copied",
     "nav_earlier": "Earlier",
     "nav_later": "Later",
-    "eyebrow": "Field notes",
-    "stat_posts": "posts",
-    "stat_topics": "topics",
-    "stat_minutes": "min of reading",
     "note_label": "Note",
     "notes_title": "Incident notes",
     "notes_intro": "{count} short write-ups: one bug, the mechanism behind it, and the fix.",
@@ -244,11 +214,20 @@
     "card_contact": "Draft an email to Kelvin · {topic}"
   },
   "meta": {
-    "home_title": "Kelvin You — Full-stack Engineer, LLM Agents",
+    "home_title": "Kelvin You — Software Engineer, Payments & LLM Agents",
     "home_place": "{name}, Kuala Lumpur.",
-    "blog_title": "Writing — Kelvin You",
+    "blog_title": "Notes — Kelvin You",
     "blog_description": "Engineering notes by Kelvin You on payments systems, LLM agents and the decisions behind the code.",
     "projects_title": "Projects — Kelvin You",
     "projects_description": "LLM agent systems, payments products and coursework by Kelvin You, grouped by kind with what each one shipped."
+  },
+  "home": {
+    "now": "now",
+    "demo": "Demo",
+    "notes_title": "Notes",
+    "all_notes": "All {count} notes",
+    "kind_design": "Design",
+    "kind_incident": "Incident",
+    "kind_build": "Build"
   }
 }

@@ -63,7 +63,7 @@ export function CapturePreview({
         aria-label={title + " " + t(video ? "watch_demo" : "open_preview")}
         className={
           poster
-            ? "group absolute inset-0 flex cursor-pointer items-center justify-center text-sm font-semibold focus-visible:outline-offset-[-4px]"
+            ? "group absolute inset-0 flex cursor-pointer items-end p-3 text-sm font-medium focus-visible:outline-offset-[-4px]"
             : "group cursor-pointer rounded-full text-sm font-semibold"
         }
         onClick={() => {
@@ -84,11 +84,19 @@ export function CapturePreview({
               sizes="(min-width: 1024px) 650px, 100vw"
               className="object-cover object-top"
             />
-            <span className="absolute inset-0 bg-black/10 group-hover:bg-transparent dark:bg-black/30 dark:group-hover:bg-black/20" />
           </span>
         )}
-        <span className="relative flex min-h-12 items-center gap-2.5 rounded-full bg-foreground px-4 max-[360px]:px-3 max-[360px]:text-xs text-background shadow-lg transition-colors group-hover:bg-primary-ink dark:bg-white dark:text-black dark:group-hover:bg-primary md:min-h-13 md:px-6">
-          <Icon size={17} fill={video ? "currentColor" : "none"} />
+        <span
+          className={
+            poster
+              ? "relative flex min-h-9 items-center gap-2 rounded-lg border border-border bg-background px-3 text-foreground group-hover:border-primary-ink group-hover:text-primary-ink"
+              : "relative flex min-h-12 items-center gap-2.5 rounded-full bg-foreground px-4 max-[360px]:px-3 max-[360px]:text-xs text-background shadow-lg transition-colors group-hover:bg-primary-ink dark:bg-white dark:text-black dark:group-hover:bg-primary md:min-h-13 md:px-6"
+          }
+        >
+          <Icon
+            size={poster ? 14 : 17}
+            fill={video ? "currentColor" : "none"}
+          />
           {t(video ? "watch_demo" : "open_preview")}
         </span>
       </button>

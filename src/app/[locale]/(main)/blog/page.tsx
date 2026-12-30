@@ -4,7 +4,7 @@ import { ogImageFor } from "@/lib/og";
 import { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { BlogClient } from "./blog-client";
-import { Atmosphere } from "@/components/cinematic/atmosphere";
+import { READING_CONTAINER } from "@/components/layout/reading-grid";
 import {
   JsonLd,
   PERSON_ID,
@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo";
 
 const blogOgImage = ogImageFor({
-  title: "Writing",
+  title: "Notes",
   kicker: `${getPostIndex().length} notes`,
   caption: "Notes on software, payments, and the decisions behind them.",
 });
@@ -95,13 +95,9 @@ export default async function BlogPage(props: PageProps) {
   const posts = getPostIndex();
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-background pb-20 pt-28 text-foreground sm:pb-28 sm:pt-32">
+    <div className={`${READING_CONTAINER} pb-20 pt-24 sm:pb-28 sm:pt-28`}>
       <JsonLd graph={blogJsonLd(posts, locale)} />
-      <Atmosphere still>
-        <div className="mx-auto px-5 sm:px-8">
-          <BlogClient posts={posts} />
-        </div>
-      </Atmosphere>
+      <BlogClient posts={posts} />
     </div>
   );
 }

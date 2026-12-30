@@ -71,7 +71,13 @@
   border-radius: 9999px;
   background:
     radial-gradient(circle at 35% 30%, #ffffff 0%, rgba(255, 255, 255, 0) 28%),
-    radial-gradient(circle at 50% 55%, #00f0ff 0%, #2e8bff 40%, #7c5cff 78%, #2a1866 100%);
+    radial-gradient(
+      circle at 50% 55%,
+      #00f0ff 0%,
+      #2e8bff 40%,
+      #7c5cff 78%,
+      #2a1866 100%
+    );
   box-shadow:
     0 0 calc(var(--core-size) * 0.35) rgba(0, 240, 255, 0.55),
     0 0 calc(var(--core-size) * 0.8) rgba(124, 92, 255, 0.35);
@@ -82,7 +88,13 @@
   inset: 0;
   border-radius: 9999px;
   border: 1px solid transparent;
-  background: conic-gradient(from 0deg, transparent 0 55%, #00f0ff 80%, transparent 100%) border-box;
+  background: conic-gradient(
+      from 0deg,
+      transparent 0 55%,
+      #00f0ff 80%,
+      transparent 100%
+    )
+    border-box;
   -webkit-mask:
     linear-gradient(#000 0 0) padding-box,
     linear-gradient(#000 0 0);
@@ -93,7 +105,13 @@
 .chat-core__ring--b {
   inset: -14%;
   opacity: 0.55;
-  background: conic-gradient(from 180deg, transparent 0 60%, #a28bff 85%, transparent 100%) border-box;
+  background: conic-gradient(
+      from 180deg,
+      transparent 0 60%,
+      #a28bff 85%,
+      transparent 100%
+    )
+    border-box;
   animation-duration: 8s;
   animation-direction: reverse;
 }
@@ -205,8 +223,16 @@
     linear-gradient(to right, var(--glass-border) 1px, transparent 1px),
     linear-gradient(to bottom, var(--glass-border) 1px, transparent 1px);
   background-size: 32px 32px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    #000 30%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 50% at 50% 0%,
+    #000 30%,
+    transparent 75%
+  );
 }
 
 /* A scan line that sweeps the header while an answer is in flight. */
@@ -222,7 +248,13 @@
   position: absolute;
   inset: 0;
   width: 40%;
-  background: linear-gradient(90deg, transparent, #00f0ff, #a28bff, transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #00f0ff,
+    #a28bff,
+    transparent
+  );
   transform: translateX(-100%);
   opacity: 0;
 }
@@ -309,7 +341,12 @@
   bottom: 0.25rem;
   left: 0.75rem;
   width: 1px;
-  background: linear-gradient(180deg, rgba(0, 240, 255, 0.6), rgba(124, 92, 255, 0.25) 60%, transparent);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 240, 255, 0.6),
+    rgba(124, 92, 255, 0.25) 60%,
+    transparent
+  );
   transform-origin: top;
   transform: scaleY(var(--rail, 1));
 }

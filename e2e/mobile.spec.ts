@@ -1,19 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-import { answer, mockChat } from "./support/chat";
+import { answer, mockChat, openAssistant } from "./support/chat";
 
 test.describe("mobile", () => {
-  test("hero input is above the fold and opens a full-screen chat", async ({
-    page,
-  }) => {
+  test("the launcher opens a full-screen chat", async ({ page }) => {
     await mockChat(page, [
       answer({ text: "Tencent dashboards.", roles: ["beyondsoft"] }),
     ]);
     await page.goto("/");
-    const input = page.getByRole("textbox", {
-      name: "Ask the AI assistant about Kelvin's work",
-    });
-    await expect(input).toBeInViewport();
+    const input = await openAssistant(page);
     await input.fill("What did he do at Beyondsoft?");
     await input.press("Enter");
 

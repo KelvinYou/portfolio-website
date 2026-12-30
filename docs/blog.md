@@ -35,8 +35,9 @@ Paths in this document are relative to the repository root.
 
 ## Reading interface
 
-The index uses a centered, single-column archive with date, reading time, title
-and summary. Search and a single topic selector retain their state in the URL; a legacy
+The index uses the shared reading grid ([design system](design-system.md#blog-reading-treatment)):
+year and band labels in the side column, posts with date, reading time, topic, title
+and summary beside them. Search and a single topic selector retain their state in the URL; a legacy
 `?topic=<tag>` link still narrows by that tag.
 The topic filter uses the shared Shadcn/Radix `Select` primitive, including its
 label, focus ring, themed popup and selected indicator; do not substitute an
@@ -52,16 +53,15 @@ appear there too.
 Articles use the existing sans-serif body face for their headings, a bounded
 reading column, and an outline. Below `xl` the outline is a collapsible
 "Contents" disclosure near the introduction; from `xl` it is a sticky rail in the
-left margin (absolutely positioned beside the column, so the column's width and
-position do not change) that highlights the current section and stops at the end
-of the article. Optional "Key points" (`tldr`) sit between the description and
-the outline. Text is
+side column that highlights the current section. Optional "Key points" (`tldr`) sit
+between the description and the outline; a post whose body has its own **TL;DR**
+shows only that one. Text is
 visible in the initial server-rendered page without waiting for entrance motion.
 Unavailable comments do not add an empty section.
 
 In-article images and mermaid diagrams share one figure frame,
 `ArticleFigure` in `src/components/mdx/article-figure.tsx`: bordered, rounded,
-padded, on a translucent muted surface, with an optional caption below. A
+padded, on the card surface, with an optional caption below. A
 markdown image's alt text stays the accessible description; its optional title
 (`![alt](src "caption")`) becomes the visible caption. A mermaid diagram's
 caption is its `%% label:` directive. Raster images are dimmed slightly in dark

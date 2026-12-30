@@ -52,14 +52,14 @@ export function BlogPostClient({
       summary={<KeyPoints items={frontmatter.tldr} />}
       cover={
         frontmatter.image && (
-          <div className="cine-glass mt-8 overflow-hidden !rounded-2xl p-0 sm:mt-10">
+          <div className="mt-8 overflow-hidden rounded-xl border border-border">
             <Image
               src={frontmatter.image}
               alt={frontmatter.title}
               width={1600}
               height={900}
               className="h-auto w-full"
-              sizes="(min-width: 768px) 42rem, 100vw"
+              sizes="(min-width: 768px) 44rem, 100vw"
               priority
             />
           </div>

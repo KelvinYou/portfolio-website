@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { LABEL, SectionIndexList } from "./section-index";
-import type { SectionIndex } from "./use-section-index";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const LABEL = "text-xs font-medium text-muted-foreground";
 
 function Choice({
   selected,
@@ -50,11 +50,9 @@ function Choice({
 export function MobileSheet({
   open,
   onClose,
-  index,
 }: {
   open: boolean;
   onClose: () => void;
-  index: SectionIndex;
 }) {
   const t = useTranslations("nav");
   const tLang = useTranslations("language");
@@ -135,18 +133,6 @@ export function MobileSheet({
               className="mx-auto mb-3 h-1 w-9 rounded-full bg-foreground/15"
               aria-hidden
             />
-
-            {index.segments.length > 0 && (
-              <>
-                <p className={cn(LABEL, "px-3 pb-1")}>{t("index_label")}</p>
-                <SectionIndexList
-                  index={index}
-                  size="roomy"
-                  onNavigate={onClose}
-                />
-                <hr className="my-2 border-border" />
-              </>
-            )}
 
             <p className={cn(LABEL, "px-3 pb-1")}>{t("pages")}</p>
             <ul className="flex flex-col">

@@ -13,8 +13,6 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-import { NUM } from "./section-index";
-
 /**
  * The language switch names itself: the trigger shows the current locale code
  * instead of hiding behind a settings gear, and each option is written in its
@@ -23,6 +21,8 @@ import { NUM } from "./section-index";
  * way the theme toggle does — current state, no chevron — and the menu lists
  * names only: a code column beside each name said the same thing twice.
  */
+const NUM = "font-mono text-[11px] tabular-nums";
+
 export function LanguageMenu() {
   const t = useTranslations("nav");
   const tLang = useTranslations("language");
