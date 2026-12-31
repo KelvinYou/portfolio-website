@@ -1,4 +1,4 @@
-import { domainPath, personalInfo, projects } from "@/constants";
+import { domainPath, listedProjects, personalInfo } from "@/constants";
 import { getPostTitles } from "@/lib/mdx";
 import { ogImageFor } from "@/lib/og";
 import { Metadata } from "next";
@@ -17,7 +17,7 @@ import {
 
 const projectsOgImage = ogImageFor({
   title: "Projects",
-  kicker: `${projects.length} projects`,
+  kicker: `${listedProjects.length} projects`,
   caption:
     "LLM agent systems, payments products and coursework, with what each one shipped.",
 });
@@ -77,8 +77,8 @@ function projectsJsonLd(locale: string) {
       author: { "@id": PERSON_ID },
       mainEntity: {
         "@type": "ItemList",
-        numberOfItems: projects.length,
-        itemListElement: projects.map((project, i) => ({
+        numberOfItems: listedProjects.length,
+        itemListElement: listedProjects.map((project, i) => ({
           "@type": "ListItem",
           position: i + 1,
           item: {
@@ -106,7 +106,10 @@ export default async function ProjectsPage(props: PageProps) {
       <JsonLd graph={projectsJsonLd(locale)} />
       <div className={`${READING_CONTAINER} pb-20 pt-24 sm:pb-28 sm:pt-28`}>
         <ProjectsPageHeader />
-        <ProjectsLedger projects={projects} postTitles={getPostTitles()} />
+        <ProjectsLedger
+          projects={listedProjects}
+          postTitles={getPostTitles()}
+        />
       </div>
     </ReadingLayout>
   );

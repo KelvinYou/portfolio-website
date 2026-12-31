@@ -7,18 +7,15 @@ test("a project link lands on its entry", async ({ page }) => {
   ).toBeInViewport();
 });
 
-test("projects demo respects reduced motion and restores focus after preview", async ({
-  page,
-}) => {
+test("projects preview restores focus after closing", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/projects");
   const entry = page.locator("#multi-agent-stock-analysis");
-  const play = entry.getByRole("button", { name: /Watch demo/ });
-  await play.click();
+  const open = entry.getByRole("button", { name: /View project/ });
+  await open.click();
   const dialog = page.getByRole("dialog", {
     name: "Multi-Agent Stock Analysis",
   });
-  await expect(dialog.locator("video")).toHaveJSProperty("autoplay", false);
   await dialog.getByRole("button", { name: "Mobile" }).click();
   await expect(dialog.getByRole("img", { name: /Mobile/ })).toBeVisible();
   await dialog.getByRole("button", { name: "Zoom in" }).click();
@@ -27,5 +24,5 @@ test("projects demo respects reduced motion and restores focus after preview", a
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
-  await expect(play).toBeFocused();
+  await expect(open).toBeFocused();
 });

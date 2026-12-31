@@ -222,6 +222,7 @@
   },
   "home": {
     "now": "kini",
+    "live_site": "Laman langsung",
     "demo": "Demo",
     "notes_title": "Nota",
     "all_notes": "Semua {count} nota",

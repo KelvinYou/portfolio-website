@@ -222,6 +222,7 @@
   },
   "home": {
     "now": "现在",
+    "live_site": "访问网站",
     "demo": "演示",
     "notes_title": "笔记",
     "all_notes": "全部 {count} 篇笔记",

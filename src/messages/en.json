@@ -222,6 +222,7 @@
   },
   "home": {
     "now": "now",
+    "live_site": "Live site",
     "demo": "Demo",
     "notes_title": "Notes",
     "all_notes": "All {count} notes",

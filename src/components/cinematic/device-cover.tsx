@@ -19,13 +19,7 @@ export interface DeviceCoverSource {
 
 export const DEVICE_COVERS: Record<string, DeviceCoverSource> = {
   "multi-agent-stock-analysis": {
-    desktop: {
-      video: {
-        webm: "/images/projects/stock-agents-demo.webm",
-        mp4: "/images/projects/stock-agents-demo.mp4",
-        poster: "/images/projects/stock-agents-demo-poster.jpg",
-      },
-    },
+    desktop: { image: "/images/projects/stock-desktop.jpg" },
     mobile: "/images/projects/stock-mobile.jpg",
   },
   ptib: {

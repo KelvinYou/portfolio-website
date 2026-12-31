@@ -426,6 +426,18 @@ export const projects: Project[] = [
   },
   {
     id: "personal-os",
+    example: {
+      kind: "flow",
+      caption: "How the record and the judgement are split",
+      steps: [
+        { icon: "record", title: "Code", note: "Keeps the record in CSVs" },
+        {
+          icon: "agent",
+          title: "Agent",
+          note: "Judges; a threshold is context, not a rule",
+        },
+      ],
+    },
     title: "Personal-OS",
     kind: "system",
     pitch:
@@ -452,6 +464,16 @@ export const projects: Project[] = [
   },
   {
     id: "recon-assistant",
+    example: {
+      kind: "records",
+      caption: "Golden cases RC-03 and RC-04 from the eval report",
+      rows: reconSamples.map((sample) => ({
+        title: sample.reference,
+        status: sample.decision,
+        good: sample.posts,
+        lines: sample.lines,
+      })),
+    },
     title: "Reconciliation Assistant",
     kind: "system",
     featured: true,
@@ -484,6 +506,7 @@ export const projects: Project[] = [
   },
   {
     id: "ptib",
+    production: true,
     title: "PTIB",
     kind: "product",
     featured: true,
@@ -512,6 +535,7 @@ export const projects: Project[] = [
     // The title stays "Personal Website": the frontend resume selects it by
     // title (resume-profile.ts throws on an unknown one).
     title: "Personal Website",
+    unlisted: true,
     kind: "product",
     pitch: "The model never writes a number or a link a visitor sees.",
     claim:
@@ -544,14 +568,19 @@ export const projects: Project[] = [
   },
   {
     id: "travel-guide",
+    example: {
+      kind: "flow",
+      caption: "Booking states in the app's code",
+      steps: [
+        { icon: "clock", title: "Pending", note: "Waiting for a reply" },
+        { icon: "check", title: "Completed", note: "Tour done" },
+      ],
+      exits: ["Rejected", "Canceled", "Refunded"],
+    },
     title: "Travel Guide",
     kind: "coursework",
     claim:
-      "Final-year capstone: offline-first mobile app with live GPS. Map tiles cached under an LRU limit, battery reclaimed by trading 1s polling for geofencing, booking state machines across five screens.",
-    outcome: [
-      { value: "10×", label: "less GPS polling — 1s to 10s plus geofencing" },
-      { value: "100MB", label: "LRU cap over 10MB+ of map tiles" },
-    ],
+      "Final-year capstone: a Flutter app for booking tour guides. Travellers book a package or send an instant order from their current location, then chat with the guide and leave a rating. Bookings are tracked on Firebase from pending to completed, rejected, canceled or refunded.",
     links: { repo: "https://github.com/KelvinYou/fyp_tour_guide_app" },
     access: "public",
     year: 2023,
@@ -559,6 +588,16 @@ export const projects: Project[] = [
   },
   {
     id: "automated-market-maker",
+    example: {
+      kind: "pool",
+      caption: "Worked from the contract's formula, 0.3% fee",
+      tokens: ["CAY", "KEN"],
+      states: [
+        { label: "Before", amounts: ["1,000", "1,000"], left: 0.5 },
+        { label: "After", amounts: ["1,100", "909.34"], left: 0.547 },
+      ],
+      result: "Swap 100 CAY, receive 90.66 KEN",
+    },
     title: "Automated Market Maker",
     kind: "coursework",
     claim:
@@ -576,13 +615,22 @@ export const projects: Project[] = [
   },
   {
     id: "edge-detection-system",
+    example: {
+      kind: "pipeline",
+      caption: "The steps in the notebook",
+      steps: [
+        "Grayscale",
+        "Gaussian blur",
+        "Sobel gradients",
+        "Non-max suppression",
+        "Double threshold",
+        "Hysteresis",
+      ],
+    },
     title: "Edge Detection System",
     kind: "coursework",
     claim:
-      "Image processing that took 45s per image single-threaded, parallelised — Dask chunking for the compute, Python threading for the I/O.",
-    outcome: [
-      { value: "8×", label: "speedup on 8 cores — Amdahl's law in practice" },
-    ],
+      "Canny edge detection written step by step in Python notebooks, then reworked with Dask and Python threading as a parallel computing assignment.",
     links: { repo: "https://github.com/KelvinYou/dspc-assignment" },
     access: "public",
     year: 2022,
@@ -590,16 +638,29 @@ export const projects: Project[] = [
   },
   {
     id: "credit-card-fraud-detection",
+    example: {
+      kind: "bars",
+      caption:
+        "Test recall on a balanced sample of 10,000 rows, from the notebook",
+      bars: [
+        { label: "Random Forest", value: "99.8%", share: 0.998 },
+        { label: "SVM", value: "99.3%", share: 0.993 },
+        { label: "Logistic Regression", value: "94.7%", share: 0.947 },
+      ],
+    },
     title: "Credit Card Fraud Detection",
     kind: "coursework",
     claim:
-      "Fraud detection on a heavily imbalanced transaction set — the hard part is that 99% accuracy is what a model that predicts 'never fraud' scores, so Random Forest, KNN and decision trees are compared on recall, not accuracy.",
+      "Fraud detection on 1 million card transactions, 8.7% of them fraud. The notebooks resample to balanced classes and compare SVM, logistic regression, random forest, KNN and decision trees on recall as well as accuracy.",
     links: { repo: "https://github.com/KelvinYou/ds-assignment" },
     access: "public",
     year: 2022,
     techStacks: ["Python", "scikit-learn", "pandas", "Jupyter"],
   },
 ];
+
+/** What /projects and the homepage show. */
+export const listedProjects = projects.filter((project) => !project.unlisted);
 
 export const certifications = [
   {

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { projects } from "../src/constants/data";
+import { listedProjects } from "../src/constants/data";
 
 test.describe("navigation and preferences", () => {
   test("theme toggle flips light/dark and survives a reload", async ({
@@ -40,7 +40,7 @@ test.describe("navigation and preferences", () => {
 
   test("projects page lists every project from data.ts", async ({ page }) => {
     await page.goto("/projects");
-    for (const p of projects) {
+    for (const p of listedProjects) {
       await expect(
         page.getByRole("heading", { name: p.title }).first(),
       ).toBeVisible();

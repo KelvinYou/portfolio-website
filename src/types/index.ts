@@ -122,7 +122,47 @@ export interface ProjectLinks {
   demo?: string;
 }
 
+export type ProjectExample = { caption: string } & (
+  | {
+      kind: "records";
+      rows: {
+        title: string;
+        status: string;
+        /** The status is the good case. */
+        good: boolean;
+        lines: [string, string][];
+      }[];
+    }
+  /** `share` is the bar length, 0 to 1. */
+  | {
+      kind: "bars";
+      badge?: string;
+      bars: { label: string; value: string; share: number }[];
+    }
+  | {
+      kind: "flow";
+      steps: { icon: FlowIcon; title: string; note: string }[];
+      exits?: string[];
+    }
+  | { kind: "pipeline"; steps: string[] }
+  /** Two-token pool, each row's `left` is its share of the bar. */
+  | {
+      kind: "pool";
+      tokens: [string, string];
+      states: { label: string; amounts: [string, string]; left: number }[];
+      result: string;
+    }
+);
+
+export type FlowIcon = "record" | "agent" | "clock" | "check";
+
 export interface Project {
+  /** Kept for the resume and chat, left off /projects and the homepage. */
+  unlisted?: boolean;
+  /** `links.demo` is the production site, so it is not labelled a demo. */
+  production?: boolean;
+  /** Shown where there is no screenshot: real records from the project. */
+  example?: ProjectExample;
   /** Stable slug. The chat's tool enums are built from it, so never rename one casually. */
   id: string;
   title: string;
