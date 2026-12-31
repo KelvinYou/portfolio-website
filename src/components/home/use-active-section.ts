@@ -16,7 +16,13 @@ export function useActiveSection(ids: readonly string[]): string {
       const atEnd =
         window.scrollY > 0 &&
         window.innerHeight + window.scrollY >= scrollHeight - 2;
-      setActive(atEnd ? (ids[ids.length - 1] ?? "") : crossing);
+      // Above the first block (the intro) nothing crosses, so it stays first.
+      const first = document.getElementById(ids[0] ?? "");
+      const above =
+        !!first && first.getBoundingClientRect().top > window.innerHeight * 0.3;
+      setActive(
+        atEnd ? (ids[ids.length - 1] ?? "") : above ? (ids[0] ?? "") : crossing,
+      );
     };
     const observer = new IntersectionObserver(
       (entries) => {

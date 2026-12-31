@@ -242,6 +242,38 @@
       "review_note": "Orang lain meluluskan, atau memulangkannya dengan sebab.",
       "closed_title": "Kes ditutup",
       "closed_note": "Rekod menyimpan siapa memutuskan, bila dan mengapa."
+    },
+    "intro": {
+      "claim": "Saya membina dan menguji perisian untuk keputusan kewangan berisiko tinggi.",
+      "batch_value": "5 → 3",
+      "batch_label": "Langkah bayaran pukal",
+      "build_value": "7.5 → 3",
+      "build_label": "Median binaan CI (min)",
+      "retrieval_value": "93%",
+      "retrieval_label": "Carian SEC hit@5",
+      "batch_detail": "Di dtcpay, saya membina sebahagian besar antara muka bayaran pukal merentas mata wang. Bayaran kepada ramai penerima melalui satu fail kini mengambil tiga langkah berbanding lima.",
+      "build_detail": "Saya melangkau binaan pakej yang tidak diperlukan, menjalankan langkah bebas secara selari dan menggunakan semula cache. Median masa binaan CI bahagian depan di dtcpay turun daripada kira-kira 7.5 kepada 3 minit.",
+      "retrieval_detail": "Dalam projek analisis saham saya, saya menguji 10 soalan untuk 3 syarikat. Bagi 93% daripada 30 carian, lima hasil teratas mengandungi petikan relevan daripada failan SEC."
+    },
+    "work": {
+      "case_title": "Kelulusan tuntutan",
+      "case_note": "Dua orang memutuskan satu permohonan, dengan rekod penuh.",
+      "case_part": "Contoh umum",
+      "case_status": "Data rekaan",
+      "batch_title": "Larian gaji",
+      "batch_note": "Satu fail membayar seluruh pasukan. Orang kedua meluluskan, dan wang bergerak sekali sahaja.",
+      "batch_part": "Contoh umum",
+      "batch_status": "Data rekaan",
+      "e2e_title": "Platform ujian E2E",
+      "e2e_note": "AI menulis ujian, skrip menjalankannya semula, saya semak buktinya.",
+      "e2e_part": "Dibina dari kosong",
+      "e2e_status": "Digunakan",
+      "caption": "Ikut petunjuk biru untuk mencuba. Semua data adalah rekaan.",
+      "badge": "Demo",
+      "product": "Platform pembayaran: dompet pengguna dan portal perniagaan.",
+      "case_tab": "Aliran kelulusan",
+      "batch_tab": "Larian gaji",
+      "e2e_tab": "Ujian E2E"
     }
   }
 }

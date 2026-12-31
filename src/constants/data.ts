@@ -429,12 +429,13 @@ export const projects: Project[] = [
     example: {
       kind: "flow",
       caption: "How the record and the judgement are split",
+      inputs: ["Daily notes", "Sleep", "Training"],
       steps: [
-        { icon: "record", title: "Code", note: "Keeps the record in CSVs" },
+        { icon: "record", title: "Code", note: "Keeps CSVs" },
         {
           icon: "agent",
           title: "Agent",
-          note: "Judges; a threshold is context, not a rule",
+          note: "Judges; thresholds are context",
         },
       ],
     },
@@ -465,13 +466,15 @@ export const projects: Project[] = [
   {
     id: "recon-assistant",
     example: {
-      kind: "records",
+      kind: "match",
       caption: "Golden cases RC-03 and RC-04 from the eval report",
-      rows: reconSamples.map((sample) => ({
-        title: sample.reference,
-        status: sample.decision,
-        good: sample.posts,
-        lines: sample.lines,
+      sides: ["After 2.20% fee", "Received"],
+      rows: reconSamples.map(({ reference, decision, lines }) => ({
+        title: reference,
+        status: decision,
+        ledger: lines[0][1],
+        bank: lines[1][1],
+        gap: lines[2]?.[1],
       })),
     },
     title: "Reconciliation Assistant",
@@ -573,12 +576,14 @@ export const projects: Project[] = [
       caption: "Booking states in the app's code",
       steps: [
         { icon: "clock", title: "Pending", note: "Waiting for a reply" },
+        { icon: "check", title: "Accepted", note: "Guide says yes" },
         { icon: "check", title: "Completed", note: "Tour done" },
       ],
       exits: ["Rejected", "Canceled", "Refunded"],
     },
     title: "Travel Guide",
     kind: "coursework",
+    pitch: "A Flutter app for booking tour guides, chatting and rating them.",
     claim:
       "Final-year capstone: a Flutter app for booking tour guides. Travellers book a package or send an instant order from their current location, then chat with the guide and leave a rating. Bookings are tracked on Firebase from pending to completed, rejected, canceled or refunded.",
     links: { repo: "https://github.com/KelvinYou/fyp_tour_guide_app" },
@@ -600,6 +605,7 @@ export const projects: Project[] = [
     },
     title: "Automated Market Maker",
     kind: "coursework",
+    pitch: "A Uniswap V2-style token swap pool written in Solidity.",
     claim:
       "Uniswap V2-style constant-product AMM: Solidity liquidity pools, slippage protection, gas-optimised math.",
     links: { repo: "https://github.com/KelvinYou/amm-assignment" },
@@ -617,7 +623,8 @@ export const projects: Project[] = [
     id: "edge-detection-system",
     example: {
       kind: "pipeline",
-      caption: "The steps in the notebook",
+      caption: "Canny edges (OpenCV) of my own photo in the repo",
+      output: "/images/projects/edge-canny.svg",
       steps: [
         "Grayscale",
         "Gaussian blur",
@@ -629,6 +636,7 @@ export const projects: Project[] = [
     },
     title: "Edge Detection System",
     kind: "coursework",
+    pitch: "Canny edge detection written step by step, then run in parallel.",
     claim:
       "Canny edge detection written step by step in Python notebooks, then reworked with Dask and Python threading as a parallel computing assignment.",
     links: { repo: "https://github.com/KelvinYou/dspc-assignment" },
@@ -650,6 +658,7 @@ export const projects: Project[] = [
     },
     title: "Credit Card Fraud Detection",
     kind: "coursework",
+    pitch: "Five models compared on recall for card fraud.",
     claim:
       "Fraud detection on 1 million card transactions, 8.7% of them fraud. The notebooks resample to balanced classes and compare SVM, logistic regression, random forest, KNN and decision trees on recall as well as accuracy.",
     links: { repo: "https://github.com/KelvinYou/ds-assignment" },

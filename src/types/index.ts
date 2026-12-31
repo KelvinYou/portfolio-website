@@ -124,13 +124,16 @@ export interface ProjectLinks {
 
 export type ProjectExample = { caption: string } & (
   | {
-      kind: "records";
+      /** Each row links a ledger amount to a bank amount. */
+      kind: "match";
+      sides: [ledger: string, bank: string];
       rows: {
         title: string;
         status: string;
-        /** The status is the good case. */
-        good: boolean;
-        lines: [string, string][];
+        ledger: string;
+        bank: string;
+        /** Set when the two differ; breaks the link. */
+        gap?: string;
       }[];
     }
   /** `share` is the bar length, 0 to 1. */
@@ -141,10 +144,12 @@ export type ProjectExample = { caption: string } & (
     }
   | {
       kind: "flow";
+      /** Sources that feed the first step. */
+      inputs?: string[];
       steps: { icon: FlowIcon; title: string; note: string }[];
       exits?: string[];
     }
-  | { kind: "pipeline"; steps: string[] }
+  | { kind: "pipeline"; output: string; steps: string[] }
   /** Two-token pool, each row's `left` is its share of the bar. */
   | {
       kind: "pool";

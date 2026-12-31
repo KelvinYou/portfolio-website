@@ -15,6 +15,7 @@ The v2 set (2026-12) is a young-adult restyle: matte black techwear with cyan an
 violet emissive piping and a HUD visor. It was generated with Codex image
 generation from the v1 poses, using `work` as the style reference for the rest.
 
+- **Homepage lead (2026-12-31):** `HomeIntro` (claim, then three expandable figures from `data.ts` with scope and method; on narrow screens these appear between identity and contact details) and `WorkDemo` (current role; `components/home/work-demo/`, three tabs framing the working mocks in `public/demos/work/`, extracted from the owner's interview pages; generic scenarios with made-up data, no screenshots; light in both themes) open the right column. The payroll demo uses `payroll.js` and `payroll.css` for proportional department flows, tap and keyboard selection, and matching table highlights. Their copy lives in `messages/*.json` under `home.intro` and `home.work`; update it with `data.ts`.
 - **Hero (2026-12-30):** the release gate diagram (`GateCard`) leads the right column and the mascot stands on it at 150–200 px. The diagram links to its design page.
 - **Page pattern:** existing two-column introduction and single-column contact.
 - **Reused components/assets:** hero terminal, buttons, MailComposer, theme tokens,
@@ -75,7 +76,8 @@ layout. Owned by `src/components/cinematic/` and the `CINEMATIC LAYER` block in
 - **Atmosphere:** every other route wraps its content in `Atmosphere` (light pools,
   grain, `data-reveal` choreography); the 404 view draws `.cine-backdrop` itself.
 - **/projects (2026-12-30):** uses the reading layout below: one band per kind, one
-  text entry per project, and a real capture beside it when the project has a UI.
+  `ProjectSummaryCard` per project. Every card opens with its proof in the same
+  8:5 slot: a real capture when the project has a UI, else an `ExampleFigure`.
   No reel, key art or gradient numbers. `CapturePreview` opens the capture dialog
   (device switching, zoom, demo playback; no autoplay under reduced motion).
   Entries keep stable IDs. Captures keep their original colors in both themes.

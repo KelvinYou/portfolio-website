@@ -6,6 +6,7 @@ import { formatCredential } from "@/lib/credential";
 import type { Experience } from "@/types";
 import { Block } from "./block";
 import { CaseReviewFigure } from "./case-review-figure";
+import { WorkDemo } from "./work-demo/work-demo";
 
 const year = (date: string) => date.slice(0, 4);
 
@@ -65,11 +66,13 @@ function RoleDetails({
   exp,
   shown = 0,
   stackShown = false,
+  children,
 }: {
   exp: Experience;
   /** How many leading bullets are already on screen, not repeated inside. */
   shown?: number;
   stackShown?: boolean;
+  children?: React.ReactNode;
 }) {
   const t = useTranslations("sections");
   const rest = exp.responsibilities.slice(shown);
@@ -87,6 +90,7 @@ function RoleDetails({
         </span>
       </summary>
       {rest.length > 0 && <Bullets items={rest} />}
+      {children}
       {!stackShown && (
         <p className="mt-3 text-sm text-muted-foreground">
           {exp.skills.join(" · ")}
@@ -162,7 +166,7 @@ function InternshipRow({ exp, period }: { exp: Experience; period: string }) {
 }
 
 /**
- * The current role in full, with one figure. Earlier full-time roles show
+ * The current role as a demo to try, with a flow figure in its details. Earlier full-time roles show
  * their first responsibility; internships and degrees stay one line.
  */
 export function HomeExperience() {
@@ -186,13 +190,14 @@ export function HomeExperience() {
           <div className="mt-1">
             <RoleHeading exp={current} large />
           </div>
-          <p className="mt-1 text-muted-foreground">{current.description}</p>
-          <Bullets items={current.responsibilities.slice(0, 3)} />
-          <CaseReviewFigure />
+          <p className="mt-1 text-muted-foreground">{th("work.product")}</p>
+          <WorkDemo />
           <p className="mt-4 text-sm text-muted-foreground">
             {current.skills.join(" · ")}
           </p>
-          <RoleDetails exp={current} shown={3} stackShown />
+          <RoleDetails exp={current} shown={3} stackShown>
+            <CaseReviewFigure />
+          </RoleDetails>
         </article>
       )}
 

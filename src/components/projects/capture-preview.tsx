@@ -63,7 +63,7 @@ export function CapturePreview({
         aria-label={title + " " + t(video ? "watch_demo" : "open_preview")}
         className={
           poster
-            ? "group absolute inset-0 flex cursor-pointer items-end p-3 text-sm font-medium focus-visible:outline-offset-[-4px]"
+            ? "group absolute inset-0 flex cursor-pointer items-end max-sm:justify-end p-3 text-sm font-medium focus-visible:outline-offset-[-4px]"
             : "group cursor-pointer rounded-full text-sm font-semibold"
         }
         onClick={() => {
@@ -77,19 +77,22 @@ export function CapturePreview({
       >
         {poster && (
           <span data-cover-img="" className="absolute inset-0">
-            <Image
-              src={still}
-              fill
-              alt=""
-              sizes="(min-width: 1024px) 650px, 100vw"
-              className="object-cover object-top"
-            />
+            <picture>
+              {!video && <source media="(max-width: 600px)" srcSet={mobile} />}
+              <Image
+                src={still}
+                fill
+                alt=""
+                sizes="(min-width: 1024px) 820px, 100vw"
+                className="object-cover object-top"
+              />
+            </picture>
           </span>
         )}
         <span
           className={
             poster
-              ? "relative flex min-h-9 items-center gap-2 rounded-lg border border-border bg-background px-3 text-foreground group-hover:border-primary-ink group-hover:text-primary-ink"
+              ? "relative flex min-h-9 items-center gap-2 rounded-lg border border-border bg-background px-3 max-sm:px-2.5 text-foreground group-hover:border-primary-ink group-hover:text-primary-ink"
               : "relative flex min-h-12 items-center gap-2.5 rounded-full bg-foreground px-4 max-[360px]:px-3 max-[360px]:text-xs text-background shadow-lg transition-colors group-hover:bg-primary-ink dark:bg-white dark:text-black dark:group-hover:bg-primary md:min-h-13 md:px-6"
           }
         >
@@ -97,7 +100,9 @@ export function CapturePreview({
             size={poster ? 14 : 17}
             fill={video ? "currentColor" : "none"}
           />
-          {t(video ? "watch_demo" : "open_preview")}
+          <span className={poster ? "max-sm:sr-only" : undefined}>
+            {t(video ? "watch_demo" : "open_preview")}
+          </span>
         </span>
       </button>
       <dialog

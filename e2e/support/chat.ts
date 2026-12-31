@@ -86,6 +86,8 @@ export function collectErrors(page: Page): string[] {
 
 /** Opens the assistant from the corner launcher and returns its input. */
 export async function openAssistant(page: Page) {
+  // Phones reveal the launcher only after the first screen.
+  await page.evaluate(() => window.scrollTo(0, 400));
   await page.locator("[data-ask-pill]").click();
   return page.getByRole("textbox", {
     name: "Ask about his work, projects or posts…",

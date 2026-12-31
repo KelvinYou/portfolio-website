@@ -24,6 +24,16 @@ test.describe("mobile", () => {
     );
   });
 
+  test("the launcher stays off the first screen until scrolled", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const launcher = page.locator("[data-ask-pill]");
+    await expect(launcher).toBeHidden();
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await expect(launcher).toBeVisible();
+  });
+
   test("the launcher is a 48px circle", async ({ page }) => {
     await page.goto("/");
     const box = (await page.locator("[data-ask-pill]").boundingBox())!;

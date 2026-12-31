@@ -35,13 +35,18 @@ export function ProjectSummaryCard({
       id={full ? project.id : undefined}
       className={`flex h-full scroll-mt-20 flex-col overflow-hidden rounded-lg border border-border bg-card`}
     >
-      {capture && (
-        <div
-          className={`relative w-full overflow-hidden border-b border-border ${wide ? "aspect-[16/10] @2xl:aspect-[2/1]" : "aspect-[8/5]"}`}
-        >
-          <CapturePreview source={capture} project={project} poster />
-        </div>
-      )}
+      {/* Every card opens with its proof in the same slot: a capture or a figure. */}
+      <div
+        className={`relative flex w-full flex-col border-b border-border bg-muted/40 ${wide ? "aspect-[16/10] @2xl:aspect-[2/1]" : "aspect-[8/5]"}`}
+      >
+        {capture ? (
+          <div className="absolute inset-0 overflow-hidden">
+            <CapturePreview source={capture} project={project} poster />
+          </div>
+        ) : (
+          project.example && <ExampleFigure {...project.example} />
+        )}
+      </div>
       <div className="flex flex-1 flex-col p-4">
         <p className="text-xs tabular-nums text-muted-foreground">
           {project.year}
@@ -59,11 +64,6 @@ export function ProjectSummaryCard({
             </strong>{" "}
             {result.label}
           </p>
-        )}
-        {!capture && project.example && (
-          <div className="mt-3">
-            <ExampleFigure {...project.example} />
-          </div>
         )}
         <p className="mt-2 text-xs text-muted-foreground">
           {project.techStacks.slice(0, 5).join(" · ")}

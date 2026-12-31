@@ -1,4 +1,5 @@
 import { HomeExperience } from "@/components/home/home-experience";
+import { HomeIntro } from "@/components/home/home-intro";
 import { HomeNotes } from "@/components/home/home-notes";
 import { HomeProjects } from "@/components/home/home-projects";
 import { HomeSidebar } from "@/components/home/home-sidebar";
@@ -71,10 +72,11 @@ export default async function Home(props: PageProps) {
         ]}
       />
       <div
-        className={`${READING_CONTAINER} grid gap-x-20 pt-24 lg:grid-cols-[20rem_minmax(0,1fr)] lg:pt-14 xl:grid-cols-[22rem_minmax(0,1fr)]`}
+        className={`${READING_CONTAINER} grid gap-x-20 pt-20 lg:grid-cols-[20rem_minmax(0,1fr)] lg:pt-14 xl:grid-cols-[22rem_minmax(0,1fr)]`}
       >
         <HomeSidebar />
-        <div className="mt-10 min-w-0 pb-16 lg:mt-0 lg:pt-12">
+        <HomeIntro />
+        <div className="mt-8 min-w-0 pb-16 lg:mt-0">
           <HomeExperience />
           <HomeProjects />
           <HomeNotes posts={posts} />

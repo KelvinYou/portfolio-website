@@ -1,0 +1,138 @@
+#bp .allocation,
+#bp #breakdown div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#bp .allocation {
+  font-size: 14px;
+}
+#bp .allocation span {
+  font-size: 12px;
+  color: var(--mut);
+}
+#bp .flow {
+  margin: 10px 0 14px;
+  grid-template-columns: clamp(102px, 26%, 124px) minmax(16px, 1fr) clamp(
+      136px,
+      40%,
+      180px
+    );
+}
+#bp .from .nd {
+  cursor: default;
+  padding: 0 8px;
+  overflow-wrap: anywhere;
+}
+#bp .from span {
+  font-size: 13px;
+}
+#bp .flow path {
+  cursor: pointer;
+  opacity: 0.73;
+}
+#bp .flow path.wait {
+  opacity: 0.32;
+}
+#bp .flow path.muted-band {
+  opacity: 0.14;
+}
+#bp .flow path.active-band {
+  opacity: 1;
+}
+#bp .to2 button {
+  position: absolute;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: baseline;
+  text-align: left;
+  gap: 2px;
+  padding: 0 3px 0 11px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+#bp .to2 i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--tone);
+  width: 4px;
+}
+#bp .to2 small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mut);
+}
+#bp .to2 strong {
+  grid-column: 1/-1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mut);
+}
+#bp .to2 button:focus-visible {
+  outline: 2px solid var(--act);
+  outline-offset: -2px;
+}
+#bp .to2 .active-band,
+#bp .matched,
+#bp #breakdown {
+  background: color-mix(in srgb, var(--tone) 10%, white);
+}
+#bp .matched td:first-child {
+  box-shadow: inset 3px 0 var(--tone);
+  padding-left: 8px;
+}
+#bp #breakdown {
+  border-left: 3px solid var(--tone);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+#bp #breakdown div {
+  margin-top: 5px;
+  font-size: 13px;
+}
+#bp .kv .stack,
+#bp .kv .t {
+  display: grid;
+  gap: 1px;
+}
+#bp .kv .stack dd,
+#bp .kv .t dd {
+  text-align: left;
+}
+#bp .kv .t dd {
+  white-space: nowrap;
+  font-size: 16px;
+}
+@container (max-width:420px) {
+  #bp .to2 button {
+    font-size: 12px;
+    padding-left: 7px;
+  }
+  #bp .to2 small {
+    font-size: 11px;
+  }
+  #bp .from span {
+    font-size: 12px;
+  }
+  #bp .from .nd {
+    padding: 0 5px;
+  }
+  #bp .left {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bp .flow path {
+    transition: none;
+  }
+}

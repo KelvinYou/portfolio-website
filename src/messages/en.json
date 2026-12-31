@@ -242,6 +242,38 @@
       "review_note": "Another person approves, or returns it with a reason.",
       "closed_title": "Case closed",
       "closed_note": "The record keeps who decided, when and why."
+    },
+    "intro": {
+      "claim": "I build and test software for high-stakes financial decisions.",
+      "batch_value": "5 → 3",
+      "batch_label": "Batch payment steps",
+      "build_value": "7.5 → 3",
+      "build_label": "Median CI build (min)",
+      "retrieval_value": "93%",
+      "retrieval_label": "SEC retrieval hit@5",
+      "batch_detail": "At dtcpay, I built most of the front end for cross-currency batch payments. Paying multiple recipients from one file now takes three steps instead of five.",
+      "build_detail": "I skipped unnecessary package builds, ran independent steps in parallel and reused cached results. Median frontend CI build time at dtcpay fell from about 7.5 minutes to 3.",
+      "retrieval_detail": "For my stock analysis project, I tested 10 questions across 3 companies. In 93% of the 30 searches, the top five results included a relevant SEC filing passage."
+    },
+    "work": {
+      "case_title": "Expense approval",
+      "case_note": "Two people decide on one request, with a full record.",
+      "case_part": "Generic example",
+      "case_status": "Made-up data",
+      "batch_title": "Payroll run",
+      "batch_note": "One file pays the whole team. A second person approves, and money moves once.",
+      "batch_part": "Generic example",
+      "batch_status": "Made-up data",
+      "e2e_title": "E2E test platform",
+      "e2e_note": "AI writes the tests, scripts rerun them, and I check the proof.",
+      "e2e_part": "Built from zero",
+      "e2e_status": "In use",
+      "caption": "Follow the blue hint to try it. All data is made up.",
+      "badge": "Demo",
+      "product": "Payments platform: consumer wallet and business portal.",
+      "case_tab": "Approval flow",
+      "batch_tab": "Payroll run",
+      "e2e_tab": "E2E tests"
     }
   }
 }

@@ -27,6 +27,20 @@ test.describe("homepage", () => {
     expect(errors).toEqual([]);
   });
 
+  test("mobile shows the three results before contact details", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    const retrieval = page.getByRole("button", { name: /93%/ });
+    await expect(retrieval).toBeInViewport({ ratio: 1 });
+    await retrieval.click();
+    await expect(page.getByText(/30 searches/)).toBeVisible();
+    await page.getByRole("button", { name: /Median CI build/ }).click();
+    await expect(retrieval).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByText(/unnecessary package builds/)).toBeVisible();
+  });
+
   for (const [platform, shortcut] of [
     ["MacIntel", "⌘K"],
     ["Win32", "Ctrl K"],
@@ -151,4 +165,70 @@ test.describe("homepage", () => {
     );
     await expect(page.locator("[data-ask-pill]")).toBeVisible();
   });
+});
+
+test("each work demo loads its mock and reacts to a click", async ({
+  page,
+}) => {
+  const errors = collectErrors(page);
+  await page.goto("/");
+  const demo = page.locator("#experience");
+
+  for (const [tab, button] of [
+    ["Approval flow", /^Finance$/],
+    ["Payroll run", /4,500/],
+    ["E2E tests", /^Play$/],
+  ] as const) {
+    await demo.getByRole("tab", { name: tab }).click();
+    const app = demo.locator("iframe").contentFrame().locator(".app");
+    await expect(app).toBeVisible();
+    const before = await app.innerHTML();
+    await app.getByRole("button", { name: button }).first().click();
+    await expect.poll(() => app.innerHTML()).not.toBe(before);
+  }
+
+  expect(errors).toEqual([]);
+});
+
+test("payroll shares reconcile and team selection follows the payment rows", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("tab", { name: "Payroll run" }).click();
+  const app = page.frameLocator("#experience iframe");
+  for (const key of ["fix", "bank", "submit", "checker", "twice"]) {
+    await app.locator(`[data-k="${key}"]`).click();
+  }
+  await expect(app.getByText("All 8 payments sent")).toBeVisible();
+  await expect(app.locator(".kv")).toContainText("MYR 49,800.00");
+  const bands = app.locator("path[data-team]");
+  const heights = await bands.evaluateAll((paths) =>
+    paths.map((el) => (el as SVGPathElement).getPointAtLength(0).y),
+  );
+  const scale = await app
+    .locator(".from .nd")
+    .evaluate((el) => el.getBoundingClientRect().height);
+  const amounts = [5200, 25100, 4500, 6300, 3900, 4800];
+  expect(heights).toHaveLength(amounts.length);
+  heights.forEach((y, i) =>
+    expect(((heights[i + 1] ?? heights[0] + scale) - y) / scale).toBeCloseTo(
+      amounts[i] / 49800,
+      4,
+    ),
+  );
+  const engineering = app.getByRole("button", { name: /Engineering.*50.4%/ });
+  await engineering.hover();
+  await expect(app.locator("path.muted-band")).toHaveCount(5);
+  await engineering.click();
+  await expect(app.locator("#breakdown div")).toHaveCount(3);
+  await expect(app.locator("tr.matched")).toHaveCount(3);
+  await app.getByRole("button", { name: /Design.*10.4%/ }).hover();
+  await expect(app.locator("tr.matched")).toHaveCount(1);
+  await app.locator(".allocation").hover();
+  await expect(app.locator("tr.matched")).toHaveCount(3);
+  await engineering.press("Enter");
+  await expect(app.locator("#breakdown")).toBeHidden();
+  await expect(app.locator("tr.matched")).toHaveCount(0);
+  await app.getByRole("button", { name: "Run it again" }).click();
+  await expect(app.locator(".flow")).toHaveCount(0);
 });

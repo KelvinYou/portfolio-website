@@ -242,6 +242,38 @@
       "review_note": "另一个人批准，或附理由退回。",
       "closed_title": "结案",
       "closed_note": "记录谁、何时、为什么这样决定。"
+    },
+    "intro": {
+      "claim": "我开发金融决策软件，也测试它是否可靠。",
+      "batch_value": "5 → 3",
+      "batch_label": "批量付款步骤",
+      "build_value": "7.5 → 3",
+      "build_label": "CI 构建中位耗时（分钟）",
+      "retrieval_value": "93%",
+      "retrieval_label": "SEC 文件检索命中率",
+      "batch_detail": "我负责 dtcpay 跨币种批量付款的大部分前端开发。用一个文件向多人付款，操作从五步减到三步。",
+      "build_detail": "我跳过不必要的包构建，让独立步骤并行运行，并复用缓存。dtcpay 前端 CI 构建耗时的中位数从约 7.5 分钟降至 3 分钟。",
+      "retrieval_detail": "在个人股票分析项目中，我用 10 个问题分别查询 3 家公司的 SEC 文件。30 次检索中，93% 的前五条结果里包含相关段落。"
+    },
+    "work": {
+      "case_title": "报销审批",
+      "case_note": "两个人决定一张单，每一步都有记录。",
+      "case_part": "通用示例",
+      "case_status": "虚构数据",
+      "batch_title": "发工资",
+      "batch_note": "一个文件发全公司工资。另一个人审批，钱只发一次。",
+      "batch_part": "通用示例",
+      "batch_status": "虚构数据",
+      "e2e_title": "E2E 测试平台",
+      "e2e_note": "AI 写测试，脚本重跑，我核对证据。",
+      "e2e_part": "从零搭建",
+      "e2e_status": "使用中",
+      "caption": "跟着蓝色提示点一点。资料全部是虚构的。",
+      "badge": "演示",
+      "product": "支付平台：个人钱包与企业门户。",
+      "case_tab": "审批流程",
+      "batch_tab": "发工资",
+      "e2e_tab": "E2E 测试"
     }
   }
 }
