@@ -1,4 +1,6 @@
-// Coachmark: rings the next thing to press. A page lists its steps as
+// Coachmark: a blue ring on the next thing to press; the demo itself is never
+// dimmed, or the homepage opens on what looks like a disabled panel.
+// A page lists its steps as
 // [selector, 中文, English, test?]; the first one on screen and not disabled wins.
 window.coach = (steps) => {
   document.head.insertAdjacentHTML(
@@ -7,7 +9,7 @@ window.coach = (steps) => {
 body{position:relative}
 .cm-layer{position:absolute;inset:0;overflow:hidden;z-index:100;pointer-events:none}
 .cm-spot,.cm-tip{position:absolute;border-radius:12px}
-.cm-spot{box-shadow:0 0 0 2px white,0 0 0 300vmax rgb(26 29 36 / 54%)}
+.cm-spot{box-shadow:0 0 0 2px white,0 0 0 5px var(--blue)}
 .cm-tip{display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 24px);padding:10px 10px 10px 16px;background:white;color:var(--ink);font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 6px 24px #10182830;pointer-events:auto}
 .cm-tip::before{content:"";position:absolute;left:var(--arrow);bottom:-6px;width:12px;height:12px;background:white;transform:translateX(-50%) rotate(45deg)}
 .cm-tip.below::before{top:-6px;bottom:auto}

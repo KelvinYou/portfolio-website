@@ -197,7 +197,7 @@ export const personalInfo = {
   // Single source for the positioning line: the default /resume (ai-product
   // variant), the hero role line (en), OG image, manifest, JSON-LD jobTitle
   // and the chat's grounding all read these three fields.
-  title: "Software Engineer · Payments & LLM Agents",
+  title: "Full-stack Engineer · Payments & LLM Agents",
   /** The hero's one sentence. Every clause is a claim the resume makes. */
   lead: "I build payment and compliance features at dtcpay, in React, TypeScript and Kotlin. On my own time I build LLM agents where code, not the model, makes the final call.",
   fullname: "Kelvin You Kok Eng",
@@ -212,7 +212,7 @@ export const personalInfo = {
   profileAvatar: profilePhotoPath,
   memoji: "/images/memoji.png",
   summary:
-    "Software engineer on dtcpay's production payments platform: case review and batch payments in React and TypeScript, backend features in Kotlin. On my own time I build LLM agents on the Claude Agent SDK (MCP, hybrid RAG, evaluations) where code decides what gets released. 3+ years across fintech, SaaS and analytics.",
+    "Full-stack engineer on dtcpay's production payments platform: case review and batch payments in React and TypeScript, backend features in Kotlin. On my own time I build LLM agents on the Claude Agent SDK (MCP, hybrid RAG, evaluations) where code decides what gets released. 3+ years across fintech, SaaS and analytics.",
 };
 
 /**
@@ -484,15 +484,14 @@ export const projects: Project[] = [
       "Matches bank records to a ledger. Code makes every decision; the model only explains.",
     claim:
       "A bank-to-ledger reconciliation tool. Code owns every money decision, including fees, splits, FX tolerance and installment rounding; a model only explains each match or exception and cites line IDs. I wrote the 15 golden cases before the matcher, and building the matcher exposed a contradiction in the cases themselves.",
-    // Source: KelvinYou/recon-assistant evals/reports/2026-12-06-template.md and
-    // its CI job. The set is self-written and the passing explainer is the
-    // template baseline; the Claude explainer has no recorded run yet, so no
-    // model number belongs here until its report exists.
+    // Source: KelvinYou/recon-assistant evals/reports: 2026-12-06-template.md and
+    // 2027-01-01-claude-run1..3.md (12/15 in each run, the same three misses).
+    // The set is self-written; the template explainer passes 15/15.
     outcome: [
       {
         value: "15/15",
         label:
-          "self-written golden cases pass in CI (template baseline, no model run yet)",
+          "self-written golden cases decided correctly by code; Claude's explanations pass 12/15",
       },
     ],
     links: { repo: "https://github.com/KelvinYou/recon-assistant" },

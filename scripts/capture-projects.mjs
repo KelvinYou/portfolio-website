@@ -3,8 +3,13 @@
 import { chromium, devices } from "@playwright/test";
 
 const SITES = {
-  "stock-desktop": "https://ai-stock-analysis-rosy.vercel.app",
-  "ptib-desktop": "https://ptib.vercel.app/",
+  // The pipeline page, without the app's 256px sidebar: the screener and the
+  // sidebar show data ages, which look neglected on a cover between runs.
+  "stock-desktop": {
+    url: "https://ai-stock-analysis-rosy.vercel.app/about",
+    sidebar: 256,
+  },
+  "ptib-desktop": { url: "https://ptib.vercel.app/" },
 };
 
 const VIEWS = {
@@ -19,11 +24,17 @@ const VIEWS = {
 
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL });
 let failed = false;
-for (const [name, url] of Object.entries(SITES)) {
+// Name sites to capture only those: node scripts/capture-projects.mjs stock-desktop
+const only = process.argv.slice(2);
+for (const [name, { url, sidebar = 0 }] of Object.entries(SITES)) {
+  if (only.length && !only.includes(name)) continue;
   for (const [view, options] of Object.entries(VIEWS)) {
     const file = `public/images/projects/${name.replace("desktop", view)}.jpg`;
+    const { width, height } = options.viewport;
+    const crop = view === "desktop" ? sidebar : 0;
     const context = await browser.newContext({
       ...options,
+      viewport: { width: width + crop, height },
       colorScheme: "light",
       reducedMotion: "reduce",
     });
@@ -33,7 +44,11 @@ for (const [name, url] of Object.entries(SITES)) {
       // A broken site keeps its last good image.
       if (!response?.ok()) throw new Error(`HTTP ${response?.status()}`);
       await page.waitForTimeout(2000);
-      await page.screenshot({ path: file, quality: 85 });
+      await page.screenshot({
+        path: file,
+        quality: 85,
+        clip: { x: crop, y: 0, width, height },
+      });
       console.log(file);
     } catch (error) {
       failed = true;

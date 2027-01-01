@@ -62,8 +62,8 @@ const orderSkillGroups = (labels: readonly string[]) =>
 const projectDescriptions: Record<string, string> = {
   "Multi-Agent Stock Analysis":
     "Hybrid RAG (BM25 + local embeddings, RRF) over SEC 10-K/10-Q with a point-in-time cutoff: 93% hit@5 on 10 questions × 3 companies. Feeds four agents on the Claude Agent SDK, each with its own MCP server, and a debate stage. Backtested walk-forward: it has not beaten buy-and-hold after costs.",
-  "Personal-OS":
-    "Personal agent system with 20+ agent skills. Scripts turn each session into an eval record; a human or a separate audit agent grades it, never the agent that did the work.",
+  "Reconciliation Assistant":
+    "Bank-to-ledger matching: code decides, a model only explains and cites line IDs. Decisions pass 15/15 self-written golden cases; Claude's explanations pass 12/15, so a fixed template stays the default.",
   // Frontend variant only. The old "95+ Lighthouse" figure had no recorded
   // source, so it is gone rather than restated.
   "Personal Website":
@@ -98,7 +98,7 @@ const variants: Record<ResumeVariant, VariantConfig> = {
     // canonical positioning from data.ts instead of keeping its own copy.
     title: personalInfo.title,
     summary: personalInfo.summary,
-    projectTitles: ["Multi-Agent Stock Analysis", "Personal-OS"],
+    projectTitles: ["Multi-Agent Stock Analysis", "Reconciliation Assistant"],
     dtcpayBullets: [
       "Built most of the front end for the compliance team's live KYT (transaction monitoring) case-review system: alert list, case screen, audit timeline and maker-checker approval.",
       "Delivered most of the React front end for cross-currency batch payments: five steps cut to three, idempotent retries, and a cent-exact split I helped design.",

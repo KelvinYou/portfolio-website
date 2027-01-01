@@ -19,7 +19,7 @@
     "notes": "Nota"
   },
   "hero": {
-    "role": "Jurutera Perisian · Pembayaran & Ejen LLM",
+    "role": "Jurutera Full-stack · Pembayaran & Ejen LLM",
     "lead": "Saya membina ciri pembayaran dan pematuhan di dtcpay dengan React, TypeScript dan Kotlin. Pada masa lapang, saya membina ejen LLM di mana kod, bukan model, membuat keputusan akhir."
   },
   "architecture": {
@@ -213,7 +213,7 @@
     "card_contact": "Draf e-mel kepada Kelvin · {topic}"
   },
   "meta": {
-    "home_title": "Kelvin You — Jurutera Perisian, Pembayaran & Ejen LLM",
+    "home_title": "Kelvin You — Jurutera Full-stack, Pembayaran & Ejen LLM",
     "home_place": "{name}, Kuala Lumpur.",
     "blog_title": "Nota — Kelvin You",
     "blog_description": "Nota kejuruteraan Kelvin You tentang sistem pembayaran, ejen LLM dan keputusan di sebalik kod. Artikel dalam bahasa Inggeris.",

@@ -19,7 +19,7 @@
     "notes": "笔记"
   },
   "hero": {
-    "role": "软件工程师 · 支付与 LLM Agent",
+    "role": "全栈工程师 · 支付与 LLM Agent",
     "lead": "我在 dtcpay 用 React、TypeScript 和 Kotlin 开发支付与合规功能。业余时间做 LLM Agent，最后的决定由代码来做，不交给模型。"
   },
   "architecture": {
@@ -213,7 +213,7 @@
     "card_contact": "给 Kelvin 写封邮件 · {topic}"
   },
   "meta": {
-    "home_title": "Kelvin You — 软件工程师 · 支付与 LLM Agent",
+    "home_title": "Kelvin You — 全栈工程师 · 支付与 LLM Agent",
     "home_place": "{name}，吉隆坡。",
     "blog_title": "笔记 — Kelvin You",
     "blog_description": "Kelvin You 的工程笔记：支付系统、LLM agent，以及代码背后的取舍。文章正文为英文。",
